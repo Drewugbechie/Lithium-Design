@@ -63,9 +63,9 @@ export const actions: Record<string, Spec> = {
       { label: 'Hover · main', node: split(), force: ['hover'], target: 'button:first-of-type' },
       { label: 'Hover · menu', node: split(), force: ['hover'], target: 'button[aria-haspopup]' },
       { label: 'Focus-visible · main', node: split(), force: ['focus'], target: 'button:first-of-type' },
-      { label: 'Open · menu above', node: <div style={{ paddingTop: 220 }}>{split()}</div>, open: true, target: 'button[aria-haspopup]', wide: true },
       { label: 'Loading', node: split({ loading: true }) },
       { label: 'Disabled', node: split({ disabled: true }) },
+      { label: 'Open · menu above', node: <div style={{ paddingTop: 170 }}>{split()}</div>, open: true, target: 'button[aria-haspopup]', wide: true },
     ],
   },
   'suggestion-chip': {

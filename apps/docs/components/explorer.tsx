@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
-import { SegmentedControl, Tab, TabList, Tabs } from '@lithium/ui'
+import { SegmentedControl, Tab, TabList, TabPanel, Tabs } from '@lithium/ui'
 
 export type ExplorerItem = { id: string; label: string; preview: ReactNode; code?: ReactNode }
 
@@ -37,34 +37,40 @@ export function Explorer({ items, label, resizable = false, presets = false }: {
   const hasCode = items.some((entry) => entry.code)
   if (!item) return null
 
-  return (
-    <div className="explorer">
-      <div className="explorer-bar">
-        {items.length > 1 ? (
-          <Tabs value={selected} defaultValue={items[0]!.id} onValueChange={setSelected} variant="pill" className="explorer-picker">
-            <TabList aria-label={label}>
-              {items.map((entry) => <Tab key={entry.id} value={entry.id}>{entry.label}</Tab>)}
-            </TabList>
-          </Tabs>
-        ) : <p className="explorer-title">{item.label}</p>}
-        <div className="explorer-tools">
-          <SegmentedControl
-            aria-label="Preview theme"
-            value={theme ?? site}
-            onValueChange={(value) => setTheme(value === site ? null : (value as 'light' | 'dark'))}
-            options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]}
-          />
-          {hasCode ? (
-            <SegmentedControl aria-label="Show" value={view} onValueChange={setView} options={[{ value: 'preview', label: 'Preview' }, { value: 'code', label: 'Code' }]} />
-          ) : null}
-        </div>
+  const several = items.length > 1
+  const bar = (
+    <div className="explorer-bar">
+      {several ? (
+        <TabList aria-label={label} className="explorer-picker">
+          {items.map((entry) => <Tab key={entry.id} value={entry.id}>{entry.label}</Tab>)}
+        </TabList>
+      ) : <p className="explorer-title">{item.label}</p>}
+      <div className="explorer-tools">
+        <SegmentedControl
+          aria-label="Preview theme"
+          value={theme ?? site}
+          onValueChange={(value) => setTheme(value === site ? null : (value as 'light' | 'dark'))}
+          options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]}
+        />
+        {hasCode ? (
+          <SegmentedControl aria-label="Show" value={view} onValueChange={setView} options={[{ value: 'preview', label: 'Preview' }, { value: 'code', label: 'Code' }]} />
+        ) : null}
       </div>
-      {view === 'code' && item.code ? (
-        <div className="explorer-code">{item.code}</div>
-      ) : (
-        <Stage key={item.id} theme={theme} resizable={resizable} presets={presets} title={item.label}>{item.preview}</Stage>
-      )}
     </div>
+  )
+  const body = view === 'code' && item.code ? (
+    <div className="explorer-code">{item.code}</div>
+  ) : (
+    <Stage key={item.id} theme={theme} resizable={resizable} presets={presets} title={item.label}>{item.preview}</Stage>
+  )
+
+  if (!several) return <div className="explorer">{bar}{body}</div>
+  return (
+    <Tabs value={item.id} defaultValue={item.id} onValueChange={setSelected} variant="pill" className="explorer">
+      {bar}
+      {/* The preview holds its own controls, so the panel needs no tab stop of its own */}
+      <TabPanel value={item.id} tabIndex={undefined}>{body}</TabPanel>
+    </Tabs>
   )
 }
 
@@ -121,8 +127,10 @@ function ResizableStage({ children, themed, presets, title }: { children: ReactN
     if (!drag.current) return
     // The stage is centred, so each pixel of drag grows it on both sides
     const next = clamp(drag.current.start + (event.clientX - drag.current.x) * 2)
-    const targets = presets ? [...PRESETS.map((p) => p.width).filter((w) => w <= available), available] : [available]
-    const snap = targets.find((target) => Math.abs(target - next) <= SNAP)
+    // The nearest target wins, so dragging back out always reaches the full width, even when a preset sits just inside it
+    const targets = presets ? [available, ...PRESETS.map((p) => p.width).filter((w) => w < available)] : [available]
+    const nearest = targets.reduce((best, target) => (Math.abs(target - next) < Math.abs(best - next) ? target : best))
+    const snap = Math.abs(nearest - next) <= SNAP ? nearest : undefined
     setWidth(snap === available ? null : snap ?? next)
   }
   const onPointerUp = () => {
@@ -140,7 +148,8 @@ function ResizableStage({ children, themed, presets, title }: { children: ReactN
       : null
     if (next === null) return
     event.preventDefault()
-    setWidth(clamp(next))
+    // Back at the full width, follow the page again instead of keeping a fixed number
+    setWidth(clamp(next) >= available ? null : clamp(next))
   }
 
   return (

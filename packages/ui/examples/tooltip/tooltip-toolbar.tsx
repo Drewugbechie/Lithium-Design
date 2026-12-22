@@ -7,7 +7,7 @@ const icon = (d: string) => (
 /** Icon toolbar */
 export default function TooltipToolbarExample() {
   return (
-    <div style={{ display: 'flex', gap: '0.5rem', paddingTop: '2.5rem' }}>
+    <div style={{ display: 'flex', gap: '0.5rem' }}>
       <Tooltip content="Filter" shortcut="F">
         <IconButton aria-label="Filter" icon={icon('M4 6h16M7 12h10M10 18h4')} />
       </Tooltip>

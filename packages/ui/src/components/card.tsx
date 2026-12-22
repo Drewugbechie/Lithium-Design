@@ -51,7 +51,7 @@ export const CardBody = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement
 
 export interface TrayProps extends HTMLAttributes<HTMLDivElement> {
   /**
-   * Number of equal columns. Collapses to one column on narrow screens.
+   * Number of equal columns. A tray of four becomes two by two under 768 px; every tray is one column under 640 px.
    * @default 3
    */
   columns?: 1 | 2 | 3 | 4
@@ -61,7 +61,7 @@ export interface TrayProps extends HTMLAttributes<HTMLDivElement> {
 
 /** A soft grey container that makes a row of cards read as one unit. */
 export const Tray = forwardRef<HTMLDivElement, TrayProps>(function Tray({ columns = 3, className, style, ...props }, ref) {
-  return <div ref={ref} className={cx('li-tray', className)} style={{ ...style, ['--li-tray-columns' as string]: columns }} {...props} />
+  return <div ref={ref} className={cx('li-tray', className)} data-columns={columns} style={{ ...style, ['--li-tray-columns' as string]: columns }} {...props} />
 })
 
 export interface IconTileProps extends HTMLAttributes<HTMLSpanElement> {

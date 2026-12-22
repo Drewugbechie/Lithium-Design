@@ -25,6 +25,7 @@ export default function DetailViewInvoiceExample() {
                 { label: 'Invoice', value: 'INV-2041' },
                 { label: 'Campaign', value: 'Stir in strength' },
                 { label: 'Creator', value: 'Dana Hughes' },
+                { label: 'Issued', value: '14 Mar 2026' },
                 { label: 'Due', value: '28 Mar 2026' },
                 { label: 'Amount', value: '$1,420.00' },
               ]}
@@ -52,6 +53,9 @@ export default function DetailViewInvoiceExample() {
           <span style={{ fontSize: 14, color: 'var(--li-color-text-secondary)' }}>Stir in strength · 3 deliverables approved on 12 Mar</span>
         </div>
       </Card>
+      <div style={{ padding: '12px 16px', borderRadius: 'var(--li-radius-xl)', background: 'var(--li-color-warning-bg)', fontSize: 14 }}>
+        <strong style={{ fontWeight: 500 }}>Note from Dana:</strong> Usage rights extended to 30 days as agreed on the call.
+      </div>
       <Card>
         <CardHeader title="Line items" />
         {lines.map((line) => (

@@ -6,6 +6,9 @@ import { cx } from '../cx.js'
 type TabsContextValue = { baseId: string; selected: string; select: (value: string) => void; variant: 'underline' | 'pill' }
 const TabsContext = createContext<TabsContextValue | null>(null)
 
+/** Ids can't hold spaces, and a tab's value may, such as "With icon". */
+const partId = (baseId: string, part: 'tab' | 'panel', value: string) => `${baseId}-${part}-${value.replace(/\s+/g, '-')}`
+
 function useTabs(part: string) {
   const context = useContext(TabsContext)
   if (!context) throw new Error(`<${part}> must be used inside <Tabs>.`)
@@ -49,6 +52,7 @@ export interface TabListProps extends HTMLAttributes<HTMLDivElement> {
 
 /** Holds the `Tab` buttons. Arrow keys, Home and End move between tabs. */
 export const TabList = forwardRef<HTMLDivElement, TabListProps>(function TabList({ className, onKeyDown, ...props }, ref) {
+  const { variant } = useTabs('TabList')
   const localRef = useRef<HTMLDivElement | null>(null)
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     onKeyDown?.(event)
@@ -72,6 +76,7 @@ export const TabList = forwardRef<HTMLDivElement, TabListProps>(function TabList
       }}
       role="tablist"
       className={cx('li-tab-list', className)}
+      data-variant={variant}
       onKeyDown={handleKeyDown}
       {...props}
     />
@@ -95,8 +100,8 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(function Tab({ value,
       ref={ref}
       type="button"
       role="tab"
-      id={`${baseId}-tab-${value}`}
-      aria-controls={`${baseId}-panel-${value}`}
+      id={partId(baseId, 'tab', value)}
+      aria-controls={partId(baseId, 'panel', value)}
       aria-selected={active}
       tabIndex={active ? 0 : -1}
       className={cx('li-tab', className)}
@@ -124,8 +129,8 @@ export const TabPanel = forwardRef<HTMLDivElement, TabPanelProps>(function TabPa
     <div
       ref={ref}
       role="tabpanel"
-      id={`${baseId}-panel-${value}`}
-      aria-labelledby={`${baseId}-tab-${value}`}
+      id={partId(baseId, 'panel', value)}
+      aria-labelledby={partId(baseId, 'tab', value)}
       hidden={selected !== value}
       tabIndex={0}
       className={cx('li-tab-panel', className)}

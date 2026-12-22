@@ -9,7 +9,7 @@ const check = <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 export default function SplitButtonReviewExample() {
   const [approving, setApproving] = useState(false)
   return (
-    <div style={{ display: 'flex', justifyContent: 'flex-end', paddingTop: '12rem' }}>
+    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
       <SplitButton
         subject="post"
         icon={check}

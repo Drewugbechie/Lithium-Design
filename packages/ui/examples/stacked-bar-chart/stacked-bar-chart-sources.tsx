@@ -15,7 +15,7 @@ const days = [
 /** Revenue by source */
 export default function StackedBarChartSourcesExample() {
   return (
-    <div style={{ width: '100%', maxWidth: 480, paddingTop: 96 }}>
+    <div style={{ width: '100%', maxWidth: 480 }}>
       <StackedBarChart
         label="Revenue by source this week"
         series={[

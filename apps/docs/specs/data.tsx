@@ -23,7 +23,7 @@ const week = [
   { label: 'Fri', value: 690 }, { label: 'Sat', value: 380 }, { label: 'Sun', value: 880 },
 ]
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((label, i) => ({ label, value: Math.round(3200 + i * 410 + 900 * Math.sin(i)) }))
-const days = Array.from({ length: 30 }, (_, i) => ({ label: `Jul ${6 + i > 31 ? 6 + i - 31 : 6 + i}`, value: Math.round(280 + i * 21 + 90 * Math.sin(i * 1.3)) }))
+const days = Array.from({ length: 30 }, (_, i) => ({ label: i < 26 ? `Jul ${6 + i}` : `Aug ${i - 25}`, value: Math.round(280 + i * 21 + 90 * Math.sin(i * 1.3)) }))
 const sources = [
   { label: 'Mon', fullLabel: 'Monday', values: [320, 140], changes: [4, -2] },
   { label: 'Tue', fullLabel: 'Tuesday', values: [410, 180], changes: [9, 3] },
@@ -64,6 +64,7 @@ export const data: Record<string, Spec> = {
     ],
   },
   'description-list': {
+    columns: 2,
     variants: [
       { label: 'Split · default', node: <DescriptionList style={w(360)} items={invoice} /> },
       { label: 'Stacked · narrow columns', node: <DescriptionList style={w(240)} layout="stacked" items={invoice.slice(0, 4)} /> },
@@ -75,6 +76,7 @@ export const data: Record<string, Spec> = {
     ],
   },
   'legend-list': {
+    columns: 2,
     variants: [
       { label: 'With change', node: <LegendList style={w(440)} items={legend} /> },
       { label: 'Without change · compact', node: <LegendList style={w(360)} items={legend.map(({ change: _, ...rest }) => rest)} /> },
@@ -97,25 +99,27 @@ export const data: Record<string, Spec> = {
     ],
   },
   'bar-chart': {
+    columns: 2,
     variants: [
-      { label: 'Seven days · latest highlighted', node: <div style={{ ...w(420), paddingTop: 32 }}><MoneyBarChart label="Revenue by day this week, highest on Sunday" data={week} /></div> },
-      { label: 'Twelve months · a chosen period', node: <div style={{ ...w(560), paddingTop: 32 }}><MoneyBarChart label="Revenue by month this year" data={months} highlight={7} /></div> },
+      { label: 'Seven days · latest highlighted', node: <div style={w(420)}><MoneyBarChart label="Revenue by day this week, highest on Sunday" data={week} /></div> },
+      { label: 'Twelve months · a chosen period', node: <div style={w(560)}><MoneyBarChart label="Revenue by month this year" data={months} highlight={7} /></div> },
     ],
     states: [
       { label: 'Hover · tooltip with the value', node: <div style={{ ...w(360), paddingTop: 32 }}><MoneyBarChart label="Revenue by day" data={week} /></div>, open: 'hover', target: '[role="group"] button:nth-child(4)' },
       { label: 'Focus-visible · same tooltip', node: <div style={{ ...w(360), paddingTop: 32 }}><MoneyBarChart label="Revenue by day" data={week} /></div>, open: 'focus', force: ['focus'], target: column },
-      { label: 'No data yet', node: <div style={{ ...w(360), paddingTop: 32 }}><MoneyBarChart label="Revenue by day, no sales yet" data={week.map((d) => ({ ...d, value: 0 }))} /></div> },
+      { label: 'No data yet', node: <div style={w(360)}><MoneyBarChart label="Revenue by day, no sales yet" data={week.map((d) => ({ ...d, value: 0 }))} /></div> },
     ],
   },
   'dot-matrix-chart': {
+    columns: 2,
     variants: [
-      { label: 'Blue · revenue', node: <div style={{ paddingTop: 32 }}><MoneyDotMatrix data={days} max={1000} summary="Daily revenue over 30 days, rising from about $280 to $920" /></div> },
-      { label: 'Teal · posts', node: <div style={{ paddingTop: 32 }}><MoneyDotMatrix data={days.map((d) => ({ ...d, value: Math.round(d.value / 10) }))} max={100} color="teal" summary="Posts per day over 30 days, from 28 to 92" /></div> },
-      { label: 'Compact · no labels', node: <div style={{ paddingTop: 32 }}><MoneyDotMatrix data={days.slice(0, 14)} max={1000} rows={8} labelCount={0} summary="Daily revenue over two weeks" /></div> },
+      { label: 'Blue · revenue', node: <MoneyDotMatrix data={days} max={1000} summary="Daily revenue over 30 days, rising from about $280 to $920" /> },
+      { label: 'Teal · posts', node: <MoneyDotMatrix data={days.map((d) => ({ ...d, value: Math.round(d.value / 10) }))} max={100} color="teal" summary="Posts per day over 30 days, from 28 to 92" /> },
+      { label: 'Compact · no labels', node: <MoneyDotMatrix data={days.slice(0, 14)} max={1000} rows={8} labelCount={0} summary="Daily revenue over two weeks" /> },
     ],
     states: [
-      { label: 'Hover or focus a column', node: <div style={{ paddingTop: 32 }}><MoneyDotMatrix data={days.slice(0, 14)} max={1000} summary="Daily revenue over two weeks" /></div>, open: 'focus', force: ['focus'], target: '[role="group"] button:last-of-type', wide: true },
-      { label: 'No data yet', node: <div style={{ paddingTop: 32 }}><MoneyDotMatrix data={days.slice(0, 14).map((d) => ({ ...d, value: 0 }))} max={1000} summary="No revenue yet in these two weeks" /></div>, wide: true },
+      { label: 'Hover or focus a column', node: <div style={{ paddingTop: 32 }}><MoneyDotMatrix data={days.slice(0, 14)} max={1000} labelCount={3} summary="Daily revenue over two weeks" /></div>, open: 'focus', force: ['focus'], target: '[role="group"] button:last-of-type' },
+      { label: 'No data yet', node: <MoneyDotMatrix data={days.slice(0, 14).map((d) => ({ ...d, value: 0 }))} max={1000} labelCount={3} summary="No revenue yet in these two weeks" /> },
     ],
   },
   gauge: {
@@ -130,6 +134,7 @@ export const data: Record<string, Spec> = {
     ],
   },
   'hex-mosaic': {
+    columns: 2,
     variants: [
       { label: 'Four series · 60 hexes', node: <div className="spec-stack" style={w(420)}><HexMosaic items={mosaic} total={8000} /><LegendList items={mosaic.map((m) => ({ name: m.name, color: m.color, share: (m.value / 6750) * 100, value: `$${m.value.toLocaleString('en-US')}` }))} /></div> },
       { label: 'Two series · 40 hexes', node: <div style={w(360)}><HexMosaic items={mosaic.slice(0, 2)} total={6000} cells={40} /></div> },
@@ -139,24 +144,26 @@ export const data: Record<string, Spec> = {
     ],
   },
   'ring-chart': {
+    columns: 2,
     variants: [
-      { label: 'Two rings', node: <div style={{ paddingTop: 24 }}><RingChart rings={rings} /></div> },
-      { label: 'One ring · 120 px', node: <div style={{ paddingTop: 24 }}><RingChart rings={rings.slice(0, 1)} size={120} /></div> },
+      { label: 'Two rings', node: <RingChart rings={rings} /> },
+      { label: 'One ring · 120 px', node: <RingChart rings={rings.slice(0, 1)} size={120} /> },
     ],
     states: [
       { label: 'Hover · tooltip', node: <div style={{ paddingTop: 48 }}><RingChart rings={rings} /></div>, open: 'hover', target: '[tabindex]' },
       { label: 'Focus-visible · same tooltip', node: <div style={{ paddingTop: 48 }}><RingChart rings={rings} /></div>, open: 'focus', force: ['focus'], target: '[tabindex]' },
-      { label: 'Empty', node: <div style={{ paddingTop: 24 }}><RingChart rings={rings.map(({ detail: _, ...r }) => ({ ...r, value: 0 }))} /></div> },
+      { label: 'Empty', node: <RingChart rings={rings.map(({ detail: _, ...r }) => ({ ...r, value: 0 }))} /> },
     ],
   },
   'stacked-bar-chart': {
+    columns: 2,
     variants: [
-      { label: 'Two series · week', node: <div style={{ ...w(480), paddingTop: 96 }}><MoneyStackedBars label="Revenue by source this week" series={series} data={sources} defaultSelected={-1} /></div> },
-      { label: 'Selected day with tooltip', node: <div style={{ ...w(480), paddingTop: 96 }}><MoneyStackedBars label="Revenue by source this week" series={series} data={sources} /></div> },
+      { label: 'Two series · week', node: <div style={w(480)}><MoneyStackedBars label="Revenue by source this week" series={series} data={sources} defaultSelected={-1} /></div> },
+      { label: 'Selected day with tooltip', node: <div style={w(480)}><MoneyStackedBars label="Revenue by source this week" series={series} data={sources} /></div> },
     ],
     states: [
-      { label: 'Focus-visible on a column', node: <div style={{ ...w(420), paddingTop: 96 }}><MoneyStackedBars label="Revenue by source" series={series} data={sources} /></div>, open: 'focus', force: ['focus'], target: '[role="group"] button:last-of-type', wide: true },
-      { label: 'Loading', node: <div style={{ ...w(420), paddingTop: 24 }}><MoneyStackedBars label="Revenue by source" series={series} data={sources} loading /></div> },
+      { label: 'Focus-visible on a column', node: <div style={{ ...w(420), paddingTop: 96 }}><MoneyStackedBars label="Revenue by source" series={series} data={sources} defaultSelected={3} /></div>, open: 'focus', force: ['focus'], target: '[role="group"] button:nth-child(4)' },
+      { label: 'Loading', node: <div style={w(420)}><MoneyStackedBars label="Revenue by source" series={series} data={sources} loading /></div> },
     ],
   },
 }

@@ -7,7 +7,7 @@ const money = (v: number) => `$${v.toLocaleString('en-US')}`
 /** Revenue this week */
 export default function BarChartWeekExample() {
   return (
-    <div style={{ width: '100%', maxWidth: 420, paddingTop: 32 }}>
+    <div style={{ width: '100%', maxWidth: 420 }}>
       <BarChart
         label="Revenue by day this week, highest on Sunday"
         formatValue={money}

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { cx } from '../cx.js'
-import { useDismiss } from '../popover.js'
+import { useDismiss, useKeepInView } from '../popover.js'
 
 export interface PopoverProps {
   /** What opens it: text, or an icon. Rendered inside a button. */
@@ -42,6 +42,7 @@ export function Popover({ trigger, triggerLabel, title, children, placement = 'b
   }, [controlled, onOpenChange])
   const close = useCallback(() => setOpen(false), [setOpen])
   useDismiss(rootRef, open, close)
+  useKeepInView(panelRef, open)
 
   useLayoutEffect(() => {
     if (!open || !triggerRef.current || !panelRef.current) return

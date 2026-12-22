@@ -1247,7 +1247,7 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    },
    {
     "name": "Panel",
-    "desc": "440 px, radius.3xl (20), shadow.sheet, floats 12 px from the edges"
+    "desc": "440 px, radius.3xl (20), shadow.sheet, centred on the screen"
    }
   ]
  },

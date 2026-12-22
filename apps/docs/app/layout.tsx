@@ -15,9 +15,6 @@ const themeScript = `try{const saved=localStorage.getItem('lithium-theme');const
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        {/* The library stylesheet plus attribute twins of its hover, focus and pressed rules, for the States grids */}
-      </head>
       <body data-lithium-root>
         <Script id="lithium-theme" strategy="beforeInteractive">{themeScript}</Script>
         {children}

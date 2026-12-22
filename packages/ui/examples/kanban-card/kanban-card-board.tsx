@@ -17,7 +17,7 @@ const heading = { margin: '2px 4px 4px', fontSize: 13, fontWeight: 500 } as cons
 /** Two columns of a board */
 export default function KanbanCardBoardExample() {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'flex-start' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 12, alignItems: 'flex-start' }}>
       <section style={column} aria-label="To film">
         <h3 style={heading}>To film</h3>
         <KanbanCard

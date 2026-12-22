@@ -8,7 +8,7 @@ const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), 
 /** Posting window with presets */
 export default function DatePickerPostingWindowExample() {
   return (
-    <div style={{ display: 'grid', gap: '1.25rem', maxWidth: '22rem', paddingBottom: '22rem' }}>
+    <div style={{ display: 'grid', gap: '1.25rem', maxWidth: '22rem' }}>
       <DatePicker
         label="Posting window"
         defaultValue={{ start: day(3), end: day(16) }}

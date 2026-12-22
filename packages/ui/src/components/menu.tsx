@@ -52,7 +52,6 @@ export function Menu({ label, trigger, searchable = false, align = 'end', placem
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [empty, setEmpty] = useState(false)
-  const [place, setPlace] = useState<{ top?: number; bottom?: number; left?: number; right?: number }>()
   const rootRef = useRef<HTMLDivElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -69,15 +68,32 @@ export function Menu({ label, trigger, searchable = false, align = 'end', placem
   useDismiss(rootRef, open, dismiss)
 
   const show = (at: 'first' | 'last') => {
-    // Fixed to the viewport, so a menu inside a scrolling table or card is never clipped
-    const rect = triggerRef.current?.getBoundingClientRect()
-    if (rect) {
-      const vertical = placement === 'top' ? { bottom: window.innerHeight - rect.top + 8 } : { top: rect.bottom + 4 }
-      setPlace(align === 'end' ? { ...vertical, right: window.innerWidth - rect.right } : { ...vertical, left: rect.left })
-    }
     focusFirst.current = at
     setOpen(true)
   }
+
+  // Fixed to the viewport, so a menu inside a scrolling table or card is never clipped. It flips when there is no
+  // room on its side and stays 8 px clear of the screen edges.
+  useLayoutEffect(() => {
+    const trigger = triggerRef.current?.getBoundingClientRect()
+    const menu = menuRef.current
+    if (!open || !trigger || !menu) return
+    menu.style.top = menu.style.left = '0px'
+    // A transformed or contained ancestor moves and scales what "fixed" is measured from, so measure that too.
+    // The entrance animation is off for the reading: it starts slightly smaller and higher.
+    menu.style.animation = 'none'
+    const origin = menu.getBoundingClientRect()
+    menu.style.animation = ''
+    const scale = menu.offsetWidth ? origin.width / menu.offsetWidth : 1
+    const below = trigger.bottom + 4
+    const above = trigger.top - origin.height - 8
+    const fitsBelow = below + origin.height <= window.innerHeight - 8
+    const top = placement === 'top' ? (above >= 8 ? above : below) : (fitsBelow || above < 8 ? below : above)
+    const left = align === 'end' ? trigger.right - origin.width : trigger.left
+    const inside = Math.max(8, Math.min(left, window.innerWidth - origin.width - 8))
+    menu.style.top = `${(top - origin.top) / scale}px`
+    menu.style.left = `${(inside - origin.left) / scale}px`
+  }, [open, align, placement, query])
 
   useEffect(() => {
     if (!open) return
@@ -154,7 +170,7 @@ export function Menu({ label, trigger, searchable = false, align = 'end', placem
           {trigger ?? <MoreIcon size={18} />}
         </button>
         {open ? (
-          <div ref={menuRef} id={`${id}-menu`} role="menu" aria-label={label} className="li-menu" style={place} onKeyDown={onMenuKeyDown}>
+          <div ref={menuRef} id={`${id}-menu`} role="menu" aria-label={label} className="li-menu" onKeyDown={onMenuKeyDown}>
             {searchable ? (
               <div className="li-menu-search">
                 <SearchIcon />

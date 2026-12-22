@@ -38,7 +38,7 @@
     "implementation": [
       "Three to six steps.",
       "Pass onStepClick to make done steps buttons; upcoming steps are never interactive.",
-      "Use orientation=\"vertical\" below 640 px or in side panels."
+      "A horizontal stepper turns vertical by itself when its container is under 640 px. Use orientation=\"vertical\" to keep it vertical at any width."
     ],
     "commonMistakes": [
       "Letting people skip required steps."

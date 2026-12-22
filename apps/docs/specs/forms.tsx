@@ -68,7 +68,7 @@ const radios = (extra: object = {}) => <RadioGroup label="Who can apply" options
 
 // Selection card
 const cards = (extra: object = {}, columns: 2 | 3 = 3) => (
-  <div style={w(columns === 3 ? 720 : 480)}>
+  <div style={columns === 3 ? { width: '100%' } : w(480)}>
     <SelectionCardGroup label="Payment model" columns={columns} {...extra}>
       <SelectionCard value="post" title="Per post" description="Pay a set fee for each approved post." meta="$142 avg" />
       <SelectionCard value="conversion" title="Per conversion" description="Pay only when a sale is attributed." meta="12% avg" />
@@ -93,7 +93,11 @@ const icons = [
   { value: 'leaf', name: 'Leaf', icon: glyph('M20.5 3.5S8 3 5 10.5c-1.8 4.4 1 8.5 1 8.5l-2 2 1 1 2-2s4.1 2.8 8.5 1C23 18 20.5 3.5 20.5 3.5z') },
 ]
 const picker = (extra: object = {}, count = 8) => <div style={w(400)}><IconPicker label="Icon" options={icons.slice(0, count)} defaultValue="cup" {...extra} /></div>
-const swatch = '.li-icon-option:nth-child(2) input, .li-icon-grid > :nth-child(2) input'
+const tile = (extra: object = {}) => <div style={{ width: 'max-content' }}><IconPicker label="Icon" options={icons.slice(2, 3)} value="none" {...extra} /></div>
+
+// Theme picker: one orb per state
+const sage = [{ value: 'sage', name: 'Sage', colors: ['#A8D8BF', '#5FA584'] as [string, string] }]
+const orb = (extra: object = {}) => <ThemePicker options={sage} value="none" {...extra} />
 
 export const forms: Record<string, Spec> = {
   select: {
@@ -108,13 +112,14 @@ export const forms: Record<string, Spec> = {
       { label: 'Placeholder', node: <div style={w(240)}><Select label="Reporting window" placeholder="Choose a window" options={windows} /></div> },
       { label: 'Hover', node: status(), force: ['hover'], target: '[role="combobox"]' },
       { label: 'Focus-visible', node: status(), force: ['focus'], target: '[role="combobox"]' },
-      { label: 'Open', node: status(), open: true, target: '[role="combobox"]', minHeight: OPEN },
       { label: 'Disabled', node: status({ disabled: true }) },
       { label: 'Error', node: <div style={w(240)}><Select label="Owner" placeholder="Choose an owner" error="Choose who owns this campaign" options={owners} /></div> },
+      { label: 'Open', node: status(), open: true, target: '[role="combobox"]', minHeight: OPEN },
       { label: 'Loading options', node: <div style={w(240)}><Select label="Owner" defaultValue="sam" loading options={owners} /></div>, open: true, target: '[role="combobox"]', minHeight: OPEN },
     ],
   },
   combobox: {
+    columns: 2,
     variants: [
       { label: 'Empty', node: combo([]) },
       { label: 'With chips', node: combo(['fitness', 'nutrition']) },
@@ -123,10 +128,11 @@ export const forms: Record<string, Spec> = {
     states: [
       { label: 'Default', node: combo(['fitness', 'nutrition']) },
       { label: 'Focus-visible', node: combo(['fitness']), force: ['focus'], target: 'input' },
-      { label: 'Open', node: combo(['fitness', 'nutrition']), open: true, target: 'input', minHeight: 330 },
       { label: 'Chip focused · Backspace next', node: combo(['fitness', 'nutrition']), force: ['focus'], target: '.li-combobox-chip button' },
       { label: 'Disabled', node: combo(['fitness'], { disabled: true }) },
       { label: 'Error', node: combo([], { error: 'Pick at least one interest' }) },
+      { label: 'No results', node: combo([]), open: true, target: 'input', typed: 'zumba', minHeight: 190 },
+      { label: 'Open', node: combo(['fitness', 'nutrition']), open: true, target: 'input', minHeight: 372, wide: true },
     ],
   },
   'number-field': {
@@ -157,6 +163,7 @@ export const forms: Record<string, Spec> = {
     ],
   },
   'date-picker': {
+    columns: 2,
     variants: [
       { label: 'Single date', node: <div style={w(300)}><DatePicker label="Launch date" mode="single" defaultValue={jan(18)} /></div> },
       { label: 'Range with presets', node: <div style={w(320)}><DatePicker label="Posting window" defaultValue={range} presets={presets} /></div> },
@@ -166,10 +173,11 @@ export const forms: Record<string, Spec> = {
       { label: 'Field · focus-visible', node: <div style={w(260)}><DatePicker label="Launch date" mode="single" /></div>, force: ['focus'], target: 'input' },
       { label: 'Field · error', node: <div style={w(260)}><DatePicker label="Launch date" mode="single" error="Pick a date after today" /></div> },
       { label: 'Field · disabled', node: <div style={w(260)}><DatePicker label="Launch date" mode="single" defaultValue={jan(18)} disabled /></div> },
-      { label: 'Open · past days disabled', node: <div style={w(320)}><DatePicker label="Posting window" defaultValue={range} minDate={jan(8)} presets={presets} /></div>, open: true, target: 'button[aria-haspopup], button[aria-expanded]', minHeight: 440, wide: true },
+      { label: 'Open · past days disabled', node: <div style={w(320)}><DatePicker label="Posting window" defaultValue={range} minDate={jan(8)} presets={presets} /></div>, open: true, target: 'button[aria-haspopup], button[aria-expanded]', minHeight: 470, wide: true },
     ],
   },
   'file-upload': {
+    columns: 2,
     variants: [
       { label: 'Multiple files', node: upload(files) },
       { label: 'Compact · one row', node: <div style={w(420)}><StaticUpload label="Signed contract" files={[]} accept=".pdf" maxSize={20_000_000} multiple={false} size="compact" hint="Drag a contract here, PDF up to 20 MB" /></div> },
@@ -219,21 +227,21 @@ export const forms: Record<string, Spec> = {
       { label: 'Six options', node: picker({}, 6) },
     ],
     states: [
-      { label: 'Default', node: picker({ defaultValue: undefined }) },
-      { label: 'Hover', node: picker(), force: ['hover'], target: swatch },
-      { label: 'Focus-visible', node: picker(), force: ['focus'], target: swatch },
-      { label: 'Selected', node: picker() },
-      { label: 'Disabled', node: picker({ disabled: true }) },
+      { label: 'Default', node: tile() },
+      { label: 'Hover', node: tile(), force: ['hover'], target: '.li-icon-option' },
+      { label: 'Focus-visible', node: tile(), force: ['focus'], target: 'input' },
+      { label: 'Selected', node: tile({ value: 'bolt' }) },
+      { label: 'Disabled', node: tile({ disabled: true }) },
     ],
   },
   'theme-picker': {
     variants: [{ label: 'Six per row', node: <ThemePicker defaultValue="sky" /> }],
     states: [
-      { label: 'Default', node: <ThemePicker /> },
-      { label: 'Hover', node: <ThemePicker defaultValue="sky" />, force: ['hover'], target: 'input:not(:checked)' },
-      { label: 'Focus-visible', node: <ThemePicker defaultValue="sky" />, force: ['focus'], target: 'input:checked' },
-      { label: 'Selected', node: <ThemePicker defaultValue="sky" /> },
-      { label: 'Disabled', node: <ThemePicker defaultValue="sky" disabled /> },
+      { label: 'Default', node: orb() },
+      { label: 'Hover', node: orb(), force: ['hover'], target: '.li-theme-option' },
+      { label: 'Focus-visible', node: orb(), force: ['focus'], target: 'input' },
+      { label: 'Selected', node: orb({ value: 'sage' }) },
+      { label: 'Disabled', node: orb({ disabled: true }) },
     ],
   },
 }

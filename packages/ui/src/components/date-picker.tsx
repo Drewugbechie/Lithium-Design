@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, ty
 import { cx } from '../cx.js'
 import { describedBy, FieldText } from '../field.js'
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '../icons.js'
-import { useDismiss } from '../popover.js'
+import { useDismiss, useKeepInView } from '../popover.js'
 
 export type DateRange = { start: Date; end: Date }
 type Value = Date | DateRange
@@ -77,6 +77,7 @@ export function DatePicker({
   const [focus, setFocus] = useState<Date>(strip(new Date()))
   const rootRef = useRef<HTMLDivElement>(null)
   const gridRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const min = minDate ? strip(minDate) : undefined
 
@@ -93,6 +94,7 @@ export function DatePicker({
   }, [])
   const dismiss = useCallback(() => close(false), [close])
   useDismiss(rootRef, open, dismiss)
+  useKeepInView(panelRef, open)
 
   const show = () => {
     const start = isRange(current) ? current.start : current
@@ -203,7 +205,7 @@ export function DatePicker({
           />
         </div>
         {open ? (
-          <div role="dialog" aria-label="Choose dates" className="li-calendar-popover">
+          <div ref={panelRef} role="dialog" aria-label="Choose dates" className="li-calendar-popover">
             <div className="li-calendar-body">
               {presets?.length ? (
                 <div className="li-calendar-presets">

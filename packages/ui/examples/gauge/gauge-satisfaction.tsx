@@ -5,7 +5,7 @@ const insight = { title: 'On track, needs improvement', text: 'Sales are stable.
 /** Arc and ticks */
 export default function GaugeSatisfactionExample() {
   return (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 32, width: '100%' }}>
+    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: 32, width: '100%' }}>
       <div style={{ flex: '1 1 280px', maxWidth: 340 }}>
         <Gauge value={85} caption="from 374 projects" insight={insight} />
       </div>

@@ -36,7 +36,7 @@ export interface SheetProps {
   className?: string
 }
 
-/** A side panel for creation flows and filters, on the native dialog element. Done stays in the header; under 640 px it becomes a bottom sheet. */
+/** A tall panel in the middle of the screen for creation flows and filters, on the native dialog element. Done stays in the header; under 640 px it becomes a bottom sheet. */
 export function Sheet({
   open, onOpenChange, title, hideTitle = false, onDone, doneLabel = 'Done', doneDisabled = false, doneHint, loading = false,
   cancelLabel = 'Cancel', dismissible = true, children, className,

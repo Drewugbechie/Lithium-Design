@@ -15,7 +15,7 @@ export interface StepperProps {
   /** Lets people go back to a done step. Upcoming steps are never clickable. */
   onStepClick?: (index: number) => void
   /**
-   * `vertical` for narrow layouts and side panels.
+   * `horizontal` turns vertical by itself when its container is under 640 px. `vertical` stays vertical at any width.
    * @default 'horizontal'
    */
   orientation?: 'horizontal' | 'vertical'

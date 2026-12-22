@@ -22,7 +22,7 @@ const resizable = new Set([
   'tick-progress', 'widget-card', 'icon-picker', 'theme-picker',
 ])
 // Of those, the ones whose layout changes at a breakpoint also get the phone, tablet and desktop presets
-const breakpoints = new Set(['action-card', 'card', 'data-table', 'detail-view', 'form-layout', 'metric-card', 'selection-card', 'widget-card'])
+const breakpoints = new Set(['action-card', 'card', 'data-table', 'detail-view', 'form-layout', 'kanban-card', 'metric-card', 'page-header', 'pagination', 'selection-card', 'stepper', 'widget-card'])
 
 const cellKey = (cell: Cell, index: number) => `${index}-${cell.label}`
 
@@ -104,10 +104,10 @@ export default async function ComponentPage({ params }: { params: Promise<{ id: 
 
       {spec?.states?.length ? (
         <Section id="states" title="States">
-          <p className="muted">Each state as the design canvas draws it. Hover, focus and pressed are pinned so you can compare them side by side.</p>
-          <div className="state-grid">
+          <p className="muted">Every state, pinned in place so you can compare them side by side.</p>
+          <div className="state-grid" data-columns={spec.columns}>
             {spec.states.map((cell, index) => (
-              <StateCell key={cellKey(cell, index)} label={cell.label} force={cell.force} target={cell.target} open={cell.open} wide={cell.wide} minHeight={cell.minHeight}>{cell.node}</StateCell>
+              <StateCell key={cellKey(cell, index)} label={cell.label} force={cell.force} target={cell.target} open={cell.open} typed={cell.typed} wide={cell.wide} minHeight={cell.minHeight}>{cell.node}</StateCell>
             ))}
           </div>
         </Section>

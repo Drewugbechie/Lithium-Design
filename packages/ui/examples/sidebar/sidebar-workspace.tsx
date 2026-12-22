@@ -7,7 +7,7 @@ import { Avatar, CompassIcon, GridIcon, IconButton, MegaphoneIcon, MessageIcon, 
 export default function SidebarWorkspaceExample() {
   const [collapsed, setCollapsed] = useState(false)
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: 'fit-content' }}>
       <Switch label="Collapse to icons" checked={collapsed} onChange={(event) => setCollapsed(event.target.checked)} />
       <div style={{ height: '38rem' }}>
         <Sidebar

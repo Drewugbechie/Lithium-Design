@@ -3,7 +3,7 @@ import { Avatar, Select, StatusChip } from '@lithium/ui'
 /** Campaign settings */
 export default function SelectCampaignSettingsExample() {
   return (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(16rem, 1fr))', gap: '1.25rem 1.5rem', maxWidth: '40rem' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(16rem, 100%), 1fr))', gap: '1.25rem 1.5rem', width: '100%', maxWidth: '40rem' }}>
       <Select
         label="Status"
         defaultValue="live"

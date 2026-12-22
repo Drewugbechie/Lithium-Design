@@ -55,7 +55,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       />
       <div className="li-field-footer">
         <FieldText id={id} error={error} description={description} />
-        {counting ? <span id={`${id}-count`} className="li-field-count" aria-live="polite">{length} / {maxLength}</span> : null}
+        {counting ? <span id={`${id}-count`} className="li-field-count" data-over={length > maxLength || undefined} aria-live="polite">{length} / {maxLength}</span> : null}
       </div>
     </div>
   )

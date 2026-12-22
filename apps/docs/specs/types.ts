@@ -11,10 +11,17 @@ export type Cell = {
   target?: string
   /** Opens a popup by pressing the target and keeps it open; 'hover' points at it instead, for tooltips */
   open?: boolean | 'hover' | 'focus' | 'drag'
+  /** Text typed into the target once it opens, for a filtered list */
+  typed?: string
   /** Spans the whole row */
   wide?: boolean
   /** Room to leave for a popup that opens below */
   minHeight?: number
 }
 
-export type Spec = { variants?: Cell[]; states?: Cell[] }
+export type Spec = {
+  variants?: Cell[]
+  states?: Cell[]
+  /** States drawn side by side on a wide screen; 3 by default. Use 2 when a drawing needs more than about 200 px */
+  columns?: 2 | 3 | 4
+}

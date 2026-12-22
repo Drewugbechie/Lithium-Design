@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo } from './brand'
+import { SiteNav } from './site-nav'
 import { ThemeToggle } from './theme-toggle'
 
 export function SiteHeader() {
@@ -10,13 +11,7 @@ export function SiteHeader() {
         <Link className="wordmark" href="/" aria-label="LithiumUI home">
           <Logo />
         </Link>
-        <nav aria-label="Primary" className="site-nav">
-          <Link href="/docs">Docs</Link>
-          <Link href="/docs/components">Components</Link>
-          <Link href="/docs/foundations/colour">Foundations</Link>
-          <Link href="/docs/ai-agents">For agents</Link>
-          <a href="https://github.com/Drewugbechie/Lithium-Design-System">GitHub</a>
-        </nav>
+        <SiteNav />
         <ThemeToggle />
       </div>
     </header>

@@ -1,6 +1,6 @@
 import {
-  Accordion, AccordionItem, ActionCard, Avatar, Button, Card, CardHeader, Checkbox, DescriptionList, EmptyState, FormFooter, IconButton, KanbanCard, MetricCard,
-  MobileTabBar, MobileTopBar, PageHeader, Popover, SegmentedControl, SheetGroup, Sidebar, SidebarItem, SidebarSection, TextField, Tray, WidgetCard,
+  Accordion, AccordionItem, ActionCard, Avatar, Button, Card, Checkbox, EmptyState, FormFooter, IconButton, KanbanCard, Link, MetricCard,
+  MobileTabBar, MobileTopBar, PageHeader, Popover, SegmentedControl, SheetGroup, Sidebar, SidebarItem, SidebarSection, Skeleton, TextField, Tray, WidgetCard,
 } from '@lithium/ui'
 import type { ReactNode } from 'react'
 import { Icon } from './icons'
@@ -124,7 +124,7 @@ const tabs = (count: 4 | 5 = 4) => [
 ]
 const phone = (children: ReactNode) => <div style={{ width: 360, maxWidth: '100%', borderRadius: 28, overflow: 'hidden', background: 'var(--li-color-bg-canvas)', boxShadow: '0 0 0 1px var(--li-color-border-default)' }}>{children}</div>
 const nav = (collapsed = false) => (
-  <div style={{ height: 420 }}>
+  <div style={{ height: 420, width: 'fit-content' }}>
     <Sidebar collapsed={collapsed}>
       <SidebarSection title="Workspace">
         <SidebarItem href="#home" label="Home" icon={<Icon name="home" />} />
@@ -138,7 +138,7 @@ const nav = (collapsed = false) => (
     </Sidebar>
   </div>
 )
-const navItem = <div style={{ ...w(240), height: 'auto' }}><Sidebar><SidebarSection title="Workspace" collapsible={false}><SidebarItem href="#creators" label="Creators" icon={<Icon name="users" />} count={248} /></SidebarSection></Sidebar></div>
+const navItem = <div style={{ ...w(264), height: 'auto' }}><Sidebar><SidebarSection title="Workspace" collapsible={false}><SidebarItem href="#creators" label="Creators" icon={<Icon name="users" />} count={248} /></SidebarSection></Sidebar></div>
 const faq = (extra: { open?: string[]; disabled?: boolean } = {}) => (
   <div style={w(440)}>
     <Accordion defaultValue={extra.open ?? []}>
@@ -146,23 +146,37 @@ const faq = (extra: { open?: string[]; disabled?: boolean } = {}) => (
     </Accordion>
   </div>
 )
-const ret = (open = false) => (
-  <div style={{ minHeight: open ? 200 : undefined }}>
+const ret = () => (
+  <div>
     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 13, color: 'var(--li-color-text-secondary)' }}>
       Return on spend
       <Popover trigger={<Icon name="info" />} triggerLabel="About return on spend" title="Return on spend">
         <p>Attributed revenue divided by what you paid creators in the same period.</p>
-        <a href="#attribution">Learn how we attribute</a>
+        <Link href="#attribution">Learn how we attribute</Link>
       </Popover>
     </span>
   </div>
 )
+const autoApprove = (
+  <Popover trigger="Auto-approve" title="Auto-approve posts">
+    <p>Posts from creators you have worked with twice are approved without review.</p>
+    <span style={{ alignSelf: 'flex-end', display: 'flex', gap: 8, marginTop: 4 }}><Button size="sm" variant="ghost">Not now</Button><Button size="sm" variant="ink">Turn on</Button></span>
+  </Popover>
+)
 const glyph = (d: string) => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 const metric = (extra: object = {}) => <div style={w(260)}><MetricCard title="Attributed revenue" icon={glyph('M4 19h16 M7 15l4-4 3 3 5-6')} value="$18,420" change={{ value: 24.1, unit: '%' }} comparison="vs $14,850" {...extra} /></div>
+const fourMetrics = (
+  <>
+    <MetricCard title="Revenue" icon={glyph('M4 19h16 M7 15l4-4 3 3 5-6')} value="$18,420" change={{ value: 24.1, unit: '%' }} comparison="vs $14,850" />
+    <MetricCard title="Return" icon={glyph('M20 11a8 8 0 1 0-2 6 M20 5v6h-6')} value="2.7×" change={{ value: -0.4 }} comparison="vs 3.1×" />
+    <MetricCard title="Live posts" icon={glyph('M4 6h11v12H4z M15 10l5-3v10l-5-3')} value="59" change={{ value: 11, decimals: 0 }} comparison="vs 48" />
+    <MetricCard title="Cost per post" icon={glyph('M4 4h8l8 8-8 8-8-8z')} value="$142" change={{ value: 0 }} comparison="vs $142" />
+  </>
+)
 const action = (extra: object = {}) => <div style={w(300)}><ActionCard title="Content awaiting approval" tone="orange" icon={glyph('M7 3h7l5 5v13H7z M14 3v5h5')} value="07" unit="assets" context="2 are due to post today" action={<Button>Open queue</Button>} {...extra} /></div>
 const widget = (extra: object = {}) => (
-  <div style={{ ...w(220), height: 260, display: 'grid' }}>
-    <WidgetCard label="Live posts" href="#posts" {...extra}><span style={{ fontSize: 48, lineHeight: 1, fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>59</span><span style={{ fontSize: 13, color: 'var(--li-color-success-fg)' }}>+11 this week</span></WidgetCard>
+  <div style={{ ...w(220), display: 'grid' }}>
+    <WidgetCard label="Live posts" href="#posts" style={{ minHeight: 220 }} {...extra}><span style={{ fontSize: 48, lineHeight: 1, fontWeight: 500, fontVariantNumeric: 'tabular-nums' }}>59</span><span style={{ fontSize: 13, color: 'var(--li-color-success-fg)' }}>+11 this week</span></WidgetCard>
   </div>
 )
 const kanban = (extra: object = {}) => (
@@ -187,6 +201,7 @@ export const overlays: Record<string, Spec> = {
     ],
   },
   breadcrumbs: {
+    columns: 2,
     variants: [
       { label: 'Full path', node: <StaticBreadcrumbs items={crumbs} /> },
       { label: 'Collapsed · middle levels in a menu', node: <StaticBreadcrumbs items={[{ label: 'Campaigns', href: '#' }, { label: 'Summer hydration', href: '#' }, { label: 'Content', href: '#' }, { label: 'Dana Hughes', href: '#' }, { label: 'Post 12' }]} /> },
@@ -220,6 +235,7 @@ export const overlays: Record<string, Spec> = {
     ],
   },
   sidebar: {
+    columns: 2,
     variants: [
       { label: 'Expanded · 264 px', node: nav() },
       { label: 'Collapsed · 64 px, under 1024 px', node: nav(true) },
@@ -228,10 +244,11 @@ export const overlays: Record<string, Spec> = {
       { label: 'Item', node: navItem },
       { label: 'Hover', node: navItem, force: ['hover'], target: 'a' },
       { label: 'Focus-visible', node: navItem, force: ['focus'], target: 'a' },
-      { label: 'Current page', node: <div style={w(240)}><Sidebar><SidebarSection title="Workspace" collapsible={false}><SidebarItem href="#creators" label="Creators" icon={<Icon name="users" />} count={248} current /></SidebarSection></Sidebar></div> },
+      { label: 'Current page', node: <div style={w(264)}><Sidebar><SidebarSection title="Workspace" collapsible={false}><SidebarItem href="#creators" label="Creators" icon={<Icon name="users" />} count={248} current /></SidebarSection></Sidebar></div> },
     ],
   },
   'mobile-tab-bar': {
+    columns: 2,
     variants: [
       { label: 'Four tabs', node: phone(<><MobileTopBar title="Campaigns" backHref="#" /><div style={{ height: 120 }} /><MobileTabBar current="#campaigns" items={tabs()} /></>) },
       { label: 'Five tabs', node: phone(<><div style={{ height: 60 }} /><MobileTabBar current="#home" items={tabs(5)} /></>) },
@@ -273,13 +290,15 @@ export const overlays: Record<string, Spec> = {
     ],
   },
   sheet: {
-    variants: [{ label: 'Side sheet · desktop and tablet', node: filters() }],
+    columns: 2,
+    variants: [{ label: 'Centred · desktop and tablet', node: filters() }],
     states: [
       { label: 'Done disabled · nothing changed yet', node: filters('blocked') },
       { label: 'Saving', node: filters('saving') },
     ],
   },
   'create-sheet': {
+    columns: 2,
     variants: [
       { label: 'Empty · Done disabled', node: createSheet() },
       { label: 'Filled · Done enabled', node: createSheet({ name: 'Northside Nutrition' }) },
@@ -290,15 +309,19 @@ export const overlays: Record<string, Spec> = {
     ],
   },
   popover: {
-    variants: [{ label: 'Help · title, text and a link', node: ret(true), open: true, target: 'button', minHeight: 220 }],
+    variants: [
+      { label: 'Help · title, text and a link', node: ret(), open: true, target: 'button', minHeight: 170 },
+      { label: 'With actions · two buttons', node: autoApprove, open: true, target: 'button', minHeight: 180 },
+    ],
     states: [
       { label: 'Closed', node: ret() },
       { label: 'Trigger hover', node: ret(), force: ['hover'], target: 'button' },
       { label: 'Trigger focus-visible', node: ret(), force: ['focus'], target: 'button' },
-      { label: 'Open', node: ret(true), open: true, target: 'button', minHeight: 220, wide: true },
+      { label: 'Open', node: ret(), open: true, target: 'button', minHeight: 200, wide: true },
     ],
   },
   menu: {
+    columns: 2,
     variants: [
       { label: 'Actions', node: <div style={{ minHeight: 260 }}><ActionsMenu /></div>, open: true, target: 'button' },
       { label: 'Checkable · columns', node: <div style={{ minHeight: 260 }}><ColumnsMenu /></div>, open: true, target: 'button' },
@@ -306,10 +329,11 @@ export const overlays: Record<string, Spec> = {
     ],
     states: [
       { label: 'Trigger, focus-visible', node: <ActionsMenu />, force: ['focus'], target: 'button' },
-      { label: 'Open · item hover, destructive and disabled', node: <ActionsMenu />, open: true, target: 'button', minHeight: 260 },
+      { label: 'Open · item hover, destructive and disabled', node: <ActionsMenu />, open: true, target: 'button', minHeight: 288 },
     ],
   },
   toast: {
+    columns: 2,
     variants: [
       { label: 'Neutral', node: <StaticToast message="Link copied" /> },
       { label: 'Success with action', node: <StaticToast message="Summer hydration paused" tone="success" withAction="Undo" /> },
@@ -320,10 +344,11 @@ export const overlays: Record<string, Spec> = {
       { label: 'Visible · 5 s timer', node: <StaticToast message="Link copied" /> },
       { label: 'Focus-visible on action', node: <StaticToast message="Summer hydration paused" tone="success" withAction="Undo" />, force: ['focus'], target: '.li-toast-action' },
       { label: 'Error · stays until dismissed', node: <StaticToast message="Could not send 3 invites" tone="error" withAction="Retry" /> },
-      { label: 'Stack · max three', node: <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 360, maxWidth: '100%' }}><StaticToast message="Link copied" /><StaticToast message="Summer hydration paused" tone="success" withAction="Undo" /><StaticToast message="Exporting 248 rows" tone="loading" /></div>, wide: true },
+      { label: 'Stack · max three', node: <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: 360, maxWidth: '100%' }}><StaticToast message="Link copied" /><StaticToast message="Summer hydration paused" tone="success" withAction="Undo" /><StaticToast message="Exporting 248 rows" tone="loading" /></div> },
     ],
   },
   'notification-list': {
+    columns: 2,
     variants: [
       { label: 'Popover from the bell · 400 px', node: <div style={w(400)}><StaticNotifications /></div> },
       { label: 'Unread only', node: <div style={w(400)}><StaticNotifications unreadOnly /></div> },
@@ -331,7 +356,7 @@ export const overlays: Record<string, Spec> = {
     states: [
       { label: 'All caught up', node: <div style={w(360)}><StaticNotifications state="empty" /></div> },
       { label: 'Loading', node: <div style={w(360)}><StaticNotifications state="loading" /></div> },
-      { label: 'Row hover and focus', node: <div style={w(360)}><StaticNotifications /></div>, force: ['hover', 'focus'], target: 'li button, li a, [role="listitem"] button' },
+      { label: 'Row hover and focus', node: <div style={w(360)}><StaticNotifications /></div>, force: ['hover', 'focus'], target: 'li button, li a, [role="listitem"] button', wide: true },
       { label: 'Bell', node: <StaticBell count={2} /> },
       { label: 'Bell hover', node: <StaticBell count={2} />, force: ['hover'] },
       { label: 'Bell focus-visible', node: <StaticBell count={2} />, force: ['focus'] },
@@ -358,6 +383,7 @@ export const overlays: Record<string, Spec> = {
     ],
   },
   'error-state': {
+    columns: 2,
     variants: [
       { label: 'Failed to load', node: <div style={w(480)}><StaticError title="We could not load campaigns" /></div> },
       { label: 'Not found · 404', node: <div style={w(480)}><StaticError kind="not-found" /></div> },
@@ -365,13 +391,13 @@ export const overlays: Record<string, Spec> = {
       { label: 'Inline · inside a card or table', node: <div style={w(420)}><StaticError compact title="Could not load posts" description="Your data is safe. Try again in a moment." /></div> },
     ],
     states: [
-      { label: 'Trying again', node: <div style={w(420)}><StaticError compact retrying title="Could not load posts" /></div> },
-      { label: 'Still failing · after 3 tries', node: <div style={w(420)}><StaticError compact title="Still can't load posts" description="Your data is safe. Check the status page or try again later." /></div> },
+      { label: 'Trying again', node: <div style={w(420)}><StaticError retrying title="We could not load campaigns" /></div> },
+      { label: 'Still failing · after 3 tries', node: <div style={w(420)}><StaticError title="We could not load campaigns" description="Your data is safe. It is still not loading. Check the status page or try later." /></div> },
     ],
   },
   // Data display cards
   'metric-card': {
-    variants: [{ label: 'Tray of four', node: <Tray columns={2} style={w(560)}>{metric()}{metric({ title: 'Return on spend', value: '2.7×', change: { value: -0.4 }, comparison: 'vs 3.1×' })}</Tray> }],
+    variants: [{ label: 'Tray of four', node: <Tray columns={4} style={{ width: '100%' }}>{fourMetrics}</Tray> }],
     states: [
       { label: 'Loading', node: metric({ loading: true }) },
       { label: 'No data yet', node: metric({ value: undefined, change: undefined, comparison: undefined }) },
@@ -379,7 +405,8 @@ export const overlays: Record<string, Spec> = {
     ],
   },
   'action-card': {
-    variants: [{ label: 'Tray of three', node: <Tray columns={2} style={w(640)}>{action()}{action({ title: 'Applications to review', tone: 'teal', value: '22', unit: 'creators', context: '4 have waited more than 3 days' })}</Tray> }],
+    columns: 2,
+    variants: [{ label: 'Tray of three', node: <Tray columns={3} style={{ width: '100%' }}><ActionCard title="Balance" tone="blue" icon={glyph('M4 4h8l8 8-8 8-8-8z')} value="$14.00" context="Covers 0 of 22" contextTone="warning" action={<Button variant="ink">Add funds</Button>} /><ActionCard title="Content" tone="orange" icon={glyph('M7 3h7l5 5v13H7z M14 3v5h5')} value="07" unit="assets" context="2 due today" action={<Button>Open queue</Button>} /><ActionCard title="Applications" tone="teal" icon={glyph('M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21a6 6 0 0 1 12 0 M17 11a3 3 0 1 0 0-6 M17 15a5 5 0 0 1 5 5')} value="22" unit="creators" context="4 waiting" action={<Button>Review</Button>} /></Tray> }],
     states: [
       { label: 'Action hover', node: action(), force: ['hover'], target: 'button' },
       { label: 'Action focus-visible', node: action(), force: ['focus'], target: 'button' },
@@ -394,6 +421,7 @@ export const overlays: Record<string, Spec> = {
     ],
   },
   'kanban-card': {
+    columns: 2,
     states: [
       { label: 'Default', node: kanban() },
       { label: 'Hover', node: kanban(), force: ['hover'], target: 'a' },
@@ -407,19 +435,25 @@ export const overlays: Record<string, Spec> = {
         label: 'Footer save states',
         node: (
           <div className="spec-stack" style={w(640)}>
-            <FormFooter saveState="saved" saveText="Saved 2 minutes ago"><Button variant="secondary">Save draft</Button><Button variant="primary">Publish</Button></FormFooter>
-            <FormFooter saveState="dirty"><Button variant="secondary">Save draft</Button><Button variant="primary">Publish</Button></FormFooter>
-            <FormFooter saveState="saving"><Button variant="secondary" loading>Save draft</Button><Button variant="primary" disabled>Publish</Button></FormFooter>
-            <FormFooter saveState="error"><Button variant="secondary">Save draft</Button><Button variant="primary">Publish</Button></FormFooter>
+            <div><FormFooter saveState="saved" saveText="Saved 2 minutes ago"><Button variant="secondary">Save draft</Button><Button variant="primary">Publish</Button></FormFooter></div>
+            <div><FormFooter saveState="dirty"><Button variant="secondary">Save draft</Button><Button variant="primary">Publish</Button></FormFooter></div>
+            <div><FormFooter saveState="saving"><Button variant="secondary" loading>Save draft</Button><Button variant="primary" disabled>Publish</Button></FormFooter></div>
+            <div><FormFooter saveState="error"><Button variant="secondary">Save draft</Button><Button variant="primary">Publish</Button></FormFooter></div>
           </div>
         ),
       },
     ],
   },
   'detail-view': {
+    columns: 2,
     states: [
-      { label: 'Loading', node: <Card style={w(320)}><CardHeader title="Summary" /><div style={{ padding: '4px 16px 16px' }}><DescriptionList items={[{ label: 'Invoice' }, { label: 'Campaign' }, { label: 'Amount' }]} /></div></Card> },
-      { label: 'Not found', node: <div style={w(420)}><StaticError kind="not-found" compact /></div> },
+      { label: 'Loading', node: (
+        <div role="status" aria-label="Loading invoice" style={{ display: 'grid', gridTemplateColumns: '2fr 3fr', gap: 16, width: '100%' }}>
+          <div className="spec-stack"><Skeleton /><Skeleton /><Skeleton /><Skeleton /><Skeleton /></div>
+          <div className="spec-stack"><Skeleton width="70%" /><Skeleton shape="block" height={36} /><Skeleton shape="block" height={64} /></div>
+        </div>
+      ) },
+      { label: 'Not found', node: <Card style={w(420)}><EmptyState size="compact" title="We cannot find invoice INV-2099" description="It may have been deleted. Go back to Invoices." /></Card> },
     ],
   },
 }

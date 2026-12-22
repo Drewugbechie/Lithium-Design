@@ -14,10 +14,10 @@ const INTERACTIVE = 'button, a[href], input:not([type="hidden"]), textarea, sele
  * with `open: 'hover'`, it points at the target instead, which is how tooltips open.
  * The cell is inert, so a pointer or the keyboard can't knock it out of the state it shows.
  */
-type Pin = { force?: ForcedState[] | undefined; target?: string | undefined; open?: boolean | 'hover' | 'focus' | 'drag' | undefined }
+type Pin = { force?: ForcedState[] | undefined; target?: string | undefined; open?: boolean | 'hover' | 'focus' | 'drag' | undefined; typed?: string | undefined }
 
 /** Pins the component inside `ref` in a state: forced pseudo-classes, an open popup, a hover or a drag. */
-function usePin(ref: RefObject<HTMLElement | null>, { force, target, open }: Pin) {
+function usePin(ref: RefObject<HTMLElement | null>, { force, target, open, typed }: Pin) {
   const states = force?.join(' ') ?? ''
   useLayoutEffect(() => {
     const element = ref.current?.querySelector<HTMLElement>(target ?? INTERACTIVE)
@@ -36,8 +36,18 @@ function usePin(ref: RefObject<HTMLElement | null>, { force, target, open }: Pin
       // Focus can't move into an inert cell, so announce it the way React listens for it; charts show their tooltip
       element.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
     } else if (open) {
-      const press = () => { if (element.getAttribute('aria-expanded') !== 'true') element.click() }
+      const press = () => {
+        if (element.getAttribute('aria-expanded') === 'true') return
+        // A searchable field opens when focus arrives, which an inert cell never gets
+        if (element.matches('input[role="combobox"]')) element.dispatchEvent(new FocusEvent('focusin', { bubbles: true }))
+        else element.click()
+      }
       press()
+      if (typed && element instanceof HTMLInputElement) {
+        // React only hears a change made through the element's own setter
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(element, typed)
+        element.dispatchEvent(new Event('input', { bubbles: true }))
+      }
       observer = new MutationObserver(() => window.setTimeout(press))
       observer.observe(element, { attributes: true, attributeFilter: ['aria-expanded'] })
     }
@@ -45,15 +55,15 @@ function usePin(ref: RefObject<HTMLElement | null>, { force, target, open }: Pin
       observer?.disconnect()
       for (const state of forced) element.removeAttribute(`data-force-${state}`)
     }
-  }, [ref, states, target, open])
+  }, [ref, states, target, open, typed])
 }
 
-export function StateCell({ label, force, target, open, wide, minHeight, children }: {
-  label: string; force?: ForcedState[] | undefined; target?: string | undefined; open?: boolean | 'hover' | 'focus' | 'drag' | undefined; wide?: boolean | undefined; minHeight?: number | undefined; children: ReactNode
-}) {
+export function StateCell({ label, force, target, open, typed, wide, minHeight, children }: {
+  label: string; wide?: boolean | undefined; minHeight?: number | undefined; children: ReactNode
+} & Pin) {
   const ref = useRef<HTMLDivElement>(null)
   const fit = useRef<HTMLDivElement>(null)
-  usePin(ref, { force, target, open })
+  usePin(ref, { force, target, open, typed })
 
   // Drawings with a fixed width (a grid of swatches, a sidebar) scale down to fit the cell instead of being cut off
   useLayoutEffect(() => {
@@ -81,7 +91,7 @@ export function StateCell({ label, force, target, open, wide, minHeight, childre
   }, [])
 
   return (
-    <figure className="state-cell" data-wide={wide || undefined}>
+    <figure className="state-cell" data-wide={wide || undefined} data-popup={open === true || undefined}>
       <div ref={ref} className="state-cell-stage" style={minHeight ? { minHeight } : undefined} inert>
         <div ref={fit} className="state-cell-fit">{children}</div>
       </div>

@@ -141,6 +141,7 @@ export const core: Record<string, Spec> = {
     ],
   },
   'segmented-control': {
+    columns: 2,
     variants: [
       { label: 'Three options', node: <SegmentedControl aria-label="Campaign filter" options={segments} /> },
       { label: 'Two options', node: <SegmentedControl aria-label="Period" options={[{ value: 'week', label: 'This week' }, { value: 'month', label: 'This month' }]} /> },
@@ -153,6 +154,7 @@ export const core: Record<string, Spec> = {
     ],
   },
   tabs: {
+    columns: 2,
     variants: [
       {
         label: 'Underline · with counts',

@@ -15,8 +15,6 @@ const data = Array.from({ length: 30 }, (_, i) => {
 /** Daily revenue over 30 days */
 export default function DotMatrixChartRevenueExample() {
   return (
-    <div style={{ paddingTop: 32 }}>
-      <DotMatrixChart data={data} max={1000} summary="Daily revenue over 30 days, rising from about $280 to $920" formatValue={(v) => `$${v.toLocaleString('en-US')}`} />
-    </div>
+    <DotMatrixChart data={data} max={1000} summary="Daily revenue over 30 days, rising from about $280 to $920" formatValue={(v) => `$${v.toLocaleString('en-US')}`} />
   )
 }

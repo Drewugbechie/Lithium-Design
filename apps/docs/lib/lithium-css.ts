@@ -20,7 +20,9 @@ export function writeLithiumCss() {
 /** In development, rewrites the generated file whenever the library stylesheet changes, so edits show up live. */
 export function watchLithiumCss() {
   let timer: ReturnType<typeof setTimeout> | undefined
-  watch(source, () => {
+  // Watch the folder: editors save by replacing the file, and a watcher on the file itself dies with the old copy
+  watch(path.dirname(source), (_event, name) => {
+    if (name !== path.basename(source)) return
     clearTimeout(timer)
     timer = setTimeout(() => {
       try {

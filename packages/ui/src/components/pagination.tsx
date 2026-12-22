@@ -47,7 +47,9 @@ export function Pagination({ page, total, pageSize = 10, onPageChange, pageSizeO
       <span className="li-pagination-count" role="status">Showing {first.toLocaleString('en-US')} to {last.toLocaleString('en-US')} of {total.toLocaleString('en-US')}</span>
       <div className="li-pagination-pages">
         <button type="button" className="li-pagination-step" disabled={page <= 1} onClick={() => onPageChange(page - 1)}><ChevronLeftIcon size={14} />Prev</button>
-        {compact ? <span className="li-pagination-of">Page {page} of {pages}</span> : list.map((n, index) => (n === 'gap'
+        {/* Without `compact` this shows only where the numbers have no room */}
+        <span className="li-pagination-of" data-auto={compact ? undefined : ''}>Page {page} of {pages}</span>
+        {compact ? null : list.map((n, index) => (n === 'gap'
           ? <span key={`gap-${index}`} className="li-pagination-gap" aria-hidden="true">…</span>
           : (
             <button key={n} type="button" className="li-pagination-page" aria-label={`Page ${n}`} aria-current={n === page ? 'page' : undefined} onClick={() => n !== page && onPageChange(n)}>
