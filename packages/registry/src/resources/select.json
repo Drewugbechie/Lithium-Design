@@ -5,7 +5,7 @@
   "title": "Select",
   "category": "Forms",
   "summary": "Picks one option from a list in a popover.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -36,14 +36,19 @@
   },
   "guidance": {
     "design": [
-      "40 px trigger with a chevron."
+      "40 px trigger with a chevron; the trigger shows the selected option with its avatar or status.",
+      "One size. Options are 36 px; use descriptions for a second line.",
+      "Status options use the 20 px (xs) Status chip, in the list and in the trigger."
     ],
     "implementation": [
-      "Prefer a native select on mobile."
+      "Prefer a native select on touch devices.",
+      "Pass `leading` on options to show an avatar or Status chip in the list and the trigger."
     ],
     "commonMistakes": [
       "Hiding the current value."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "select-campaign-settings"
+  ]
 }

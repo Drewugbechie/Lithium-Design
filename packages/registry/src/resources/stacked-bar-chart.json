@@ -5,7 +5,7 @@
   "title": "Stacked bar chart",
   "category": "Charts",
   "summary": "Bars split into two series with a hover tooltip and highlighted column.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -35,11 +35,15 @@
       "Highlight the selected day with a tinted column."
     ],
     "implementation": [
-      "Show signed changes in the tooltip."
+      "Show signed changes in the tooltip.",
+      "Built as StackedBarChart: data (values per series, optional signed changes), up to three series, label, defaultSelected and onSelect.",
+      "Each column is a button named with every series value and change; arrows move, Esc hides the tooltip, the selected column is tinted bg.tray."
     ],
     "commonMistakes": [
       "Tooltips only on hover."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "stacked-bar-chart-sources"
+  ]
 }

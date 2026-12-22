@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import {
   Alert, Avatar, AvatarGroup, Badge, Button, Card, CardHeader, Checkbox, cx, Delta, IconButton, initialsFor,
-  ProgressBar, SegmentedControl, Skeleton, Spinner, StatusChip, Switch, Textarea, TextField,
+  Gauge, LegendList, ProgressBar, SegmentedControl, Skeleton, Spinner, StackedBarChart, StatusChip, Switch, Textarea, TextField, TickProgress, WidgetCard,
 } from '../src/index'
 import { examples } from '../examples/index'
 
@@ -41,6 +41,12 @@ describe('StatusChip', () => {
     expect(markup).toContain('data-status="danger"')
     expect(markup).toContain('aria-hidden="true"')
     expect(markup).toContain('<span>Failure</span>')
+  })
+
+  it('has a 20 px size for data table cells with a smaller icon', () => {
+    const markup = html(<StatusChip status="success" size="xs">Live</StatusChip>)
+    expect(markup).toContain('data-size="xs"')
+    expect(markup).toContain('width="12"')
   })
 })
 
@@ -167,6 +173,29 @@ describe('feedback', () => {
 
   it('renders badges with a shape', () => {
     expect(html(<Badge shape="tag">51%</Badge>)).toContain('data-shape="tag"')
+  })
+})
+
+describe('loading placeholders', () => {
+  it('mark the data busy and hide the placeholder shapes from assistive tech', () => {
+    const cases: [string, ReactElement][] = [
+      ['gauge', <Gauge value={40} loading />],
+      ['legend', <LegendList items={[{ name: 'Paid', share: 60, value: '$600', color: 'blue' }]} loading />],
+      ['stacked', <StackedBarChart label="Revenue" series={[{ name: 'Paid', color: 'blue' }]} data={[{ label: 'Mon', values: [4] }]} loading />],
+      ['ticks', <TickProgress value={3} max={12} loading />],
+      ['widget', <WidgetCard label="Live posts" loading>59</WidgetCard>],
+    ]
+    for (const [name, node] of cases) {
+      const markup = html(node)
+      expect(markup, name).toContain('aria-busy="true"')
+      expect(markup, name).toContain('aria-hidden="true"')
+    }
+  })
+
+  it('keep real values out of the placeholder', () => {
+    expect(html(<WidgetCard label="Live posts" loading>59</WidgetCard>)).not.toContain('>59<')
+    expect(html(<Gauge value={40} loading />)).not.toContain('li-gauge-score')
+    expect(html(<TickProgress value={3} max={12} loading />)).not.toContain('3 of 12')
   })
 })
 

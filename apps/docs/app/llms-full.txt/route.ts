@@ -12,7 +12,7 @@ export function GET() {
   const body = [
     '# LithiumUI, full reference',
     '',
-    `${counts.built} built components and ${counts.planned} designed components and patterns. Source of truth: ${siteUrl}/registry/v1/index.json`,
+    `${counts.built} components and patterns, all built.${counts.planned ? ` ${counts.planned} more are designed.` : ''} Source of truth: ${siteUrl}/registry/v1/index.json`,
     '',
     ...sections,
   ].join('\n\n')

@@ -13,10 +13,10 @@ export interface StatusChipProps extends HTMLAttributes<HTMLSpanElement> {
    */
   appearance?: 'outline' | 'solid' | 'soft'
   /**
-   * 24 px for table cells, 36 px elsewhere.
+   * 20 px for dense data tables, 24 px for lists and compact rows, 36 px elsewhere.
    * @default 'md'
    */
-  size?: 'sm' | 'md'
+  size?: 'xs' | 'sm' | 'md'
   /**
    * Replaces the status icon with a spinner for work in progress.
    * @default false
@@ -33,7 +33,7 @@ export const StatusChip = forwardRef<HTMLSpanElement, StatusChipProps>(function 
   { status, appearance = 'outline', size = 'md', busy = false, icon, className, children, ...props },
   ref,
 ) {
-  const glyphSize = size === 'sm' ? 14 : 18
+  const glyphSize = size === 'xs' ? 12 : size === 'sm' ? 14 : 18
   return (
     <span ref={ref} className={cx('li-status-chip', className)} data-status={status} data-appearance={appearance} data-size={size} {...props}>
       {busy ? <SpinnerGlyph size={glyphSize} /> : icon ?? <StatusGlyph status={status} size={glyphSize} />}

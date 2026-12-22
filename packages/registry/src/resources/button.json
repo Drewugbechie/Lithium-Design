@@ -68,5 +68,10 @@
   "exampleIds": [
     "button-variants",
     "button-sizes-and-states"
-  ]
+  ],
+  "figma": {
+    "fileKey": "asHW75fErgYzBjS3wWEyYo",
+    "nodeId": "6:439",
+    "componentKey": "8b883a4d6f680b602ad14b65dd8f6594c755380f"
+  }
 }

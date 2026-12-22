@@ -5,7 +5,7 @@
   "title": "Widget card",
   "category": "Data display",
   "summary": "A standalone 20 px radius card with one idea: label top left, answer at the bottom.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -40,11 +40,15 @@
       "300 px tall in a 3 column grid with 20 px gaps."
     ],
     "implementation": [
-      "Anchor the answer to the bottom."
+      "Anchor the answer to the bottom.",
+      "Built as WidgetCard (label, meta, answer as children, optional href for a link card) plus WidgetGrid for the 3, 2 and 1 column layout.",
+      "min-height 300 px, radius.3xl, space.6 padding."
     ],
     "commonMistakes": [
       "Several ideas in one card."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "widget-card-bento"
+  ]
 }

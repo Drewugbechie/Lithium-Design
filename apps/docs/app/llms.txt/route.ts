@@ -11,7 +11,7 @@ export function GET() {
     '',
     '> A React design system for people and AI agents. Token-driven styles, a machine-readable registry and an MCP server.',
     '',
-    `Registry version ${registry.registryVersion}. ${counts.built} components built, ${counts.planned} designed and specified.`,
+    `Registry version ${registry.registryVersion}. ${counts.built} components and patterns, all built.${counts.planned ? ` ${counts.planned} more are designed and specified.` : ''}`,
     '',
     '## Start here',
     `- Install: npm install @lithium/ui @lithium/tokens, then import '@lithium/tokens/theme.css' and '@lithium/ui/styles.css' once at the app root.`,

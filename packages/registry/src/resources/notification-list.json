@@ -5,7 +5,7 @@
   "title": "Notification centre",
   "category": "Status and feedback",
   "summary": "A list of notifications with unread dots, tabs and a bell with count.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -45,11 +45,16 @@
       "Unread rows use a blue 50 tint."
     ],
     "implementation": [
-      "Mark all as read in the header."
+      "Mark all as read in the header.",
+      "Built as NotificationList (tabs All and Unread, Mark all as read, loading and empty states) plus NotificationBell, whose name includes the unread count.",
+      "Unread rows use info.bg and include the word Unread for screen readers; the unread count is announced politely.",
+      "Mark the item read in onSelect."
     ],
     "commonMistakes": [
       "Infinite unsorted lists."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "notification-list-inbox"
+  ]
 }

@@ -5,7 +5,7 @@
   "title": "Pagination",
   "category": "Navigation",
   "summary": "Showing N to M of total, page buttons and a rows-per-page select.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -35,11 +35,15 @@
       "Ink fill for the current page."
     ],
     "implementation": [
-      "Keep prev and next buttons a fixed width."
+      "Keep prev and next buttons a fixed width.",
+      "Page buttons are size.controlMd (36). Prev and Next are 76 px wide so the row never shifts.",
+      "Use compact for narrow panels: Page N of M."
     ],
     "commonMistakes": [
       "Hiding the total count."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "pagination-creators"
+  ]
 }

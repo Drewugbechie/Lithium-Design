@@ -5,7 +5,7 @@
   "title": "Dialog",
   "category": "Overlays",
   "summary": "A modal for confirmations and short tasks, with a destructive variant.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -41,14 +41,19 @@
   },
   "guidance": {
     "design": [
-      "Name the thing and the consequence. The red button repeats the verb."
+      "Name the thing and the consequence. The red button repeats the verb.",
+      "Two widths: sm (400 px) for confirmations, md (480 px) for a task with up to three fields."
     ],
     "implementation": [
-      "Use the native dialog element."
+      "Built on the native dialog element with showModal.",
+      "Set `dismissible={false}` while work is in progress."
     ],
     "commonMistakes": [
       "\"Are you sure?\" with no detail."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "dialog-confirm-delete",
+    "dialog-short-task"
+  ]
 }

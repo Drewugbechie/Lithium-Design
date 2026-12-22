@@ -5,7 +5,7 @@
   "title": "Ring chart",
   "category": "Charts",
   "summary": "One or two concentric progress rings with a tooltip.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -36,11 +36,15 @@
       "Rounded ends, 14 px stroke."
     ],
     "implementation": [
-      "Start at 12 o clock."
+      "Start at 12 o clock.",
+      "Built as RingChart: up to two rings (label, value 0 to 100, series color, optional detail).",
+      "Values are text in the legend; details show in a tooltip on hover and focus."
     ],
     "commonMistakes": [
       "Rings without numbers."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "ring-chart-campaign"
+  ]
 }

@@ -5,7 +5,7 @@
   "title": "Action card",
   "category": "Data display",
   "summary": "A metric card with a next step: balance and Add funds, queue and Open queue.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -45,11 +45,15 @@
       "One button per card, bottom right."
     ],
     "implementation": [
-      "Use ink for money actions."
+      "Use ink for money actions.",
+      "Built as ActionCard on Card, CardHeader and IconTile: title, icon, tone, value, unit, context (contextTone warning), one action and loading.",
+      "Put a row in a Tray of three."
     ],
     "commonMistakes": [
       "Several buttons in one card."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "action-card-tray"
+  ]
 }

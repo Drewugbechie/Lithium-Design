@@ -5,7 +5,7 @@
   "title": "Input chip",
   "category": "Selection",
   "summary": "A picked value with an avatar and a remove button.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -33,14 +33,17 @@
   },
   "guidance": {
     "design": [
-      "32 px tall with a 24 px avatar."
+      "32 px tall with a 24 px avatar.",
+      "Text only for things that are not people."
     ],
     "implementation": [
-      "Removing returns focus to the input."
+      "Removing returns focus to the next chip or the input."
     ],
     "commonMistakes": [
       "Unlabelled remove buttons."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "input-chip-invite"
+  ]
 }

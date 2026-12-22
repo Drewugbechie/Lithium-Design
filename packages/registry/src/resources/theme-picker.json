@@ -5,7 +5,7 @@
   "title": "Theme picker",
   "category": "Selection",
   "summary": "Radial colour orbs with a white-gap selection ring.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -32,14 +32,17 @@
   },
   "guidance": {
     "design": [
-      "Selected ring: 2 px white then 2 px brand."
+      "Selected ring: 2 px surface then 2 px brand.",
+      "Six orbs per row, each named."
     ],
     "implementation": [
-      "Six orbs per row."
+      "defaultThemes holds the six canvas themes; their colours are not tokens yet."
     ],
     "commonMistakes": [
       "Swatches without names."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "theme-picker-workspace"
+  ]
 }

@@ -5,7 +5,7 @@
   "title": "Create sheet",
   "category": "Overlays",
   "summary": "A full creation flow: stacked card illustration, name field, icon picker and theme picker.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -49,11 +49,15 @@
       "One sunken group per choice."
     ],
     "implementation": [
-      "Done stays disabled until a name is entered."
+      "Done stays disabled until a name is entered.",
+      "Icon and theme have defaults, so the name is the only required field.",
+      "Pass error for a duplicate name; the sheet stays open."
     ],
     "commonMistakes": [
       "Too many required choices."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "create-sheet-workspace"
+  ]
 }

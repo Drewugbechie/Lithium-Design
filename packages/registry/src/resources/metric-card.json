@@ -5,7 +5,7 @@
   "title": "Metric card",
   "category": "Data display",
   "summary": "A header strip, one big number and its change, in a tray of four.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -45,11 +45,15 @@
       "Big number at 32 px, delta and comparison below."
     ],
     "implementation": [
-      "Compose Card, IconTile and Delta."
+      "Compose Card, IconTile and Delta.",
+      "Built as MetricCard on Card, IconTile and Delta: value, change (Delta props, lowerIsBetter for costs), comparison, loading and an empty state.",
+      "The big number is 32 px; there is no font size token for it yet."
     ],
     "commonMistakes": [
       "More than one big number per card."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "metric-card-tray"
+  ]
 }

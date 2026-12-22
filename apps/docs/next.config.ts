@@ -1,6 +1,10 @@
 import type { NextConfig } from 'next'
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants'
+import { watchLithiumCss, writeLithiumCss } from './lib/lithium-css'
 
 const config: NextConfig = {
+  // A separate output folder lets a production build run beside `next dev`
+  distDir: process.env.NEXT_DIST_DIR ?? '.next',
   eslint: { ignoreDuringBuilds: true },
   transpilePackages: ['@lithium/registry', '@lithium/tokens', '@lithium/ui'],
   async rewrites() {
@@ -8,4 +12,9 @@ const config: NextConfig = {
   },
 }
 
-export default config
+export default function nextConfig(phase: string): NextConfig {
+  // The docs show components in forced states with a generated copy of the library stylesheet
+  writeLithiumCss()
+  if (phase === PHASE_DEVELOPMENT_SERVER) watchLithiumCss()
+  return config
+}

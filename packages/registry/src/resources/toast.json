@@ -5,7 +5,7 @@
   "title": "Toast",
   "category": "Status and feedback",
   "summary": "A dark message bottom left with an optional action.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -40,14 +40,18 @@
   },
   "guidance": {
     "design": [
-      "Max three stacked."
+      "Max three stacked, bottom left on desktop and bottom centre on phones.",
+      "bg.inverse: dark on the light theme, light on the dark theme."
     ],
     "implementation": [
-      "Auto-dismiss after 5 seconds unless there is an action."
+      "Auto-dismiss after 5 seconds unless there is an action; errors and progress stay until dismissed.",
+      "Wrap the app in ToastProvider and call useToast().show()."
     ],
     "commonMistakes": [
       "Errors that disappear before they are read."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "toast-actions"
+  ]
 }

@@ -5,7 +5,7 @@
   "title": "Popover",
   "category": "Overlays",
   "summary": "A small panel with a title, text and a link, opened on click.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -40,11 +40,15 @@
       "Overlay shadow, 280 px wide."
     ],
     "implementation": [
-      "Close on Esc and outside click."
+      "Close on Esc and outside click.",
+      "Flips above its trigger when there is no room below.",
+      "Focus moves to the panel on open and back to the trigger on Esc."
     ],
     "commonMistakes": [
       "Opening on hover."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "popover-return-on-spend"
+  ]
 }

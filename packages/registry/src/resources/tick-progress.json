@@ -5,7 +5,7 @@
   "title": "Tick progress",
   "category": "Data display",
   "summary": "Counts of items as a row of ticks with a total and change.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -41,11 +41,15 @@
       "4 px ticks, 3 px gaps."
     ],
     "implementation": [
-      "Cap at about 40 ticks."
+      "Cap at about 40 ticks.",
+      "Built as TickProgress with value, max, label, change and a data series color. size sm fits table rows.",
+      "Totals above 40 are scaled to 40 ticks; the count stays exact in text and in the role=\"img\" name."
     ],
     "commonMistakes": [
       "Ticks with no number."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "tick-progress-week"
+  ]
 }

@@ -5,7 +5,7 @@
   "title": "Empty state",
   "category": "Loading and states",
   "summary": "A stacked card illustration, a title, one line of why and a next step.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -36,11 +36,15 @@
       "Say what to do next with one button."
     ],
     "implementation": [
-      "Keep inline empty states to two short lines."
+      "Keep inline empty states to two short lines.",
+      "Built as EmptyState with size page (stacked card illustration) or compact (tray, two lines, one small button).",
+      "Set headingLevel to fit the page outline; the illustration is aria-hidden."
     ],
     "commonMistakes": [
       "\"Nothing to see here.\""
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "empty-state-campaigns"
+  ]
 }

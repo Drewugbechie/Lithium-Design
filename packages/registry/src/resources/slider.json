@@ -5,7 +5,7 @@
   "title": "Slider",
   "category": "Forms",
   "summary": "Single value and range sliders with a value bubble.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -37,14 +37,18 @@
   },
   "guidance": {
     "design": [
-      "Show the current value next to the label."
+      "Show the current value next to the label.",
+      "A bubble shows the exact value while a thumb is active; the track drops to make room."
     ],
     "implementation": [
-      "Use native input type=\"range\" where possible."
+      "Built on native input type=\"range\"; pass a pair for a range.",
+      "Use formatValue for units and screen-reader text."
     ],
     "commonMistakes": [
       "No visible value."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "slider-creator-filters"
+  ]
 }

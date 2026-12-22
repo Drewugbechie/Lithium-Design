@@ -5,7 +5,7 @@
   "title": "Command menu",
   "category": "Navigation",
   "summary": "A Cmd+K search for pages and actions with grouped results and shortcuts.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -40,11 +40,16 @@
       "Group results, show shortcuts on the right."
     ],
     "implementation": [
-      "Open with Cmd or Ctrl and K."
+      "Open with Cmd or Ctrl and K.",
+      "Opens with ⌘K or Ctrl+K anywhere on the page.",
+      "Filters by label and keywords; the result count is announced politely.",
+      "Results are 38 px, between size.controlMd and size.input."
     ],
     "commonMistakes": [
       "Results with no grouping."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "command-menu-workspace"
+  ]
 }

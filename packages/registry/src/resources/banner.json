@@ -5,7 +5,7 @@
   "title": "Banner",
   "category": "Status and feedback",
   "summary": "A full-width message above the page header for product-wide news.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -41,11 +41,15 @@
       "Ink background, one line."
     ],
     "implementation": [
-      "One banner at a time."
+      "One banner at a time.",
+      "Built as Banner: role=\"status\", an info or warning icon, an optional link in action and a Dismiss button when onDismiss is given.",
+      "Leave onDismiss out while the message is still true and people need it."
     ],
     "commonMistakes": [
       "Using banners for marketing."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "banner-maintenance"
+  ]
 }

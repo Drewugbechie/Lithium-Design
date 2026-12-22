@@ -5,7 +5,7 @@
   "title": "Filter chip",
   "category": "Selection",
   "summary": "A toggle chip that turns ink when selected.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -33,14 +33,18 @@
   },
   "guidance": {
     "design": [
-      "Selected shows a check and ink fill."
+      "Selected shows a check and ink fill, 32 px.",
+      "Optional count after the label."
     ],
     "implementation": [
-      "Use in a wrapping row."
+      "Use in a wrapping row labelled \"Filters\".",
+      "Offer Clear all once two or more are on."
     ],
     "commonMistakes": [
       "Using colour alone for the selected state."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "filter-chip-creators"
+  ]
 }

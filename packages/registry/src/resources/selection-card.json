@@ -5,7 +5,7 @@
   "title": "Selection card",
   "category": "Selection",
   "summary": "Large radio cards with a title, description and price.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -38,14 +38,17 @@
   },
   "guidance": {
     "design": [
-      "Selected card has a 2 px brand border and blue 50 fill."
+      "Selected card has a 2 px brand edge and blue 50 fill, drawn as border plus inset shadow so it never shifts.",
+      "Three or fewer per row; one column on phones."
     ],
     "implementation": [
-      "Keep three or fewer cards per row."
+      "Compose SelectionCardGroup with SelectionCard children."
     ],
     "commonMistakes": [
       "Making only the radio dot clickable."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "selection-card-payment"
+  ]
 }

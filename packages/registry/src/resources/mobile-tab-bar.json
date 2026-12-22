@@ -5,7 +5,7 @@
   "title": "Mobile tab bar",
   "category": "Navigation",
   "summary": "Top bar plus a four or five item tab bar on phones.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -35,11 +35,16 @@
       "Labels under icons, 64 px tall."
     ],
     "implementation": [
-      "Four or five items."
+      "Four or five items.",
+      "Use MobileTopBar for the 56 px top bar: back, title and one action.",
+      "The bar adds the safe-area inset on phones with a home indicator.",
+      "Badges are read as part of the link: \"Alerts, 2 new\"."
     ],
     "commonMistakes": [
       "Icon-only tabs."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "mobile-tab-bar-campaigns"
+  ]
 }

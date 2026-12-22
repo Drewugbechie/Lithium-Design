@@ -3,7 +3,7 @@ import { Skeleton } from '@lithium/ui'
 /** Loading row */
 export default function SkeletonRowExample() {
   return (
-    <div aria-busy="true" aria-label="Loading campaigns" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+    <div role="status" aria-busy="true" aria-label="Loading campaigns" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
       <Skeleton shape="circle" width={36} />
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
         <Skeleton width="40%" />

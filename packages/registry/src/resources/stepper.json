@@ -5,7 +5,7 @@
   "title": "Stepper",
   "category": "Navigation",
   "summary": "Numbered steps with done, current and upcoming states.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -36,11 +36,16 @@
       "Done steps stay clickable, future steps do not."
     ],
     "implementation": [
-      "Three to six steps."
+      "Three to six steps.",
+      "Pass onStepClick to make done steps buttons; upcoming steps are never interactive.",
+      "Use orientation=\"vertical\" below 640 px or in side panels."
     ],
     "commonMistakes": [
       "Letting people skip required steps."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "stepper-new-campaign",
+    "stepper-vertical"
+  ]
 }

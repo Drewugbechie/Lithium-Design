@@ -5,7 +5,7 @@
   "title": "Number field",
   "category": "Forms",
   "summary": "A numeric input with decrement and increment buttons.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -36,14 +36,17 @@
   },
   "guidance": {
     "design": [
-      "Center the value, keep buttons 40 px."
+      "Centre the value; buttons are 40 px on bg.tray.",
+      "Show the allowed range in the description."
     ],
     "implementation": [
-      "Clamp to min and max."
+      "Clamp to min and max; out-of-range typing is flagged, then clamped on blur."
     ],
     "commonMistakes": [
       "Using it for large numbers."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "number-field-deliverables"
+  ]
 }

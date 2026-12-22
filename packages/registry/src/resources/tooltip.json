@@ -5,7 +5,7 @@
   "title": "Tooltip",
   "category": "Overlays",
   "summary": "A dark one-line label with optional shortcut, on hover and focus.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -38,14 +38,18 @@
   },
   "guidance": {
     "design": [
-      "Ink background, 7 px radius, 12 px text."
+      "Inverse background, 6 px radius (radius.sm), 12 px text.",
+      "One line; shortcut after the label."
     ],
     "implementation": [
-      "Delay 300 ms on hover."
+      "Delay 300 ms on hover; show at once on keyboard focus.",
+      "The trigger keeps its own aria-label; the tooltip adds aria-describedby."
     ],
     "commonMistakes": [
       "Putting essential information only in a tooltip."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "tooltip-toolbar"
+  ]
 }

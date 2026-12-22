@@ -5,7 +5,7 @@
   "title": "Form layout",
   "category": "Forms",
   "summary": "Section titles on the left, fields in two columns, actions pinned in the footer.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -38,15 +38,18 @@
   },
   "guidance": {
     "design": [
-      "Two columns on desktop, one on phones.",
+      "Two columns on desktop, one below 768 px.",
       "Show save state in the footer."
     ],
     "implementation": [
-      "Keep primary action last."
+      "Compose FormLayout, FormSection, FormFull and FormFooter.",
+      "Keep the primary action last."
     ],
     "commonMistakes": [
       "Placeholder-only fields."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "form-layout-campaign"
+  ]
 }

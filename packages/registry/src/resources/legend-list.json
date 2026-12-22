@@ -5,7 +5,7 @@
   "title": "Legend list",
   "category": "Data display",
   "summary": "Rows with a series dot, name, share tag and value with change.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -40,11 +40,15 @@
       "Order by share, largest first."
     ],
     "implementation": [
-      "Match dot colours to series tokens."
+      "Match dot colours to series tokens.",
+      "Built as LegendList: items with name, share, value, a data series color and an optional Delta change.",
+      "Sorted by share, largest first, unless sort is false."
     ],
     "commonMistakes": [
       "Legends without values."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "legend-list-revenue"
+  ]
 }

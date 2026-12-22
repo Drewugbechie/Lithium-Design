@@ -5,7 +5,7 @@
   "title": "Combobox",
   "category": "Forms",
   "summary": "Searchable multi-select with removable chips and counts.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -42,14 +42,17 @@
   },
   "guidance": {
     "design": [
-      "Show counts next to options."
+      "Show counts next to options.",
+      "Chips are 24 px (size.chipSm) with no avatar so two rows fit in the field."
     ],
     "implementation": [
-      "Filter as the user types."
+      "Filter as the user types; keep the typed text after a selection."
     ],
     "commonMistakes": [
       "Dropping the typed text after a selection."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "combobox-audience"
+  ]
 }

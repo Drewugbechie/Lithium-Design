@@ -5,7 +5,7 @@
   "title": "Data table",
   "category": "Data display",
   "summary": "A table in a tray with white rows, inline progress, status and row actions.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -46,14 +46,20 @@
   "guidance": {
     "design": [
       "Tray header, white rows, hairline dividers.",
-      "Right-align numbers and use tabular figures."
+      "Right-align numbers and use tabular figures.",
+      "Rows are 56 px so a name and its ID fit on two lines.",
+      "Status cells use the xs (20 px) Status chip."
     ],
     "implementation": [
-      "Make wide tables scroll inside their own box."
+      "Make wide tables scroll inside their own box.",
+      "Sorting is controlled: sort the rows yourself in onSortChange."
     ],
     "commonMistakes": [
       "Div grids that lose table semantics."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "data-table-campaigns",
+    "data-table-states"
+  ]
 }

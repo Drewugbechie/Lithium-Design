@@ -5,7 +5,7 @@
   "title": "Sidebar",
   "category": "Navigation",
   "summary": "Grey app sidebar with workspace switcher, search, grouped sections, setup card and user row.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -42,11 +42,15 @@
       "Collapses to icons under 1024 px, becomes a tab bar on phones."
     ],
     "implementation": [
-      "Group sections with collapsible headers."
+      "Group sections with collapsible headers.",
+      "Compose SidebarSection and SidebarItem; header and footer hold the workspace switcher and user row.",
+      "collapsed shows icons only at 64 px; collapsed items keep their names as labels."
     ],
     "commonMistakes": [
       "Sticky sidebars that trap content on small screens."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "sidebar-workspace"
+  ]
 }

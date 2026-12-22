@@ -5,7 +5,7 @@
   "title": "Menu",
   "category": "Overlays",
   "summary": "A popover list of actions with icons, groups and a search field.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -36,14 +36,19 @@
   },
   "guidance": {
     "design": [
-      "Overlay shadow, 12 px radius, 34 px items."
+      "Overlay shadow, 12 px radius, 36 px items (size.controlMd).",
+      "Destructive items go last, after a separator."
     ],
     "implementation": [
-      "Separate destructive items."
+      "Separate destructive items with MenuSeparator.",
+      "Add `searchable` once a menu passes about eight items."
     ],
     "commonMistakes": [
       "Long menus without search."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "menu-row-actions",
+    "menu-columns-search"
+  ]
 }

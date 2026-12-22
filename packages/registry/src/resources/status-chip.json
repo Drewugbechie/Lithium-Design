@@ -51,7 +51,7 @@
   "guidance": {
     "design": [
       "Outline for lists and tables, solid for one status per view, soft for background systems.",
-      "Use the 24 px size in dense rows."
+      "Three sizes: md (36 px) by default, sm (24 px) for lists and compact rows, xs (20 px, size.chipXs) for data table cells."
     ],
     "implementation": [
       "Pass busy for work in progress; it swaps the icon for a spinner."
@@ -63,6 +63,7 @@
   },
   "exampleIds": [
     "status-chip-outline-solid",
-    "status-chip-soft"
+    "status-chip-soft",
+    "status-chip-sizes"
   ]
 }

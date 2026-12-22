@@ -5,7 +5,7 @@
   "title": "Accordion",
   "category": "Navigation",
   "summary": "Expandable rows for FAQs and optional detail.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -40,11 +40,15 @@
       "One row open by default."
     ],
     "implementation": [
-      "Animate height at the base duration."
+      "Animate height at the base duration.",
+      "Several rows can be open; pass type=\"single\" for strict one-at-a-time lists.",
+      "The chevron turns over motion.duration.base; under reduced motion it changes at once."
     ],
     "commonMistakes": [
       "Hiding required information."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "accordion-payout-faq"
+  ]
 }

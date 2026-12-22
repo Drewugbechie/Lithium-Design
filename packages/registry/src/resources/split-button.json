@@ -5,7 +5,7 @@
   "title": "Split button",
   "category": "Actions",
   "summary": "A floating dark pill with a main action and a menu of related actions.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -37,14 +37,18 @@
   },
   "guidance": {
     "design": [
-      "Use once per detail view, bottom right."
+      "Once per detail view, bottom right, 44 px (size.controlLg).",
+      "The menu opens above the pill and holds related actions only."
     ],
     "implementation": [
-      "Compose Button and Menu."
+      "Compose with MenuItem and MenuSeparator through the menu prop.",
+      "Name the subject: subject=\"post\" labels the menu button \"More post actions\"."
     ],
     "commonMistakes": [
       "Hiding the main action inside the menu."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "split-button-review"
+  ]
 }

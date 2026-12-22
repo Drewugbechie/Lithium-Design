@@ -5,7 +5,7 @@
   "title": "Date range picker",
   "category": "Forms",
   "summary": "A field that opens a calendar for a single date or range.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -36,14 +36,18 @@
   },
   "guidance": {
     "design": [
-      "Range ends are solid blue, days between are blue 50."
+      "Range ends are solid blue, days between are blue 50.",
+      "Presets sit on the left for ranges people pick often."
     ],
     "implementation": [
-      "Accept typed dates as well as clicks."
+      "Accept typed dates as well as clicks: \"14 Mar 2026\", \"14/03/2026\" or ISO.",
+      "Use minDate to disable past days."
     ],
     "commonMistakes": [
       "Forcing calendar clicks for every date."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "date-picker-posting-window"
+  ]
 }

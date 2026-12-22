@@ -5,7 +5,7 @@
   "title": "Detail view",
   "category": "Layout",
   "summary": "A summary list on the left, details, a note and line items on the right, with a floating action.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -45,11 +45,15 @@
       "Summary list left at 260 px."
     ],
     "implementation": [
-      "Pin the primary action bottom right."
+      "Pin the primary action bottom right.",
+      "Built as DetailView with summary (an aside, 260 px), children (main) and action (sticky bottom right, usually SplitButton).",
+      "Set mainAs=\"div\" when the page already has a main landmark."
     ],
     "commonMistakes": [
       "Hiding the primary action in a menu."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "detail-view-invoice"
+  ]
 }

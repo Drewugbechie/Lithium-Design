@@ -74,10 +74,17 @@ describe('published registry', () => {
 
   it('keeps planned resources experimental and without contracts', async () => {
     const planned = (await load()).resources.filter((item) => !item.implemented)
-    expect(planned.length).toBeGreaterThan(30)
+    // Every item may be built; any that are still planned must stay experimental
     for (const item of planned) {
       expect(item.status).toBe('experimental')
       expect(item.contract).toBeUndefined()
+    }
+  })
+
+  it('gives every implemented resource a contract and at least one example', async () => {
+    for (const item of (await load()).resources.filter((resource) => resource.implemented)) {
+      expect(item.contract, item.id).toBeDefined()
+      expect(item.exampleIds.length, item.id).toBeGreaterThan(0)
     }
   })
 

@@ -5,7 +5,7 @@
   "title": "Dot matrix chart",
   "category": "Charts",
   "summary": "Bars drawn as 6 px dots on a full grid of empty dots.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -41,11 +41,15 @@
       "One series colour, empty dots use the grid tint."
     ],
     "implementation": [
-      "Label five evenly spaced dates."
+      "Label five evenly spaced dates.",
+      "Built as DotMatrixChart: data, summary (the range as text), rows, max, one series color and labelCount.",
+      "Columns are buttons with roving focus and a tooltip, so values are reachable by keyboard."
     ],
     "commonMistakes": [
       "Using several colours."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "dot-matrix-chart-revenue"
+  ]
 }

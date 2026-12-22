@@ -11,7 +11,7 @@ const [primitives, light, dark] = await Promise.all([
 
 function flatten(value, path = [], inheritedType) {
   const type = value?.$type ?? inheritedType
-  if (value && typeof value === 'object' && '$value' in value) return [{ path, type, value: value.$value }]
+  if (value && typeof value === 'object' && '$value' in value) return [{ path, type, value: value.$value, extensions: value.$extensions }]
   return Object.entries(value ?? {})
     .filter(([key]) => !key.startsWith('$'))
     .flatMap(([key, child]) => flatten(child, [...path, key], type))
@@ -30,7 +30,12 @@ function resolveValue(value, stack = []) {
 }
 
 const unit = (value) => `${value.value}${value.unit}`
-function cssValue(value, type) {
+function cssValue(value, type, extensions) {
+  if (type === 'gradient') {
+    // DTCG gradient stops; the angle lives in $extensions because the format has no direction
+    const stops = value.map((stop) => `${resolveValue(stop.color)} ${stop.position * 100}%`).join(', ')
+    return `linear-gradient(${extensions?.['com.lithium.angle'] ?? '180deg'}, ${stops})`
+  }
   const resolved = resolveValue(value)
   if (type === 'dimension' || type === 'duration') return unit(resolved)
   if (type === 'fontFamily') return resolved.map((item) => item.includes(' ') ? `"${item}"` : item).join(', ')
@@ -45,7 +50,7 @@ function cssValue(value, type) {
 const cssName = (path) => `--li-${path.join('-').replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`
 const declarations = (entries) => entries
   .sort((a, b) => a.path.join('.').localeCompare(b.path.join('.')))
-  .map((entry) => `  ${cssName(entry.path)}: ${cssValue(entry.value, entry.type)};`)
+  .map((entry) => `  ${cssName(entry.path)}: ${cssValue(entry.value, entry.type, entry.extensions)};`)
   .join('\n')
 
 const lightEntries = flatten(light)

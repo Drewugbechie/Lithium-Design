@@ -5,7 +5,7 @@
   "title": "Breadcrumbs",
   "category": "Navigation",
   "summary": "Shows where a page sits, with a collapsed variant.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -32,14 +32,18 @@
   },
   "guidance": {
     "design": [
-      "Collapse middle levels into a menu."
+      "Collapse middle levels into a menu.",
+      "The current page is text.primary medium and not a link."
     ],
     "implementation": [
-      "Last item is not a link."
+      "Last item is not a link.",
+      "Paths longer than maxItems (4) collapse to the first level, a \"…\" menu and the current page."
     ],
     "commonMistakes": [
       "Using breadcrumbs as the only navigation."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "breadcrumbs-campaign"
+  ]
 }

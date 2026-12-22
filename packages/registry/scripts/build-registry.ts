@@ -45,7 +45,7 @@ for (const filename of componentFiles) {
 async function publish(resource: AuthoredResource): Promise<PublishedResource> {
   const sourcePath = `packages/ui/src/components/${resource.id}.tsx`
   const sourceUrl = new URL(`src/components/${resource.id}.tsx`, uiRoot)
-  const implemented = resource.kind === 'component' && await exists(sourceUrl)
+  const implemented = resource.kind !== 'template' && await exists(sourceUrl)
 
   const examples = await Promise.all(resource.exampleIds.map(async (exampleId) => {
     const path = `packages/ui/examples/${resource.id}/${exampleId}.tsx`

@@ -5,7 +5,7 @@
   "title": "Radio group",
   "category": "Selection",
   "summary": "A vertical list of mutually exclusive options.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -35,14 +35,17 @@
   },
   "guidance": {
     "design": [
-      "Stack vertically with descriptions when needed."
+      "Stack vertically with descriptions when needed.",
+      "Pre-select the safest option, or none."
     ],
     "implementation": [
-      "Use a fieldset and legend."
+      "Native radios in a fieldset and legend."
     ],
     "commonMistakes": [
       "Pre-selecting a risky option."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "radio-group-access"
+  ]
 }

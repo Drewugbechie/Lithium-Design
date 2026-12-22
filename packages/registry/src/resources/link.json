@@ -5,7 +5,7 @@
   "title": "Link",
   "category": "Navigation",
   "summary": "Inline, standalone and external links.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -37,11 +37,14 @@
       "Standalone links use an arrow."
     ],
     "implementation": [
-      "Use a native anchor."
+      "Use a native anchor.",
+      "External links open in a new tab and add \"(opens in a new tab)\" to their name."
     ],
     "commonMistakes": [
       "Links that look like buttons for actions."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "link-payout-schedule"
+  ]
 }

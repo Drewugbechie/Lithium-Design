@@ -5,7 +5,7 @@
   "title": "Bar chart",
   "category": "Charts",
   "summary": "Simple rounded bars with the current period highlighted.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -35,11 +35,15 @@
       "Highlight the latest bar in brand blue, others in blue 100."
     ],
     "implementation": [
-      "Five to twelve bars."
+      "Five to twelve bars.",
+      "Built as BarChart: data (label, value), label, highlight (defaults to the latest), formatValue and height.",
+      "Each bar is a button named \"Sun, $880\"; one tab stop, arrows and Home/End move, and the value shows in a tooltip on hover and focus."
     ],
     "commonMistakes": [
       "3D or gradient bars."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "bar-chart-week"
+  ]
 }

@@ -5,7 +5,7 @@
   "title": "Suggestion chip",
   "category": "Actions",
   "summary": "A brand-tinted chip for AI or quick actions.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -34,14 +34,18 @@
   },
   "guidance": {
     "design": [
-      "Use blue 50 fill with a sparkle icon."
+      "info.bg (blue 50) fill with a sparkle icon, 32 px.",
+      "Show three at most, under the content they change."
     ],
     "implementation": [
-      "Keep suggestions to three or fewer."
+      "Keep suggestions to three or fewer.",
+      "Pass loading with the -ing form of the label while it runs."
     ],
     "commonMistakes": [
       "Long suggestion text."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "suggestion-chip-brief"
+  ]
 }

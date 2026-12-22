@@ -5,7 +5,7 @@
   "title": "File upload",
   "category": "Forms",
   "summary": "A drop zone with uploading, done and error rows.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -33,14 +33,17 @@
   },
   "guidance": {
     "design": [
-      "Show size, progress and a clear error per file."
+      "Show size, progress and a clear error per file.",
+      "State the allowed types and size limit in the hint."
     ],
     "implementation": [
-      "Validate size and type before uploading."
+      "The component checks type and size before onAdd; you own the upload and pass progress back through files."
     ],
     "commonMistakes": [
       "Rejecting files without saying why."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "file-upload-brand-assets"
+  ]
 }

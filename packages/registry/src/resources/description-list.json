@@ -5,7 +5,7 @@
   "title": "Description list",
   "category": "Data display",
   "summary": "Label and value pairs aligned left and right.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -36,11 +36,15 @@
       "Labels tertiary, values primary and medium."
     ],
     "implementation": [
-      "Right-align values."
+      "Right-align values.",
+      "Built as DescriptionList with layout split or stacked and optional dividers.",
+      "Missing values read \"Not set\" (emptyText) in text.tertiary."
     ],
     "commonMistakes": [
       "Using a table for one record."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "description-list-invoice"
+  ]
 }

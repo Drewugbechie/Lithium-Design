@@ -5,7 +5,7 @@
   "title": "Work card",
   "category": "Data display",
   "summary": "A board card with an icon, title, ID, a sunken meta block and activity counts.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -37,11 +37,15 @@
       "Meta rows in a sunken block."
     ],
     "implementation": [
-      "Keep to three meta rows."
+      "Keep to three meta rows.",
+      "Built as KanbanCard: title (heading and link via href), reference, icon, tone, up to three meta rows, comment and file counts and owner.",
+      "The whole card is clickable through the title link; drag and drop belongs to the board."
     ],
     "commonMistakes": [
       "Overloading cards with fields."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "kanban-card-board"
+  ]
 }

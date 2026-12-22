@@ -5,7 +5,7 @@
   "title": "Hex mosaic",
   "category": "Charts",
   "summary": "Share of a total as hexagons coloured by series.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -41,11 +41,15 @@
       "Five series at most plus the empty tint."
     ],
     "implementation": [
-      "Each hex is a fixed slice."
+      "Each hex is a fixed slice.",
+      "Built as HexMosaic: items (name, value, series color), total for an empty remainder, cells and columns.",
+      "Generates a text summary of each share for its role=\"img\" name; pair it with LegendList."
     ],
     "commonMistakes": [
       "Using red or green as a series."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "hex-mosaic-revenue"
+  ]
 }

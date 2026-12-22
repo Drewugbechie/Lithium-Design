@@ -31,11 +31,14 @@ export function display(value: unknown): string {
   if (Array.isArray(value)) {
     if (value.every((item) => typeof item === 'number')) return `cubic-bezier(${value.join(', ')})`
     if (value.every((item) => typeof item === 'string')) return value.join(', ')
+    if (value.every((item) => item && typeof item === 'object' && 'position' in item)) return value.map((stop) => display(stop)).join(' → ')
     return value.map((layer) => display(layer)).join(', ')
   }
   if (value && typeof value === 'object') {
     const record = value as Record<string, unknown>
     if ('unit' in record) return `${String(record.value)}${String(record.unit)}`
+    // Gradient stop: show the resolved colour, so a gradient reads as start → end
+    if ('color' in record && 'position' in record) return String(resolveAlias(record.color))
     if ('offsetX' in record) return ['offsetX', 'offsetY', 'blur', 'spread'].map((key) => display(record[key])).join(' ') + ` ${String(record.color)}`
   }
   return String(value)

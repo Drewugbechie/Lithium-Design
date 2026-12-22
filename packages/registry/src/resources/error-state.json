@@ -5,7 +5,7 @@
   "title": "Error state",
   "category": "Loading and states",
   "summary": "Failed load, 404 and no-access states with recovery actions.",
-  "status": "experimental",
+  "status": "beta",
   "access": "free",
   "discovery": {
     "intents": [
@@ -42,11 +42,16 @@
       "Say what happened, that data is safe, and offer Try again."
     ],
     "implementation": [
-      "Keep the page shell around the error."
+      "Keep the page shell around the error.",
+      "Built as ErrorState with kind failed, not-found or no-access, each with its own icon tint and default copy.",
+      "onRetry adds Try again as the primary action; retrying shows it busy. size compact fits inside a card or table.",
+      "Uses role=\"alert\"."
     ],
     "commonMistakes": [
       "Blaming the user."
     ]
   },
-  "exampleIds": []
+  "exampleIds": [
+    "error-state-campaigns"
+  ]
 }
