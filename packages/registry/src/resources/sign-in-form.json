@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "sign-in-form",
+  "kind": "pattern",
+  "title": "Sign-in form",
+  "category": "Page patterns",
+  "summary": "Signing in with a provider, or email and password.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "sign in"
+    ],
+    "useFor": [
+      "the way into a product"
+    ],
+    "avoidFor": [
+      "creating a long profile (use Form layout)"
+    ],
+    "keywords": [
+      "login",
+      "auth",
+      "sso"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "text-field"
+    },
+    {
+      "type": "composes",
+      "target": "password-field"
+    },
+    {
+      "type": "composes",
+      "target": "button"
+    },
+    {
+      "type": "composes",
+      "target": "divider"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Labelled fields that password managers can fill."
+    ],
+    "keyboard": [
+      "Enter signs in."
+    ],
+    "dynamicContent": [
+      "An error is announced above the fields."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "384 px at most. Providers first, then email."
+    ],
+    "implementation": [
+      "Do not say whether the email or the password was wrong.",
+      "Keep the email after an error."
+    ],
+    "commonMistakes": [
+      "Turning off pasting."
+    ]
+  },
+  "exampleIds": [
+    "sign-in-form-providers"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "color-picker",
+  "kind": "component",
+  "title": "Colour picker",
+  "category": "Forms",
+  "summary": "Picks a colour from swatches or by hex.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "choose a colour"
+    ],
+    "useFor": [
+      "labels, brands and charts"
+    ],
+    "avoidFor": [
+      "app themes (use Theme picker)"
+    ],
+    "keywords": [
+      "swatch",
+      "hex",
+      "palette"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "theme-picker"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Every swatch has a colour name.",
+      "The chosen one has a tick, not only a ring."
+    ],
+    "keyboard": [
+      "Arrow keys move between swatches."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "32 px swatches with a hairline inside, so pale ones show."
+    ],
+    "implementation": [
+      "Offer six to twelve named colours first.",
+      "Check text contrast on the chosen colour."
+    ],
+    "commonMistakes": [
+      "Swatches with no names."
+    ]
+  },
+  "exampleIds": [
+    "color-picker-brand"
+  ]
+}

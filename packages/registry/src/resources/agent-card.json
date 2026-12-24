@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-card",
+  "kind": "pattern",
+  "title": "Agent card",
+  "category": "AI agents",
+  "summary": "An agent’s job, state and latest work, with ways to step in.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show an agent"
+    ],
+    "useFor": [
+      "a gallery of agents",
+      "an agent’s summary"
+    ],
+    "avoidFor": [
+      "a long list of runs (use Agent table)"
+    ],
+    "keywords": [
+      "bot",
+      "assistant",
+      "worker"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "agent-status"
+    },
+    {
+      "type": "alternative-to",
+      "target": "agent-table"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "An article named after the agent.",
+      "Its activity is a status, so changes are announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "A 44 px square mark. Tone tells agents apart, never state.",
+      "Name, job, activity, facts, actions, in that order."
+    ],
+    "implementation": [
+      "Describe the job in one sentence that starts with a verb.",
+      "Always offer Pause while it works."
+    ],
+    "commonMistakes": [
+      "Giving agents human faces and names that hide what they do."
+    ]
+  },
+  "exampleIds": [
+    "agent-card-working"
+  ]
+}

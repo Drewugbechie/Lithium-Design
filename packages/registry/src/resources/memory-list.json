@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "memory-list",
+  "kind": "component",
+  "title": "Memory list",
+  "category": "AI agents",
+  "summary": "What an AI remembers, which people can correct and delete.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "manage AI memory"
+    ],
+    "useFor": [
+      "products that keep facts between chats"
+    ],
+    "avoidFor": [
+      "chat history (use Conversation list)"
+    ],
+    "keywords": [
+      "personalisation",
+      "facts",
+      "privacy"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "settings-list"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Edit and Forget name the memory they act on."
+    ],
+    "keyboard": [
+      "Tab reaches Edit and Forget."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Full sentences, with where each came from."
+    ],
+    "implementation": [
+      "Forget at once, everywhere.",
+      "Say when something new is remembered."
+    ],
+    "commonMistakes": [
+      "Keeping things people cannot see."
+    ]
+  },
+  "exampleIds": [
+    "memory-list-facts"
+  ]
+}

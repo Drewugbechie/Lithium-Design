@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "voice-input",
+  "kind": "component",
+  "title": "Voice input",
+  "category": "AI conversation",
+  "summary": "Speaks a prompt instead of typing it.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "dictate a prompt"
+    ],
+    "useFor": [
+      "chat on phones",
+      "hands-free use"
+    ],
+    "avoidFor": [
+      "voice calls"
+    ],
+    "keywords": [
+      "microphone",
+      "dictation",
+      "speech"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "prompt-input"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Every state is in words: Listening, Writing it down, blocked.",
+      "The sound bars are hidden from screen readers."
+    ],
+    "keyboard": [
+      "Tab reaches Cancel and Use."
+    ],
+    "dynamicContent": [
+      "Status changes are announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "28 bars in action.primary that follow the sound.",
+      "Cancel on the left, use on the right."
+    ],
+    "implementation": [
+      "Ask for the microphone on the first press, never on load.",
+      "Put the text in the prompt box so it can be corrected."
+    ],
+    "commonMistakes": [
+      "Sending what was heard without letting people check it."
+    ]
+  },
+  "exampleIds": [
+    "voice-input-recording"
+  ]
+}

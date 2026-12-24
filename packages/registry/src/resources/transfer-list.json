@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "transfer-list",
+  "kind": "component",
+  "title": "Transfer list",
+  "category": "Selection",
+  "summary": "Moves items between two lists.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "choose several from a long list"
+    ],
+    "useFor": [
+      "report columns",
+      "adding people to a group"
+    ],
+    "avoidFor": [
+      "under about seven items (use Checkbox)"
+    ],
+    "keywords": [
+      "dual list",
+      "assign",
+      "columns"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "checkbox"
+    },
+    {
+      "type": "alternative-to",
+      "target": "combobox"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Two named groups of checkboxes.",
+      "The arrows say where they move things."
+    ],
+    "keyboard": [
+      "Tab moves through items and arrows. Space ticks."
+    ],
+    "dynamicContent": [
+      "Each list’s count is announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Two equal cards with the arrows between.",
+      "They stack under 480 px and the arrows turn."
+    ],
+    "implementation": [
+      "Show the chosen side at the start, even if empty."
+    ],
+    "commonMistakes": [
+      "Using it for a handful of choices."
+    ]
+  },
+  "exampleIds": [
+    "transfer-list-columns"
+  ]
+}

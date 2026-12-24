@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "tree-view",
+  "kind": "component",
+  "title": "Tree view",
+  "category": "Navigation",
+  "summary": "Nested items such as files, opened with arrow keys.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "browse nested items"
+    ],
+    "useFor": [
+      "files and folders",
+      "teams"
+    ],
+    "avoidFor": [
+      "two levels of navigation (use Sidebar)"
+    ],
+    "keywords": [
+      "files",
+      "folders",
+      "hierarchy"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "sidebar"
+    },
+    {
+      "type": "alternative-to",
+      "target": "accordion"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "The tree pattern, with levels and open state."
+    ],
+    "keyboard": [
+      "Right opens, Left closes or goes to the parent. Up, Down, Home and End move."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "32 px rows, 20 px a level.",
+      "The open file uses action.selected."
+    ],
+    "implementation": [
+      "Open the path to the current item."
+    ],
+    "commonMistakes": [
+      "Clicking a folder that opens a page and also folds."
+    ]
+  },
+  "exampleIds": [
+    "tree-view-files"
+  ]
+}

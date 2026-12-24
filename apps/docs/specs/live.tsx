@@ -2,7 +2,10 @@
 
 /* Spec drawings that need a callback to show a part, such as a remove button or a formatted value. */
 import { useLayoutEffect, useRef, type ReactNode } from 'react'
-import { FileUpload, InputChip, Slider, type FileUploadProps, type InputChipProps, type SliderProps } from '@lithium/ui'
+import {
+  AgentQuestion, ArtifactPanel, FileUpload, InputChip, PasswordField, Slider, Tour,
+  type AgentQuestionProps, type ArtifactPanelProps, type PasswordFieldProps, type TourProps, type FileUploadProps, type InputChipProps, type SliderProps,
+} from '@lithium/ui'
 
 const noop = () => {}
 const formats = {
@@ -30,4 +33,24 @@ export function Reveal({ children }: { children: ReactNode }) {
 /** A File upload showing a fixed list of files. */
 export function StaticUpload(props: Omit<FileUploadProps, 'onAdd' | 'onRemove' | 'onCancel'>) {
   return <FileUpload {...props} onAdd={noop} onRemove={noop} onCancel={noop} />
+}
+
+export function AskingAgent(props: Omit<AgentQuestionProps, 'onAnswer' | 'onSkip'>) {
+  return <AgentQuestion {...props} onAnswer={noop} onSkip={noop} />
+}
+
+export function ClosableArtifact(props: Omit<ArtifactPanelProps, 'onClose'>) {
+  return <ArtifactPanel {...props} onClose={noop} />
+}
+
+export function StaticTour(props: Omit<TourProps, 'onClose' | 'onStepChange'>) {
+  return <Tour {...props} onClose={noop} onStepChange={noop} />
+}
+
+const passwordRules = [
+  { label: 'At least 12 characters', test: (value: string) => value.length >= 12 },
+  { label: 'A number or symbol', test: (value: string) => /[^a-z]/i.test(value) },
+]
+export function NewPasswordField(props: Omit<PasswordFieldProps, 'rules'>) {
+  return <PasswordField {...props} rules={passwordRules} />
 }

@@ -20,9 +20,14 @@ const resizable = new Set([
   'error-state', 'file-upload', 'form-layout', 'hex-mosaic', 'kanban-card', 'legend-list', 'metric-card', 'mobile-tab-bar', 'notification-list', 'page-header',
   'pagination', 'progress-bar', 'radio-group', 'selection-card', 'sidebar', 'skeleton', 'stacked-bar-chart', 'stepper', 'tabs', 'text-field', 'textarea',
   'tick-progress', 'widget-card', 'icon-picker', 'theme-picker',
+  'agent-card', 'agent-flow', 'agent-plan', 'agent-question', 'agent-table', 'approval-request', 'artifact-panel', 'assistant-panel', 'autonomy-control',
+  'carousel', 'chat-thread', 'code-block', 'comment', 'connector-card', 'context-meter', 'diff-view', 'event-calendar', 'footer', 'funnel-chart', 'generated-image',
+  'heatmap', 'lightbox', 'line-chart', 'list', 'memory-list', 'message', 'pricing-card', 'prompt-input', 'prompt-suggestions', 'reasoning', 'response-compare',
+  'run-trace', 'settings-list', 'split-view', 'tag-input', 'terminal', 'timeline', 'tool-call', 'top-bar', 'transfer-list', 'usage-card',
 ])
 // Of those, the ones whose layout changes at a breakpoint also get the phone, tablet and desktop presets
-const breakpoints = new Set(['action-card', 'card', 'data-table', 'detail-view', 'form-layout', 'kanban-card', 'metric-card', 'page-header', 'pagination', 'selection-card', 'stepper', 'widget-card'])
+const breakpoints = new Set(['action-card', 'card', 'data-table', 'detail-view', 'form-layout', 'kanban-card', 'metric-card', 'page-header', 'pagination', 'selection-card', 'stepper', 'widget-card',
+  'agent-flow', 'agent-table', 'autonomy-control', 'carousel', 'event-calendar', 'footer', 'pricing-card', 'prompt-suggestions', 'response-compare', 'run-trace', 'split-view', 'top-bar', 'transfer-list'])
 
 const cellKey = (cell: Cell, index: number) => `${index}-${cell.label}`
 
@@ -51,7 +56,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ id: 
   return (
     <article className="component-page">
       <header className="page-header">
-        <p className="eyebrow">{resource.kind === 'pattern' ? 'Pattern' : resource.category}</p>
+        <p className="eyebrow">{resource.category}</p>
         <div className="title-row">
           <h1>{resource.title}</h1>
           {!resource.implemented && <StatusChip status="unknown" appearance="soft" size="sm">Planned</StatusChip>}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "toolbar",
+  "kind": "component",
+  "title": "Toolbar",
+  "category": "Actions",
+  "summary": "A row of related controls with one tab stop.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "group tools"
+    ],
+    "useFor": [
+      "text editors",
+      "tools over a selection"
+    ],
+    "avoidFor": [
+      "page actions (use Page header)"
+    ],
+    "keywords": [
+      "formatting",
+      "actions"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "toggle-button"
+    },
+    {
+      "type": "composes",
+      "target": "icon-button"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "role=\"toolbar\" with a name."
+    ],
+    "keyboard": [
+      "Left and Right move between tools. Home and End jump to the ends."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "28 or 36 px controls, 2 px apart, 4 px padding.",
+      "Floating uses shadow.floating."
+    ],
+    "implementation": [
+      "Put the most used tools first.",
+      "Give icon tools a Tooltip."
+    ],
+    "commonMistakes": [
+      "More than about ten tools in one row."
+    ]
+  },
+  "exampleIds": [
+    "toolbar-formatting"
+  ]
+}

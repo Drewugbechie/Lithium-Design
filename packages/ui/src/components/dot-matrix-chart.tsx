@@ -1,7 +1,8 @@
 'use client'
 
 import type { HTMLAttributes } from 'react'
-import { defaultFormat, useChartColumns } from '../chart.js'
+import { useChartColumns } from '../chart.js'
+import { defaultFormat } from '../format.js'
 import { cx } from '../cx.js'
 import type { SeriesColor } from './legend-list.js'
 

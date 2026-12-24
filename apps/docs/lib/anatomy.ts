@@ -1,4 +1,4 @@
-/** Anatomy drawings captured from the design canvas (public/anatomy/<id>.webp, 2x) and the parts they number. */
+/** Anatomy drawings shared with the design canvas (public/anatomy/<id>.webp, 2x) and the parts they number. */
 export type AnatomyPart = { name: string; desc: string }
 export const anatomy: Record<string, { width: number; height: number; parts: AnatomyPart[] }> = {
  "accordion": {
@@ -53,6 +53,162 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "agent-card": {
+  "width": 432,
+  "height": 426,
+  "parts": [
+   {
+    "name": "Mark",
+    "desc": "44 px, tells agents apart"
+   },
+   {
+    "name": "State",
+    "desc": "an Agent status"
+   },
+   {
+    "name": "Name and job",
+    "desc": "one sentence"
+   },
+   {
+    "name": "Activity",
+    "desc": "what it is doing now"
+   },
+   {
+    "name": "Facts",
+    "desc": "two or three"
+   },
+   {
+    "name": "Action",
+    "desc": "step in, pause or review"
+   }
+  ]
+ },
+ "agent-flow": {
+  "width": 902,
+  "height": 288,
+  "parts": [
+   {
+    "name": "Step",
+    "desc": "press it for details"
+   },
+   {
+    "name": "Mark",
+    "desc": "a person or an agent"
+   },
+   {
+    "name": "State",
+    "desc": "done, running or waiting"
+   },
+   {
+    "name": "Parallel",
+    "desc": "steps that run together"
+   }
+  ]
+ },
+ "agent-plan": {
+  "width": 580,
+  "height": 418,
+  "parts": [
+   {
+    "name": "Goal",
+    "desc": "what the plan is for"
+   },
+   {
+    "name": "Count",
+    "desc": "announced as steps finish"
+   },
+   {
+    "name": "Fold",
+    "desc": "keeps the header"
+   },
+   {
+    "name": "Step mark",
+    "desc": "18 px, shape and colour"
+   },
+   {
+    "name": "Step",
+    "desc": "starts with a verb"
+   },
+   {
+    "name": "Detail",
+    "desc": "what it found"
+   }
+  ]
+ },
+ "agent-question": {
+  "width": 580,
+  "height": 418,
+  "parts": [
+   {
+    "name": "Question",
+    "desc": "one decision"
+   },
+   {
+    "name": "Option",
+    "desc": "the whole row presses it"
+   },
+   {
+    "name": "What it means",
+    "desc": "one line"
+   },
+   {
+    "name": "Another answer",
+    "desc": "in their own words"
+   },
+   {
+    "name": "You decide",
+    "desc": "lets the agent choose"
+   },
+   {
+    "name": "Continue",
+    "desc": "once something is chosen"
+   }
+  ]
+ },
+ "agent-status": {
+  "width": 191,
+  "height": 144,
+  "parts": [
+   {
+    "name": "Icon",
+    "desc": "a spinner while it works"
+   },
+   {
+    "name": "Words",
+    "desc": "always shown"
+   }
+  ]
+ },
+ "agent-table": {
+  "width": 800,
+  "height": 426,
+  "parts": [
+   {
+    "name": "Needs you",
+    "desc": "how many are waiting"
+   },
+   {
+    "name": "Agent",
+    "desc": "one tone for each"
+   },
+   {
+    "name": "Task",
+    "desc": "what it was asked to do"
+   },
+   {
+    "name": "State",
+    "desc": "an Agent status"
+   },
+   {
+    "name": "Time and cost",
+    "desc": "for every run"
+   },
+   {
+    "name": "Action",
+    "desc": "only where one is needed"
+   }
+  ]
+ },
  "alert": {
   "width": 532,
   "height": 208,
@@ -80,6 +236,150 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Dismiss",
     "desc": "optional; only for alerts that can wait"
+   }
+  ]
+ },
+ "anchor-nav": {
+  "width": 340,
+  "height": 286,
+  "parts": [
+   {
+    "name": "Label",
+    "desc": "On this page"
+   },
+   {
+    "name": "Current",
+    "desc": "2 px action.primary"
+   },
+   {
+    "name": "Nested",
+    "desc": "one level in"
+   },
+   {
+    "name": "Section",
+    "desc": "matches its heading"
+   }
+  ]
+ },
+ "approval-request": {
+  "width": 600,
+  "height": 381,
+  "parts": [
+   {
+    "name": "Risk",
+    "desc": "blue, or red for high risk"
+   },
+   {
+    "name": "Question",
+    "desc": "says exactly what will happen"
+   },
+   {
+    "name": "Facts",
+    "desc": "who, what and how much"
+   },
+   {
+    "name": "No",
+    "desc": "the same size as yes"
+   },
+   {
+    "name": "Yes",
+    "desc": "repeats the action"
+   }
+  ]
+ },
+ "artifact-panel": {
+  "width": 760,
+  "height": 352,
+  "parts": [
+   {
+    "name": "Icon",
+    "desc": "the kind of thing it is"
+   },
+   {
+    "name": "Title",
+    "desc": "names the panel"
+   },
+   {
+    "name": "Views",
+    "desc": "read, source or preview"
+   },
+   {
+    "name": "Versions",
+    "desc": "every one is kept"
+   },
+   {
+    "name": "Content",
+    "desc": "the work itself, it scrolls"
+   }
+  ]
+ },
+ "assistant-panel": {
+  "width": 520,
+  "height": 680,
+  "parts": [
+   {
+    "name": "Name",
+    "desc": "and what it can see"
+   },
+   {
+    "name": "New chat and close",
+    "desc": "the chat is kept"
+   },
+   {
+    "name": "Conversation",
+    "desc": "a Chat thread"
+   },
+   {
+    "name": "Tool call",
+    "desc": "what it looked at"
+   },
+   {
+    "name": "Prompt box",
+    "desc": "stays in place"
+   }
+  ]
+ },
+ "attachment": {
+  "width": 356,
+  "height": 170,
+  "parts": [
+   {
+    "name": "Icon or thumbnail",
+    "desc": "36 px"
+   },
+   {
+    "name": "Name",
+    "desc": "cut off past 240 px"
+   },
+   {
+    "name": "Type and size",
+    "desc": "or why it failed"
+   },
+   {
+    "name": "Remove",
+    "desc": "names the file"
+   }
+  ]
+ },
+ "autonomy-control": {
+  "width": 640,
+  "height": 230,
+  "parts": [
+   {
+    "name": "Question",
+    "desc": "names the control"
+   },
+   {
+    "name": "Level",
+    "desc": "fills from careful to free"
+   },
+   {
+    "name": "Chosen",
+    "desc": "medium weight"
+   },
+   {
+    "name": "Meaning",
+    "desc": "what it does without asking"
    }
   ]
  },
@@ -233,6 +533,46 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "carousel": {
+  "width": 680,
+  "height": 286,
+  "parts": [
+   {
+    "name": "Slide",
+    "desc": "swipe or page"
+   },
+   {
+    "name": "Position",
+    "desc": "in words"
+   },
+   {
+    "name": "Back",
+    "desc": "off at the start"
+   },
+   {
+    "name": "Next",
+    "desc": "off at the end"
+   }
+  ]
+ },
+ "chat-thread": {
+  "width": 680,
+  "height": 440,
+  "parts": [
+   {
+    "name": "Person",
+    "desc": "a bubble on the right"
+   },
+   {
+    "name": "AI",
+    "desc": "text on the page, on the left"
+   },
+   {
+    "name": "Scroll area",
+    "desc": "follows new text until you scroll up"
+   }
+  ]
+ },
  "checkbox": {
   "width": 412,
   "height": 151,
@@ -248,6 +588,72 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Description",
     "desc": "optional, 12 px"
+   }
+  ]
+ },
+ "citation": {
+  "width": 600,
+  "height": 267,
+  "parts": [
+   {
+    "name": "Mark",
+    "desc": "18 px, straight after the claim"
+   },
+   {
+    "name": "Number",
+    "desc": "matches the mark"
+   },
+   {
+    "name": "Title",
+    "desc": "opens in a new tab"
+   },
+   {
+    "name": "Site",
+    "desc": "where it comes from"
+   }
+  ]
+ },
+ "code-block": {
+  "width": 680,
+  "height": 353,
+  "parts": [
+   {
+    "name": "Name",
+    "desc": "file or language"
+   },
+   {
+    "name": "Copy",
+    "desc": "copies without line numbers"
+   },
+   {
+    "name": "Line number",
+    "desc": "hidden from screen readers"
+   },
+   {
+    "name": "Marked line",
+    "desc": "info.bg"
+   }
+  ]
+ },
+ "color-picker": {
+  "width": 352,
+  "height": 232,
+  "parts": [
+   {
+    "name": "Label",
+    "desc": "what the colour is for"
+   },
+   {
+    "name": "Swatch",
+    "desc": "32 px, with a name"
+   },
+   {
+    "name": "Chosen",
+    "desc": "a tick"
+   },
+   {
+    "name": "Custom",
+    "desc": "any hex"
    }
   ]
  },
@@ -308,6 +714,172 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Footer",
     "desc": "the keys that work, on bg.tray"
+   }
+  ]
+ },
+ "comment": {
+  "width": 560,
+  "height": 287,
+  "parts": [
+   {
+    "name": "Writer",
+    "desc": "photo or initials"
+   },
+   {
+    "name": "Name and time",
+    "desc": "on one line"
+   },
+   {
+    "name": "Text",
+    "desc": "what they said"
+   },
+   {
+    "name": "Actions",
+    "desc": "reply and resolve"
+   },
+   {
+    "name": "Replies",
+    "desc": "one level deep"
+   }
+  ]
+ },
+ "connector-card": {
+  "width": 600,
+  "height": 228,
+  "parts": [
+   {
+    "name": "Icon",
+    "desc": "the service"
+   },
+   {
+    "name": "Name",
+    "desc": "the service’s own name"
+   },
+   {
+    "name": "State",
+    "desc": "connected or sign in again"
+   },
+   {
+    "name": "Purpose",
+    "desc": "what it is for"
+   },
+   {
+    "name": "Access",
+    "desc": "what it may do"
+   },
+   {
+    "name": "Action",
+    "desc": "connect or manage"
+   }
+  ]
+ },
+ "consent-banner": {
+  "width": 568,
+  "height": 274,
+  "parts": [
+   {
+    "name": "Title",
+    "desc": "says what it is about"
+   },
+   {
+    "name": "Reason",
+    "desc": "in one or two lines"
+   },
+   {
+    "name": "Reject",
+    "desc": "the same look as Accept"
+   },
+   {
+    "name": "Accept",
+    "desc": "never brighter"
+   },
+   {
+    "name": "Choose",
+    "desc": "opens the list"
+   }
+  ]
+ },
+ "context-menu": {
+  "width": 556,
+  "height": 311,
+  "parts": [
+   {
+    "name": "Area",
+    "desc": "right-click or press and hold"
+   },
+   {
+    "name": "Keyboard",
+    "desc": "Shift and F10"
+   },
+   {
+    "name": "Menu",
+    "desc": "opens at the pointer"
+   },
+   {
+    "name": "Action",
+    "desc": "the same as in a visible Menu"
+   }
+  ]
+ },
+ "context-meter": {
+  "width": 560,
+  "height": 184,
+  "parts": [
+   {
+    "name": "Label",
+    "desc": "what is measured"
+   },
+   {
+    "name": "Used",
+    "desc": "rounded numbers"
+   },
+   {
+    "name": "Bar",
+    "desc": "one colour for each part"
+   },
+   {
+    "name": "Parts",
+    "desc": "what takes the room"
+   }
+  ]
+ },
+ "conversation-list": {
+  "width": 380,
+  "height": 412,
+  "parts": [
+   {
+    "name": "New chat",
+    "desc": "always first"
+   },
+   {
+    "name": "Date",
+    "desc": "newest group first"
+   },
+   {
+    "name": "Open chat",
+    "desc": "bg.sunken"
+   },
+   {
+    "name": "Running",
+    "desc": "an agent is still working"
+   },
+   {
+    "name": "Unread",
+    "desc": "a reply you have not seen"
+   }
+  ]
+ },
+ "copy-button": {
+  "width": 224,
+  "height": 148,
+  "parts": [
+   {
+    "name": "Icon",
+    "desc": "turns into a tick for two seconds"
+   },
+   {
+    "name": "Label",
+    "desc": "says what is copied"
    }
   ]
  },
@@ -501,6 +1073,46 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "diff-view": {
+  "width": 680,
+  "height": 282,
+  "parts": [
+   {
+    "name": "Name",
+    "desc": "the file or section"
+   },
+   {
+    "name": "Count",
+    "desc": "lines added and removed"
+   },
+   {
+    "name": "Decision",
+    "desc": "undo or keep"
+   },
+   {
+    "name": "Line number",
+    "desc": "before and after"
+   },
+   {
+    "name": "Removed",
+    "desc": "minus, danger.bg"
+   },
+   {
+    "name": "Added",
+    "desc": "plus, success.bg"
+   }
+  ]
+ },
+ "divider": {
+  "width": 440,
+  "height": 138,
+  "parts": [
+   {
+    "name": "Line",
+    "desc": "1 px, border.default"
+   }
+  ]
+ },
  "dot-matrix-chart": {
   "width": 350,
   "height": 228,
@@ -567,6 +1179,32 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "event-calendar": {
+  "width": 902,
+  "height": 606,
+  "parts": [
+   {
+    "name": "Month",
+    "desc": "announced when it changes"
+   },
+   {
+    "name": "Move",
+    "desc": "one month at a time"
+   },
+   {
+    "name": "Weekday",
+    "desc": "starts Monday or Sunday"
+   },
+   {
+    "name": "Today",
+    "desc": "action.primary"
+   },
+   {
+    "name": "Event",
+    "desc": "a colour edge and its time"
+   }
+  ]
+ },
  "file-upload": {
   "width": 552,
   "height": 412,
@@ -623,6 +1261,28 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "footer": {
+  "width": 902,
+  "height": 353,
+  "parts": [
+   {
+    "name": "Brand",
+    "desc": "twice as wide"
+   },
+   {
+    "name": "Group",
+    "desc": "names its links"
+   },
+   {
+    "name": "Link",
+    "desc": "plain words"
+   },
+   {
+    "name": "Legal",
+    "desc": "last line"
+   }
+  ]
+ },
  "form-layout": {
   "width": 1232,
   "height": 484,
@@ -653,6 +1313,28 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "funnel-chart": {
+  "width": 560,
+  "height": 450,
+  "parts": [
+   {
+    "name": "Step",
+    "desc": "in the order people take"
+   },
+   {
+    "name": "People",
+    "desc": "a full number"
+   },
+   {
+    "name": "Bar",
+    "desc": "from one left edge"
+   },
+   {
+    "name": "Kept and lost",
+    "desc": "in words"
+   }
+  ]
+ },
  "gauge": {
   "width": 412,
   "height": 302,
@@ -679,6 +1361,46 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "generated-image": {
+  "width": 390,
+  "height": 436,
+  "parts": [
+   {
+    "name": "Image",
+    "desc": "keeps the ratio that was asked for"
+   },
+   {
+    "name": "Prompt",
+    "desc": "the caption"
+   },
+   {
+    "name": "Action",
+    "desc": "save, vary or edit"
+   }
+  ]
+ },
+ "heatmap": {
+  "width": 640,
+  "height": 304,
+  "parts": [
+   {
+    "name": "Column",
+    "desc": "hours or days"
+   },
+   {
+    "name": "Row",
+    "desc": "names the row"
+   },
+   {
+    "name": "Cell",
+    "desc": "four steps of data.blue"
+   },
+   {
+    "name": "Key",
+    "desc": "from less to more"
+   }
+  ]
+ },
  "hex-mosaic": {
   "width": 424,
   "height": 220,
@@ -694,6 +1416,32 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Order",
     "desc": "series fill in share order, largest first"
+   }
+  ]
+ },
+ "hover-card": {
+  "width": 312,
+  "height": 215,
+  "parts": [
+   {
+    "name": "Link",
+    "desc": "works without the preview"
+   },
+   {
+    "name": "Preview",
+    "desc": "opens after 250 ms, stays while you point at it"
+   },
+   {
+    "name": "Picture",
+    "desc": "photo or initials"
+   },
+   {
+    "name": "Name",
+    "desc": "what the link leads to"
+   },
+   {
+    "name": "Detail",
+    "desc": "one or two facts"
    }
   ]
  },
@@ -738,6 +1486,20 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Tile",
     "desc": "44 px target, 20 px filled glyph, bg.surface on hover"
+   }
+  ]
+ },
+ "inline-edit": {
+  "width": 281,
+  "height": 156,
+  "parts": [
+   {
+    "name": "Text",
+    "desc": "reads like normal text"
+   },
+   {
+    "name": "Pencil",
+    "desc": "always shown"
    }
   ]
  },
@@ -793,6 +1555,20 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "keyboard-key": {
+  "width": 174,
+  "height": 144,
+  "parts": [
+   {
+    "name": "Key",
+    "desc": "24 px, 2 px lower edge"
+   },
+   {
+    "name": "Together",
+    "desc": "keys pressed at once"
+   }
+  ]
+ },
  "legend-list": {
   "width": 532,
   "height": 192,
@@ -819,6 +1595,38 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "lightbox": {
+  "width": 560,
+  "height": 226,
+  "parts": [
+   {
+    "name": "Picture",
+    "desc": "4 by 3, opens large"
+   },
+   {
+    "name": "Gap",
+    "desc": "8 px"
+   }
+  ]
+ },
+ "line-chart": {
+  "width": 680,
+  "height": 352,
+  "parts": [
+   {
+    "name": "Legend",
+    "desc": "names each line"
+   },
+   {
+    "name": "Lines",
+    "desc": "2 px, read with the arrow keys"
+   },
+   {
+    "name": "Labels",
+    "desc": "eight at most"
+   }
+  ]
+ },
  "link": {
   "width": 532,
   "height": 134,
@@ -842,6 +1650,58 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "External icon",
     "desc": "plus \"(opens in a new tab)\" for screen readers"
+   }
+  ]
+ },
+ "list": {
+  "width": 560,
+  "height": 316,
+  "parts": [
+   {
+    "name": "Leading",
+    "desc": "avatar or icon"
+   },
+   {
+    "name": "Title",
+    "desc": "the main words"
+   },
+   {
+    "name": "Detail",
+    "desc": "one quieter line"
+   },
+   {
+    "name": "Trailing",
+    "desc": "state or value"
+   },
+   {
+    "name": "Chevron",
+    "desc": "only if it goes somewhere"
+   }
+  ]
+ },
+ "memory-list": {
+  "width": 580,
+  "height": 368,
+  "parts": [
+   {
+    "name": "Count",
+    "desc": "how many it keeps"
+   },
+   {
+    "name": "Memory",
+    "desc": "a full sentence"
+   },
+   {
+    "name": "Source",
+    "desc": "where it came from"
+   },
+   {
+    "name": "Edit",
+    "desc": "correct it"
+   },
+   {
+    "name": "Forget",
+    "desc": "removes it everywhere"
    }
   ]
  },
@@ -876,6 +1736,54 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Destructive item",
     "desc": "last, in danger text, red tint on highlight"
+   }
+  ]
+ },
+ "message": {
+  "width": 680,
+  "height": 310,
+  "parts": [
+   {
+    "name": "AI mark",
+    "desc": "square, 28 px, decorative"
+   },
+   {
+    "name": "Writer and time",
+    "desc": "says who is speaking"
+   },
+   {
+    "name": "Text",
+    "desc": "no bubble, up to 70 characters a line"
+   },
+   {
+    "name": "Citation",
+    "desc": "right after the claim"
+   },
+   {
+    "name": "Actions",
+    "desc": "once the reply has finished"
+   }
+  ]
+ },
+ "message-actions": {
+  "width": 326,
+  "height": 148,
+  "parts": [
+   {
+    "name": "Versions",
+    "desc": "only when there is more than one"
+   },
+   {
+    "name": "Copy",
+    "desc": "copies the reply as text"
+   },
+   {
+    "name": "Rating",
+    "desc": "good or bad, one at a time"
+   },
+   {
+    "name": "Try again",
+    "desc": "keeps the old version"
    }
   ]
  },
@@ -928,6 +1836,32 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Badge",
     "desc": "count on the icon, danger.solid with a surface ring"
+   }
+  ]
+ },
+ "model-picker": {
+  "width": 408,
+  "height": 383,
+  "parts": [
+   {
+    "name": "Model",
+    "desc": "the one that will answer"
+   },
+   {
+    "name": "Chevron",
+    "desc": "opens the list"
+   },
+   {
+    "name": "Option",
+    "desc": "a plain name"
+   },
+   {
+    "name": "Use",
+    "desc": "what it does best"
+   },
+   {
+    "name": "Chosen",
+    "desc": "a tick"
    }
   ]
  },
@@ -1051,6 +1985,46 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "password-field": {
+  "width": 440,
+  "height": 232,
+  "parts": [
+   {
+    "name": "Label",
+    "desc": "always visible"
+   },
+   {
+    "name": "Password",
+    "desc": "pasting is allowed"
+   },
+   {
+    "name": "Show",
+    "desc": "turns dots into text"
+   },
+   {
+    "name": "Rule",
+    "desc": "a tick once met"
+   }
+  ]
+ },
+ "pin-input": {
+  "width": 400,
+  "height": 213,
+  "parts": [
+   {
+    "name": "Label",
+    "desc": "which code"
+   },
+   {
+    "name": "Boxes",
+    "desc": "one field drawn as boxes"
+   },
+   {
+    "name": "Help",
+    "desc": "where it was sent"
+   }
+  ]
+ },
  "popover": {
   "width": 392,
   "height": 262,
@@ -1077,6 +2051,32 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "pricing-card": {
+  "width": 392,
+  "height": 429,
+  "parts": [
+   {
+    "name": "Plan",
+    "desc": "a short name"
+   },
+   {
+    "name": "Recommended",
+    "desc": "one plan only"
+   },
+   {
+    "name": "Price",
+    "desc": "and what it is per"
+   },
+   {
+    "name": "Action",
+    "desc": "says the plan"
+   },
+   {
+    "name": "What you get",
+    "desc": "only what differs"
+   }
+  ]
+ },
  "progress-bar": {
   "width": 432,
   "height": 144,
@@ -1096,6 +2096,54 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Fill",
     "desc": "brand by default; warning and danger past thresholds"
+   }
+  ]
+ },
+ "prompt-input": {
+  "width": 680,
+  "height": 294,
+  "parts": [
+   {
+    "name": "Attachment",
+    "desc": "what goes with the prompt"
+   },
+   {
+    "name": "Text",
+    "desc": "grows with what is written"
+   },
+   {
+    "name": "Tools",
+    "desc": "attach and choose a model"
+   },
+   {
+    "name": "Send",
+    "desc": "action.ink, turns into Stop"
+   },
+   {
+    "name": "Hint",
+    "desc": "one quiet line"
+   }
+  ]
+ },
+ "prompt-suggestions": {
+  "width": 680,
+  "height": 285,
+  "parts": [
+   {
+    "name": "Label",
+    "desc": "what these are"
+   },
+   {
+    "name": "Icon",
+    "desc": "decorative"
+   },
+   {
+    "name": "Prompt",
+    "desc": "starts with a verb"
+   },
+   {
+    "name": "Detail",
+    "desc": "what it draws on"
    }
   ]
  },
@@ -1125,6 +2173,68 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "rating": {
+  "width": 340,
+  "height": 180,
+  "parts": [
+   {
+    "name": "Label",
+    "desc": "what is rated"
+   },
+   {
+    "name": "Star",
+    "desc": "data.orange once chosen"
+   },
+   {
+    "name": "Empty",
+    "desc": "outline only"
+   }
+  ]
+ },
+ "reasoning": {
+  "width": 600,
+  "height": 206,
+  "parts": [
+   {
+    "name": "Summary",
+    "desc": "how long it thought, opens the rest"
+   },
+   {
+    "name": "Chevron",
+    "desc": "turns when open"
+   },
+   {
+    "name": "Working",
+    "desc": "14 px, text.secondary"
+   }
+  ]
+ },
+ "response-compare": {
+  "width": 760,
+  "height": 322,
+  "parts": [
+   {
+    "name": "Question",
+    "desc": "what to judge"
+   },
+   {
+    "name": "Choice",
+    "desc": "the whole header presses it"
+   },
+   {
+    "name": "Facts",
+    "desc": "time or cost, never the model"
+   },
+   {
+    "name": "Reply",
+    "desc": "as people would see it"
+   },
+   {
+    "name": "Tie",
+    "desc": "they are about the same"
+   }
+  ]
+ },
  "ring-chart": {
   "width": 442,
   "height": 272,
@@ -1144,6 +2254,68 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Values",
     "desc": "as text next to the rings"
+   }
+  ]
+ },
+ "run-trace": {
+  "width": 800,
+  "height": 371,
+  "parts": [
+   {
+    "name": "Total",
+    "desc": "time for the whole run"
+   },
+   {
+    "name": "Step",
+    "desc": "indented under what started it"
+   },
+   {
+    "name": "Kind",
+    "desc": "agent, model or tool"
+   },
+   {
+    "name": "Bar",
+    "desc": "when it ran on a shared axis"
+   },
+   {
+    "name": "Time",
+    "desc": "right-aligned numbers"
+   }
+  ]
+ },
+ "scroll-area": {
+  "width": 440,
+  "height": 300,
+  "parts": [
+   {
+    "name": "Content",
+    "desc": "anything taller than the box"
+   },
+   {
+    "name": "Edge",
+    "desc": "shows there is more"
+   }
+  ]
+ },
+ "search-field": {
+  "width": 440,
+  "height": 183,
+  "parts": [
+   {
+    "name": "Icon",
+    "desc": "first, decorative"
+   },
+   {
+    "name": "Text",
+    "desc": "what to find"
+   },
+   {
+    "name": "Clear",
+    "desc": "only with text"
+   },
+   {
+    "name": "Count",
+    "desc": "announced"
    }
   ]
  },
@@ -1221,6 +2393,28 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "settings-list": {
+  "width": 640,
+  "height": 354,
+  "parts": [
+   {
+    "name": "Title",
+    "desc": "what is being set"
+   },
+   {
+    "name": "Setting",
+    "desc": "name and reason"
+   },
+   {
+    "name": "Control",
+    "desc": "saves at once"
+   },
+   {
+    "name": "Danger",
+    "desc": "last, danger.fg"
+   }
+  ]
+ },
  "sheet": {
   "width": 512,
   "height": 582,
@@ -1289,6 +2483,40 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "sign-in-form": {
+  "width": 504,
+  "height": 596,
+  "parts": [
+   {
+    "name": "Title",
+    "desc": "and one line"
+   },
+   {
+    "name": "Provider",
+    "desc": "first when there is one"
+   },
+   {
+    "name": "Or",
+    "desc": "splits the two ways"
+   },
+   {
+    "name": "Email",
+    "desc": "kept after an error"
+   },
+   {
+    "name": "Password",
+    "desc": "can be shown"
+   },
+   {
+    "name": "Forgot",
+    "desc": "right beside it"
+   },
+   {
+    "name": "Sign in",
+    "desc": "full width"
+   }
+  ]
+ },
  "skeleton": {
   "width": 432,
   "height": 226,
@@ -1337,6 +2565,16 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "sparkline": {
+  "width": 216,
+  "height": 148,
+  "parts": [
+   {
+    "name": "Line",
+    "desc": "96 by 28 px, dot at the latest"
+   }
+  ]
+ },
  "spinner": {
   "width": 312,
   "height": 152,
@@ -1378,6 +2616,24 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Menu button",
     "desc": "labelled \"More post actions\"; opens a Menu above the pill"
+   }
+  ]
+ },
+ "split-view": {
+  "width": 902,
+  "height": 340,
+  "parts": [
+   {
+    "name": "Start",
+    "desc": "the list"
+   },
+   {
+    "name": "Divider",
+    "desc": "drag or use the arrow keys"
+   },
+   {
+    "name": "End",
+    "desc": "the detail"
    }
   ]
  },
@@ -1513,6 +2769,54 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "tag-input": {
+  "width": 500,
+  "height": 209,
+  "parts": [
+   {
+    "name": "Label",
+    "desc": "what the tags are"
+   },
+   {
+    "name": "Tag",
+    "desc": "one short value"
+   },
+   {
+    "name": "Remove",
+    "desc": "names the tag"
+   },
+   {
+    "name": "Text",
+    "desc": "Enter or comma adds"
+   },
+   {
+    "name": "Help",
+    "desc": "and the limit"
+   }
+  ]
+ },
+ "terminal": {
+  "width": 680,
+  "height": 290,
+  "parts": [
+   {
+    "name": "Folder",
+    "desc": "where it ran"
+   },
+   {
+    "name": "Result",
+    "desc": "in words, with the exit code"
+   },
+   {
+    "name": "Copy",
+    "desc": "copies the command"
+   },
+   {
+    "name": "Command",
+    "desc": "darker than its output"
+   }
+  ]
+ },
  "text-field": {
   "width": 412,
   "height": 197,
@@ -1583,6 +2887,24 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "thinking-indicator": {
+  "width": 436,
+  "height": 164,
+  "parts": [
+   {
+    "name": "Step",
+    "desc": "what it is doing now"
+   },
+   {
+    "name": "Time",
+    "desc": "after about five seconds"
+   },
+   {
+    "name": "Detail",
+    "desc": "the file or page in hand"
+   }
+  ]
+ },
  "tick-progress": {
   "width": 332,
   "height": 196,
@@ -1602,6 +2924,54 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Ticks",
     "desc": "4 px wide, 3 px gaps; filled then empty"
+   }
+  ]
+ },
+ "time-picker": {
+  "width": 360,
+  "height": 414,
+  "parts": [
+   {
+    "name": "Label",
+    "desc": "always visible"
+   },
+   {
+    "name": "Time",
+    "desc": "24 or 12 hour"
+   },
+   {
+    "name": "Icon",
+    "desc": "opens the list"
+   },
+   {
+    "name": "Time in the list",
+    "desc": "every 30 minutes unless you set it"
+   },
+   {
+    "name": "Chosen",
+    "desc": "scrolled into view"
+   }
+  ]
+ },
+ "timeline": {
+  "width": 560,
+  "height": 275,
+  "parts": [
+   {
+    "name": "Mark",
+    "desc": "24 px, or a dot"
+   },
+   {
+    "name": "Event",
+    "desc": "what happened"
+   },
+   {
+    "name": "Time",
+    "desc": "as text"
+   },
+   {
+    "name": "Detail",
+    "desc": "only if it helps"
    }
   ]
  },
@@ -1631,6 +3001,72 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    }
   ]
  },
+ "toggle-button": {
+  "width": 230,
+  "height": 156,
+  "parts": [
+   {
+    "name": "Icon",
+    "desc": "18 px, decorative"
+   },
+   {
+    "name": "Label",
+    "desc": "the same on and off"
+   }
+  ]
+ },
+ "tool-call": {
+  "width": 640,
+  "height": 366,
+  "parts": [
+   {
+    "name": "Icon",
+    "desc": "the service or a tool"
+   },
+   {
+    "name": "Sentence",
+    "desc": "what happened"
+   },
+   {
+    "name": "Tool",
+    "desc": "its real name"
+   },
+   {
+    "name": "Time",
+    "desc": "how long it took"
+   },
+   {
+    "name": "State",
+    "desc": "done, running or failed"
+   },
+   {
+    "name": "Sent and returned",
+    "desc": "with private data hidden"
+   }
+  ]
+ },
+ "toolbar": {
+  "width": 378,
+  "height": 166,
+  "parts": [
+   {
+    "name": "On",
+    "desc": "action.selected"
+   },
+   {
+    "name": "Tool",
+    "desc": "28 or 36 px"
+   },
+   {
+    "name": "Separator",
+    "desc": "between groups"
+   },
+   {
+    "name": "Action",
+    "desc": "opens something"
+   }
+  ]
+ },
  "tooltip": {
   "width": 312,
   "height": 184,
@@ -1650,6 +3086,150 @@ export const anatomy: Record<string, { width: number; height: number; parts: Ana
    {
     "name": "Trigger",
     "desc": "usually an Icon button; the tooltip repeats its name"
+   }
+  ]
+ },
+ "top-bar": {
+  "width": 902,
+  "height": 180,
+  "parts": [
+   {
+    "name": "Brand",
+    "desc": "links home"
+   },
+   {
+    "name": "Current page",
+    "desc": "darker, medium"
+   },
+   {
+    "name": "Link",
+    "desc": "three to six"
+   },
+   {
+    "name": "Action",
+    "desc": "stays on phones"
+   }
+  ]
+ },
+ "tour": {
+  "width": 440,
+  "height": 271,
+  "parts": [
+   {
+    "name": "Title",
+    "desc": "the one thing to know"
+   },
+   {
+    "name": "Close",
+    "desc": "leaves the tour"
+   },
+   {
+    "name": "Text",
+    "desc": "one or two sentences"
+   },
+   {
+    "name": "Count",
+    "desc": "how far along"
+   },
+   {
+    "name": "Next",
+    "desc": "Done at the end"
+   }
+  ]
+ },
+ "transfer-list": {
+  "width": 640,
+  "height": 277,
+  "parts": [
+   {
+    "name": "List",
+    "desc": "names the side"
+   },
+   {
+    "name": "Count",
+    "desc": "announced"
+   },
+   {
+    "name": "Item",
+    "desc": "tick to move"
+   },
+   {
+    "name": "Move",
+    "desc": "across, or up and down on phones"
+   }
+  ]
+ },
+ "tree-view": {
+  "width": 400,
+  "height": 344,
+  "parts": [
+   {
+    "name": "Chevron",
+    "desc": "opens the folder"
+   },
+   {
+    "name": "Icon",
+    "desc": "folder or file"
+   },
+   {
+    "name": "Selected",
+    "desc": "action.selected"
+   },
+   {
+    "name": "Child",
+    "desc": "20 px a level"
+   }
+  ]
+ },
+ "usage-card": {
+  "width": 560,
+  "height": 367,
+  "parts": [
+   {
+    "name": "Plan",
+    "desc": "and when it resets"
+   },
+   {
+    "name": "Cost",
+    "desc": "the largest text"
+   },
+   {
+    "name": "Limit",
+    "desc": "used of the total"
+   },
+   {
+    "name": "Bar",
+    "desc": "orange from 80%"
+   },
+   {
+    "name": "Warning",
+    "desc": "in words"
+   },
+   {
+    "name": "Action",
+    "desc": "upgrade or set a limit"
+   }
+  ]
+ },
+ "voice-input": {
+  "width": 460,
+  "height": 156,
+  "parts": [
+   {
+    "name": "Cancel",
+    "desc": "throws the recording away"
+   },
+   {
+    "name": "Sound bars",
+    "desc": "follow the voice"
+   },
+   {
+    "name": "Time",
+    "desc": "or the current step"
+   },
+   {
+    "name": "Use",
+    "desc": "puts the words in the prompt"
    }
   ]
  },

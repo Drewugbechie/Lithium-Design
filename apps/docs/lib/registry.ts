@@ -3,25 +3,46 @@ import type { PublishedResource } from '@lithium/registry'
 
 export { registry }
 
-export const categoryOrder = [
-  'Actions', 'Forms', 'Selection', 'Data display', 'Charts', 'Status and feedback', 'Loading and states', 'Navigation', 'Overlays', 'Layout',
-]
+/**
+ * How the library is laid out, in the sidebar and on All components. AI comes first because it is what LithiumUI is
+ * for; then the order an interface is built in: act, fill in, move around, show, tell. Within a group, the pieces
+ * people reach for first lead. Anything not listed here still appears, after the rest of its group.
+ */
+const layout: Record<string, string[]> = {
+  'AI conversation': ['prompt-input', 'message', 'chat-thread', 'message-actions', 'thinking-indicator', 'reasoning', 'citation', 'attachment', 'prompt-suggestions', 'model-picker', 'voice-input', 'conversation-list', 'assistant-panel', 'response-compare'],
+  'AI agents': ['agent-status', 'agent-card', 'agent-table', 'agent-plan', 'tool-call', 'approval-request', 'agent-question', 'autonomy-control', 'agent-flow', 'run-trace', 'context-meter', 'usage-card', 'memory-list', 'connector-card'],
+  'AI output': ['artifact-panel', 'code-block', 'diff-view', 'terminal', 'generated-image'],
+  'Actions': ['button', 'icon-button', 'split-button', 'toggle-button', 'copy-button', 'suggestion-chip', 'toolbar'],
+  'Forms': ['form-layout', 'text-field', 'textarea', 'number-field', 'search-field', 'password-field', 'pin-input', 'select', 'combobox', 'tag-input', 'date-picker', 'time-picker', 'color-picker', 'slider', 'rating', 'file-upload', 'inline-edit'],
+  'Selection': ['checkbox', 'radio-group', 'switch', 'segmented-control', 'selection-card', 'filter-chip', 'input-chip', 'transfer-list', 'icon-picker', 'theme-picker'],
+  'Navigation': ['top-bar', 'sidebar', 'page-header', 'tabs', 'breadcrumbs', 'link', 'pagination', 'stepper', 'accordion', 'tree-view', 'anchor-nav', 'command-menu', 'mobile-tab-bar', 'footer'],
+  'Overlays': ['dialog', 'sheet', 'create-sheet', 'popover', 'menu', 'context-menu', 'tooltip', 'hover-card', 'tour', 'lightbox'],
+  'Layout': ['card', 'detail-view', 'split-view', 'scroll-area', 'carousel', 'divider'],
+  'Data display': ['data-table', 'list', 'description-list', 'legend-list', 'metric-card', 'widget-card', 'action-card', 'kanban-card', 'avatar', 'delta', 'tick-progress', 'timeline', 'event-calendar', 'comment', 'keyboard-key'],
+  'Charts': ['line-chart', 'bar-chart', 'stacked-bar-chart', 'sparkline', 'ring-chart', 'gauge', 'funnel-chart', 'heatmap', 'dot-matrix-chart', 'hex-mosaic'],
+  'Status and feedback': ['status-chip', 'badge', 'alert', 'banner', 'toast', 'notification-list'],
+  'Loading and states': ['spinner', 'skeleton', 'progress-bar', 'empty-state', 'error-state'],
+  'Page patterns': ['sign-in-form', 'settings-list', 'pricing-card', 'consent-banner'],
+}
 
 export type NavItem = { href: string; label: string; planned?: boolean; keywords?: string }
 export type NavGroup = { title: string; items: NavItem[] }
 
-const byCategory = (kind: PublishedResource['kind']) => {
-  const groups = new Map<string, PublishedResource[]>()
-  for (const resource of registry.resources.filter((item) => item.kind === kind)) {
-    groups.set(resource.category, [...(groups.get(resource.category) ?? []), resource])
-  }
-  return [...groups.entries()]
-    .sort(([a], [b]) => (categoryOrder.indexOf(a) + 100) % 100 - (categoryOrder.indexOf(b) + 100) % 100 || a.localeCompare(b))
-    .map(([category, items]) => ({ category, items: items.sort((a, b) => Number(b.implemented) - Number(a.implemented) || a.title.localeCompare(b.title)) }))
+const last = (index: number) => (index < 0 ? Infinity : index)
+const rank = (list: string[], a: string, b: string) => {
+  const [first, second] = [last(list.indexOf(a)), last(list.indexOf(b))]
+  return first === second ? 0 : first - second
 }
 
-export const componentGroups = byCategory('component')
-export const patternGroups = byCategory('pattern')
+/** Components and patterns together, by what they are for. */
+export const componentGroups = [...new Set(registry.resources.map((item) => item.category))]
+  .sort((a, b) => rank(Object.keys(layout), a, b) || a.localeCompare(b))
+  .map((category) => ({
+    category,
+    items: registry.resources
+      .filter((item) => item.category === category)
+      .sort((a, b) => rank(layout[category] ?? [], a.id, b.id) || a.title.localeCompare(b.title)),
+  }))
 
 export const foundationPages = [
   { slug: 'colour', title: 'Colour' },
@@ -53,7 +74,6 @@ export const navigation: NavGroup[] = [
   },
   { title: 'Foundations', items: foundationPages.map((page) => ({ href: `/docs/foundations/${page.slug}`, label: page.title })) },
   ...componentGroups.map(({ category, items }) => ({ title: category, items: items.map(toItem) })),
-  { title: 'Patterns', items: patternGroups.flatMap(({ items }) => items).sort((a, b) => a.title.localeCompare(b.title)).map(toItem) },
 ]
 
 export const counts = {

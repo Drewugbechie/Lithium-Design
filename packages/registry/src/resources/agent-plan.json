@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-plan",
+  "kind": "component",
+  "title": "Agent plan",
+  "category": "AI agents",
+  "summary": "The steps an agent will take, ticked off as it goes.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show an agent’s plan",
+      "show progress through steps"
+    ],
+    "useFor": [
+      "work that takes more than a minute",
+      "checking a plan before it starts"
+    ],
+    "avoidFor": [
+      "steps a person fills in (use Stepper)"
+    ],
+    "keywords": [
+      "todo",
+      "checklist",
+      "steps",
+      "progress"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "stepper"
+    },
+    {
+      "type": "recommended-with",
+      "target": "tool-call"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "An ordered list. Each step says its state in words.",
+      "The running step has aria-current."
+    ],
+    "keyboard": [
+      "Enter or Space folds the list."
+    ],
+    "dynamicContent": [
+      "The count is announced as steps finish."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "18 px marks joined by a hairline.",
+      "Finished steps stay, so people can see what was done."
+    ],
+    "implementation": [
+      "Show it before starting when the work costs time or money.",
+      "Mark a dropped step as skipped with the reason, do not remove it."
+    ],
+    "commonMistakes": [
+      "Changing the plan without saying so."
+    ]
+  },
+  "exampleIds": [
+    "agent-plan-running"
+  ]
+}

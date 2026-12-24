@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "response-compare",
+  "kind": "component",
+  "title": "Response compare",
+  "category": "AI conversation",
+  "summary": "Two or three replies side by side, to pick the better one.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "compare AI answers"
+    ],
+    "useFor": [
+      "rating models or prompts",
+      "choosing a draft"
+    ],
+    "avoidFor": [
+      "comparing plans (use Pricing card)"
+    ],
+    "keywords": [
+      "a b test",
+      "evaluation",
+      "preference"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "message"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A fieldset of radio buttons, so the choice is announced."
+    ],
+    "keyboard": [
+      "Arrow keys move between replies."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Equal cards. The chosen one has a 1 px action.primary ring.",
+      "They stack when each would be under 240 px."
+    ],
+    "implementation": [
+      "Shuffle which reply is first.",
+      "Keep labels neutral."
+    ],
+    "commonMistakes": [
+      "Naming the models before the choice is made."
+    ]
+  },
+  "exampleIds": [
+    "response-compare-two-replies"
+  ]
+}

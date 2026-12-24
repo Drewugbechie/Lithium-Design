@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "tool-call",
+  "kind": "component",
+  "title": "Tool call",
+  "category": "AI agents",
+  "summary": "One use of a tool, as a sentence that opens to the details.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show what a tool did"
+    ],
+    "useFor": [
+      "agents that search, read or change things"
+    ],
+    "avoidFor": [
+      "steps with no tool (use Agent plan)"
+    ],
+    "keywords": [
+      "function call",
+      "mcp",
+      "action"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "message"
+    },
+    {
+      "type": "recommended-with",
+      "target": "run-trace"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A button with aria-expanded.",
+      "Done, Running and Failed are said in words."
+    ],
+    "keyboard": [
+      "Enter or Space opens it."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "One 40 px line: icon, sentence, tool name, time, state.",
+      "A failed call has a danger.border."
+    ],
+    "implementation": [
+      "Write the title as what happened, in the past tense.",
+      "Hide keys and personal data from what was sent."
+    ],
+    "commonMistakes": [
+      "Showing raw JSON by default."
+    ]
+  },
+  "exampleIds": [
+    "tool-call-results"
+  ]
+}

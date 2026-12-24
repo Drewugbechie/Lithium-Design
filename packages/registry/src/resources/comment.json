@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "comment",
+  "kind": "component",
+  "title": "Comment",
+  "category": "Data display",
+  "summary": "What someone said about the work, with replies.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "discuss work"
+    ],
+    "useFor": [
+      "reviews of documents and designs"
+    ],
+    "avoidFor": [
+      "chat with an AI (use Message)"
+    ],
+    "keywords": [
+      "feedback",
+      "thread",
+      "reply"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "avatar"
+    },
+    {
+      "type": "alternative-to",
+      "target": "message"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "An article named with the writer and time."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Avatar, name and time, then text.",
+      "Replies go one level deep."
+    ],
+    "implementation": [
+      "Fold resolved threads, do not delete them."
+    ],
+    "commonMistakes": [
+      "Replies nested five levels deep."
+    ]
+  },
+  "exampleIds": [
+    "comment-thread"
+  ]
+}

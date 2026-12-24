@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "thinking-indicator",
+  "kind": "component",
+  "title": "Thinking indicator",
+  "category": "AI conversation",
+  "summary": "Says what the AI is doing before any words arrive.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show that an AI is working"
+    ],
+    "useFor": [
+      "the wait before a reply",
+      "a long step in an agent run"
+    ],
+    "avoidFor": [
+      "loading a page (use Skeleton)",
+      "known progress (use Progress bar)"
+    ],
+    "keywords": [
+      "loading",
+      "typing",
+      "shimmer",
+      "status"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "spinner"
+    },
+    {
+      "type": "recommended-with",
+      "target": "reasoning"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "role=\"status\", with the step as text.",
+      "The shimmer stops when reduced motion is on, and the words stay readable."
+    ],
+    "dynamicContent": [
+      "Changes to the label are announced. Change it only when the step changes."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "A slow shimmer over text.secondary.",
+      "Dots are for waits under about three seconds."
+    ],
+    "implementation": [
+      "Name the real step, such as Reading 4 files.",
+      "Show elapsed time after about five seconds."
+    ],
+    "commonMistakes": [
+      "Saying Thinking for a whole minute."
+    ]
+  },
+  "exampleIds": [
+    "thinking-indicator-steps"
+  ]
+}

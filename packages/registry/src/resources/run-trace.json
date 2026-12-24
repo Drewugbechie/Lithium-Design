@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "run-trace",
+  "kind": "component",
+  "title": "Run trace",
+  "category": "AI agents",
+  "summary": "Everything in an agent run, on one time axis.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "debug an agent run",
+      "see what was slow"
+    ],
+    "useFor": [
+      "developers and operators"
+    ],
+    "avoidFor": [
+      "people who only want the result"
+    ],
+    "keywords": [
+      "waterfall",
+      "spans",
+      "logs",
+      "observability"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "timeline"
+    },
+    {
+      "type": "recommended-with",
+      "target": "tool-call"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A list of buttons. Each says its name, kind, state and time.",
+      "The bars are hidden from screen readers."
+    ],
+    "keyboard": [
+      "Tab moves through the steps. Enter selects one."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Black for agents, blue for models, teal for tools, red for failures.",
+      "The bar moves under the name on small screens."
+    ],
+    "implementation": [
+      "Use depth to show what started what.",
+      "Keep failed tries in the list."
+    ],
+    "commonMistakes": [
+      "Hiding retries."
+    ]
+  },
+  "exampleIds": [
+    "run-trace-report"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "context-menu",
+  "kind": "component",
+  "title": "Context menu",
+  "category": "Overlays",
+  "summary": "Actions at the pointer, on right-click.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "offer quick actions"
+    ],
+    "useFor": [
+      "files, rows and canvases"
+    ],
+    "avoidFor": [
+      "the only place for an action (use Menu)"
+    ],
+    "keywords": [
+      "right click",
+      "actions"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "menu"
+    },
+    {
+      "type": "alternative-to",
+      "target": "menu"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "The menu pattern, named after its item."
+    ],
+    "keyboard": [
+      "Shift and F10 opens it. Arrow keys move. Escape closes and returns focus."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "The same look as Menu."
+    ],
+    "implementation": [
+      "Offer the same actions in a visible Menu."
+    ],
+    "commonMistakes": [
+      "Hiding an action where only right-click finds it."
+    ]
+  },
+  "exampleIds": [
+    "context-menu-file"
+  ]
+}

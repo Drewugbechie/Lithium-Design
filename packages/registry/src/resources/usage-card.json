@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "usage-card",
+  "kind": "pattern",
+  "title": "Usage card",
+  "category": "AI agents",
+  "summary": "How much of a plan is used and what it costs.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show plan limits",
+      "show spending"
+    ],
+    "useFor": [
+      "billing and settings pages"
+    ],
+    "avoidFor": [
+      "context in one chat (use Context meter)"
+    ],
+    "keywords": [
+      "quota",
+      "billing",
+      "credits",
+      "cost"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "context-meter"
+    },
+    {
+      "type": "recommended-with",
+      "target": "pricing-card"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Each limit is a meter with the value in words.",
+      "Low and reached are said in text."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Cost first in size, limits below.",
+      "The bar turns orange at 80%."
+    ],
+    "implementation": [
+      "Say when it resets.",
+      "Warn at 80% and offer a limit people can set."
+    ],
+    "commonMistakes": [
+      "Stopping work with no warning."
+    ]
+  },
+  "exampleIds": [
+    "usage-card-plan"
+  ]
+}

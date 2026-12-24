@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "copy-button",
+  "kind": "component",
+  "title": "Copy button",
+  "category": "Actions",
+  "summary": "Copies text and says it did.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "copy to the clipboard"
+    ],
+    "useFor": [
+      "links, keys and code"
+    ],
+    "avoidFor": [
+      "sharing to other apps"
+    ],
+    "keywords": [
+      "clipboard",
+      "duplicate"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "icon-button"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Copied is announced as a status.",
+      "Icon-only keeps its label as the name."
+    ],
+    "keyboard": [
+      "Enter or Space copies."
+    ],
+    "dynamicContent": [
+      "Copied or Copy failed is announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "The icon turns into a green tick for two seconds."
+    ],
+    "implementation": [
+      "Say what is copied: Copy link.",
+      "It needs a secure page. Handle failure in words."
+    ],
+    "commonMistakes": [
+      "Showing success only as a colour."
+    ]
+  },
+  "exampleIds": [
+    "copy-button-copies"
+  ]
+}

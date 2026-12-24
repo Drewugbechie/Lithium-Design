@@ -6,7 +6,7 @@ const root = path.resolve(__dirname, '../../..')
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8')
 
 // Set inline by components (style={{ '--li-…': … }}), so no stylesheet defines them
-const inline = new Set(['--li-chart-height', '--li-orb-a', '--li-orb-b', '--li-slider-from', '--li-slider-to', '--li-tray-columns'])
+const inline = new Set(['--li-chart-height', '--li-depth', '--li-level', '--li-orb-a', '--li-orb-b', '--li-slider-from', '--li-slider-to', '--li-split', '--li-tray-columns'])
 
 describe('CSS variables', () => {
   it('only uses --li-* variables that a token or a rule defines', () => {

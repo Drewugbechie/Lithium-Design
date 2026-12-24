@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "carousel",
+  "kind": "component",
+  "title": "Carousel",
+  "category": "Layout",
+  "summary": "Slides you swipe or page through.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show several items in one row"
+    ],
+    "useFor": [
+      "templates",
+      "screenshots"
+    ],
+    "avoidFor": [
+      "anything people must see (show it all)"
+    ],
+    "keywords": [
+      "slider",
+      "gallery",
+      "swipe"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "lightbox"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A named region. Each slide says its place in the set.",
+      "It never moves on its own."
+    ],
+    "keyboard": [
+      "Arrow keys scroll it once it has focus. Tab reaches the buttons."
+    ],
+    "dynamicContent": [
+      "The position is announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "One, two or three at a time. Always one on phones.",
+      "The count is in words, not dots."
+    ],
+    "implementation": [
+      "Let the next slide show it is there with perView."
+    ],
+    "commonMistakes": [
+      "Moving slides by a timer."
+    ]
+  },
+  "exampleIds": [
+    "carousel-templates"
+  ]
+}

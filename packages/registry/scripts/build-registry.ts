@@ -10,7 +10,9 @@ const exists = (url: URL) => access(url).then(() => true, () => false)
 
 const filenames = (await readdir(resourcesDirectory))
   .filter((filename) => filename.endsWith('.json'))
-  .sort((left, right) => left.localeCompare(right))
+  .map((filename) => filename.replace(/\.json$/, ''))
+  .sort()
+  .map((id) => `${id}.json`)
 
 const authored = await Promise.all(filenames.map(async (filename) => {
   const input = JSON.parse(await readFile(new URL(filename, resourcesDirectory), 'utf8')) as unknown

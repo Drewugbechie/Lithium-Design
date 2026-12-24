@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "pricing-card",
+  "kind": "pattern",
+  "title": "Pricing card",
+  "category": "Page patterns",
+  "summary": "One plan: who it is for, what it costs and what you get.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show prices"
+    ],
+    "useFor": [
+      "pricing pages",
+      "upgrade screens"
+    ],
+    "avoidFor": [
+      "current use (use Usage card)"
+    ],
+    "keywords": [
+      "plan",
+      "tier",
+      "subscription"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "badge"
+    },
+    {
+      "type": "composes",
+      "target": "button"
+    },
+    {
+      "type": "recommended-with",
+      "target": "usage-card"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "An article named after the plan.",
+      "Recommended is written, not only outlined."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "The price is the largest text.",
+      "One recommended plan with a 1 px action.primary ring."
+    ],
+    "implementation": [
+      "Say what the price is per.",
+      "List only what differs between plans."
+    ],
+    "commonMistakes": [
+      "Three plans all marked popular."
+    ]
+  },
+  "exampleIds": [
+    "pricing-card-plans"
+  ]
+}

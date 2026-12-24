@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Avatar } from '@lithium/ui'
 import { Logo } from './brand'
 
 const repo = 'https://github.com/Drewugbechie/Lithium-Design-System'
@@ -57,8 +58,16 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="site-footer-base">
-        <span>© {new Date().getFullYear()} LithiumUI</span>
-        <span>Built with LithiumUI. Checked against WCAG 2.2 AA.</span>
+        <span>© {new Date().getFullYear()} LithiumUI. Checked against WCAG 2.2 AA.</span>
+        <span className="site-credit">
+          <span>Built by</span>
+          <a href="https://www.drewugbechie.com" target="_blank" rel="noopener">
+            {/* The name is written beside it, so the initials stay out of the link's name */}
+            <Avatar name="Drew Ugbechie" size="sm" tone="blue" aria-hidden="true" />
+            <span>Drew Ugbechie</span>
+            <span className="li-visually-hidden">(opens in a new tab)</span>
+          </a>
+        </span>
       </div>
     </footer>
   )

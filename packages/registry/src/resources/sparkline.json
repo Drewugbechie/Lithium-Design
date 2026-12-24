@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "sparkline",
+  "kind": "component",
+  "title": "Sparkline",
+  "category": "Charts",
+  "summary": "A tiny line that shows a trend beside a number.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show a small trend"
+    ],
+    "useFor": [
+      "tables and metric cards"
+    ],
+    "avoidFor": [
+      "reading values (use Line chart)"
+    ],
+    "keywords": [
+      "trend",
+      "mini chart"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "line-chart"
+    },
+    {
+      "type": "recommended-with",
+      "target": "metric-card"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "The label says the trend in words."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "96 by 28 px, with a dot at the latest value."
+    ],
+    "implementation": [
+      "Put the number beside it."
+    ],
+    "commonMistakes": [
+      "A sparkline with no number."
+    ]
+  },
+  "exampleIds": [
+    "sparkline-trends"
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "funnel-chart",
+  "kind": "component",
+  "title": "Funnel chart",
+  "category": "Charts",
+  "summary": "How many people get through each step.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show drop-off"
+    ],
+    "useFor": [
+      "sign-up and checkout"
+    ],
+    "avoidFor": [
+      "steps that are not in order (use Bar chart)"
+    ],
+    "keywords": [
+      "conversion",
+      "steps"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "bar-chart"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "An ordered list with every number as text."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Bars share one left edge, so lengths compare.",
+      "Kept and lost are written under each."
+    ],
+    "implementation": [
+      "Three to six steps."
+    ],
+    "commonMistakes": [
+      "Slanted funnels whose areas mislead."
+    ]
+  },
+  "exampleIds": [
+    "funnel-chart-signup"
+  ]
+}

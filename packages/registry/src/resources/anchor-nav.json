@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "anchor-nav",
+  "kind": "component",
+  "title": "Anchor nav",
+  "category": "Navigation",
+  "summary": "Links to the sections of a long page.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "move around a long page"
+    ],
+    "useFor": [
+      "docs and long settings pages"
+    ],
+    "avoidFor": [
+      "separate pages (use Tabs or Sidebar)"
+    ],
+    "keywords": [
+      "table of contents",
+      "on this page",
+      "scrollspy"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "tabs"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A named navigation. The section in view has aria-current."
+    ],
+    "keyboard": [
+      "Tab moves through the links."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "A hairline down the side, 2 px action.primary at the current one."
+    ],
+    "implementation": [
+      "Match the labels to the headings.",
+      "Hide it when there is no room, do not squeeze it."
+    ],
+    "commonMistakes": [
+      "Listing every small heading."
+    ]
+  },
+  "exampleIds": [
+    "anchor-nav-sections"
+  ]
+}

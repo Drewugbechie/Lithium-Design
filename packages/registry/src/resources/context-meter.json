@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "context-meter",
+  "kind": "component",
+  "title": "Context meter",
+  "category": "AI agents",
+  "summary": "How much of the model’s context is used, and by what.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show context use"
+    ],
+    "useFor": [
+      "long chats",
+      "tools that load many files"
+    ],
+    "avoidFor": [
+      "plan limits (use Usage card)"
+    ],
+    "keywords": [
+      "tokens",
+      "memory",
+      "window"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "progress-bar"
+    },
+    {
+      "type": "recommended-with",
+      "target": "prompt-input"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "role=\"meter\" with the value in words.",
+      "The warning is text, not only a colour."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "A ring in the prompt box, a bar with parts in details.",
+      "Orange from 80%, red from 95%."
+    ],
+    "implementation": [
+      "Say what will happen when it is full."
+    ],
+    "commonMistakes": [
+      "Counting tokens to the last digit."
+    ]
+  },
+  "exampleIds": [
+    "context-meter-breakdown"
+  ]
+}

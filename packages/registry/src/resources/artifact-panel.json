@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "artifact-panel",
+  "kind": "pattern",
+  "title": "Artifact panel",
+  "category": "AI output",
+  "summary": "A document, page or app the AI made, beside the chat.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show work made by an AI"
+    ],
+    "useFor": [
+      "anything people keep, edit or share"
+    ],
+    "avoidFor": [
+      "short answers (keep them in the message)"
+    ],
+    "keywords": [
+      "canvas",
+      "document",
+      "preview",
+      "versions"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "chat-thread"
+    },
+    {
+      "type": "composes",
+      "target": "segmented-control"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A section named by the title.",
+      "The content can be focused and scrolled."
+    ],
+    "keyboard": [
+      "Tab reaches the views, versions and content."
+    ],
+    "dynamicContent": [
+      "Writing is announced while the AI works on it."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Header with the name, kind and version, then the work.",
+      "Beside the chat on wide screens, over it on phones."
+    ],
+    "implementation": [
+      "Keep every version.",
+      "Update it in place instead of making a new one."
+    ],
+    "commonMistakes": [
+      "Moving a one-line answer into a panel."
+    ]
+  },
+  "exampleIds": [
+    "artifact-panel-document"
+  ]
+}

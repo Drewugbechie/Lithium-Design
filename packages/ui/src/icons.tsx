@@ -46,6 +46,33 @@ export const CompassIcon = (props: IconProps) => <Icon {...props}><circle cx="12
 export const SettingsIcon = (props: IconProps) => <Icon {...props}><circle cx="12" cy="12" r="3" /><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" /></Icon>
 export const DownloadIcon = (props: IconProps) => <Icon {...props}><path d="M12 4v11M7 10l5 5 5-5" /><path d="M5 19h14" /></Icon>
 export const QuestionIcon = (props: IconProps) => <Icon {...props}><circle cx="12" cy="12" r="9" /><path d="M9.8 9.8a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.5v.3M12 16.8h.01" /></Icon>
+export const AlertIcon = (props: IconProps) => <Icon {...props}><path d="M12 6v7M12 17.5h.01" /></Icon>
+export const StopIcon = (props: IconProps) => <Icon {...props}><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" /></Icon>
+export const MicIcon = (props: IconProps) => <Icon {...props}><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" /></Icon>
+export const CopyIcon = (props: IconProps) => <Icon {...props}><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5" /></Icon>
+export const ThumbUpIcon = (props: IconProps) => <Icon {...props}><path d="M7 11l4-7a2 2 0 0 1 2 2v4h5.2a2 2 0 0 1 2 2.4l-1.2 6A2 2 0 0 1 17 20H7zM7 11H4v9h3" /></Icon>
+export const ThumbDownIcon = (props: IconProps) => <Icon {...props}><path d="M7 13l4 7a2 2 0 0 0 2-2v-4h5.2a2 2 0 0 0 2-2.4l-1.2-6A2 2 0 0 0 17 4H7zM7 13H4V4h3" /></Icon>
+export const PaperclipIcon = (props: IconProps) => <Icon {...props}><path d="M19 11l-7.5 7.5a4.5 4.5 0 0 1-6.4-6.4L13 4.3a3 3 0 0 1 4.3 4.3L9.5 16.3a1.5 1.5 0 0 1-2.1-2.1L14.5 7" /></Icon>
+export const BotIcon = (props: IconProps) => <Icon {...props}><rect x="4" y="8" width="16" height="11" rx="3" /><path d="M12 8V4.5M9 13v1.5M15 13v1.5" /><circle cx="12" cy="3.5" r="1" /></Icon>
+export const ToolIcon = (props: IconProps) => <Icon {...props}><path d="M14.5 6.5a4 4 0 0 1 5-1l-2.8 2.8 1.5 1.5L21 7a4 4 0 0 1-5.5 5L8 19.5A2.1 2.1 0 0 1 5 16.5L12.5 9a4 4 0 0 1 2-2.5z" /></Icon>
+export const TerminalIcon = (props: IconProps) => <Icon {...props}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3M12.5 15H17" /></Icon>
+export const PlayIcon = (props: IconProps) => <Icon {...props}><path d="M8 5.5v13l10.5-6.5z" /></Icon>
+export const PauseIcon = (props: IconProps) => <Icon {...props}><path d="M9 6v12M15 6v12" /></Icon>
+export const EditIcon = (props: IconProps) => <Icon {...props}><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" /></Icon>
+export const EyeIcon = (props: IconProps) => <Icon {...props}><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" /><circle cx="12" cy="12" r="3" /></Icon>
+export const EyeOffIcon = (props: IconProps) => <Icon {...props}><path d="M4 4l16 16M9.5 5.9A9 9 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17 17 0 0 1-2.6 3.3M6.2 7.7A16 16 0 0 0 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4-.9M10 10a3 3 0 0 0 4 4" /></Icon>
+export const StarIcon = (props: IconProps) => <Icon {...props}><path d="M12 3.5l2.6 5.3 5.9.9-4.2 4.1 1 5.8-5.3-2.7-5.3 2.7 1-5.8L3.5 9.7l5.9-.9z" /></Icon>
+export const ClockIcon = (props: IconProps) => <Icon {...props}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></Icon>
+export const BranchIcon = (props: IconProps) => <Icon {...props}><circle cx="6" cy="5" r="2" /><circle cx="6" cy="19" r="2" /><circle cx="18" cy="8" r="2" /><path d="M6 7v10M18 10c0 4-6 3-10 6" /></Icon>
+export const ImageIcon = (props: IconProps) => <Icon {...props}><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="8.5" cy="9.5" r="1.5" /><path d="M4 18l5.5-5 3.5 3 3-2.5 4.5 4" /></Icon>
+export const CodeIcon = (props: IconProps) => <Icon {...props}><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" /></Icon>
+export const LinkIcon = (props: IconProps) => <Icon {...props}><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7L12 17" /></Icon>
+export const ShieldIcon = (props: IconProps) => <Icon {...props}><path d="M12 3l7.5 3v5.5c0 4.5-3 8-7.5 9.5-4.5-1.5-7.5-5-7.5-9.5V6z" /></Icon>
+export const GlobeIcon = (props: IconProps) => <Icon {...props}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18-5-5.5-5-12.5 0-18z" /></Icon>
+export const DatabaseIcon = (props: IconProps) => <Icon {...props}><ellipse cx="12" cy="6" rx="7.5" ry="3" /><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3" /></Icon>
+export const FolderIcon = (props: IconProps) => <Icon {...props}><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z" /></Icon>
+export const ListIcon = (props: IconProps) => <Icon {...props}><path d="M4 6h16M4 12h16M4 18h16" /></Icon>
+export const BoltIcon = (props: IconProps) => <Icon {...props}><path d="M13 3L5 13.5h6L10.5 21 19 10.5h-6z" /></Icon>
 
 /** Filled status glyphs used inside chips: a disc or shape with a knocked-out mark. */
 export function StatusGlyph({ status, size = 16 }: { status: 'success' | 'info' | 'danger' | 'warning' | 'unknown'; size?: number }) {

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "line-chart",
+  "kind": "component",
+  "title": "Line chart",
+  "category": "Charts",
+  "summary": "Change over time as lines.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show a trend"
+    ],
+    "useFor": [
+      "one to four series over time"
+    ],
+    "avoidFor": [
+      "comparing groups (use Bar chart)"
+    ],
+    "keywords": [
+      "trend",
+      "area",
+      "time series"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "bar-chart"
+    },
+    {
+      "type": "alternative-to",
+      "target": "sparkline"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "The arrow keys read each point aloud.",
+      "Series are named in the legend, not only coloured."
+    ],
+    "keyboard": [
+      "Left and Right move through points. Home and End jump."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "2 px lines. A 12% fill for one series.",
+      "The value card follows the pointer and stays inside the chart."
+    ],
+    "implementation": [
+      "Start the axis at zero.",
+      "Use at most eight labels."
+    ],
+    "commonMistakes": [
+      "Six lines nobody can tell apart."
+    ]
+  },
+  "exampleIds": [
+    "line-chart-sessions",
+    "line-chart-area"
+  ]
+}

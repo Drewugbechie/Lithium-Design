@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "search-field",
+  "kind": "component",
+  "title": "Search field",
+  "category": "Forms",
+  "summary": "A field for finding things, with a clear button and result count.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "search a list"
+    ],
+    "useFor": [
+      "lists, tables and pages"
+    ],
+    "avoidFor": [
+      "jumping anywhere in an app (use Command menu)"
+    ],
+    "keywords": [
+      "find",
+      "filter",
+      "query"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "command-menu"
+    },
+    {
+      "type": "alternative-to",
+      "target": "text-field"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A search landmark with a labelled field."
+    ],
+    "keyboard": [
+      "Enter searches. Escape clears."
+    ],
+    "dynamicContent": [
+      "The result count is announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Search icon first. Clear appears once there is text."
+    ],
+    "implementation": [
+      "Filter as people type when it is quick.",
+      "Always say how many were found."
+    ],
+    "commonMistakes": [
+      "Showing an empty list with no words."
+    ]
+  },
+  "exampleIds": [
+    "search-field-results"
+  ]
+}

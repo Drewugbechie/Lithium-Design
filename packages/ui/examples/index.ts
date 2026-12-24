@@ -76,6 +76,79 @@ import HexMosaicRevenueExample from './hex-mosaic/hex-mosaic-revenue'
 import RingChartCampaignExample from './ring-chart/ring-chart-campaign'
 import StackedBarChartSourcesExample from './stacked-bar-chart/stacked-bar-chart-sources'
 import DetailViewInvoiceExample from './detail-view/detail-view-invoice'
+import PromptInputComposerExample from './prompt-input/prompt-input-composer'
+import MessageConversationExample from './message/message-conversation'
+import MessageStatusesExample from './message/message-statuses'
+import ChatThreadLiveChatExample from './chat-thread/chat-thread-live-chat'
+import MessageActionsVersionsExample from './message-actions/message-actions-versions'
+import CopyButtonCopiesExample from './copy-button/copy-button-copies'
+import ThinkingIndicatorStepsExample from './thinking-indicator/thinking-indicator-steps'
+import ReasoningCollapsedExample from './reasoning/reasoning-collapsed'
+import CitationInlineExample from './citation/citation-inline'
+import AttachmentKindsExample from './attachment/attachment-kinds'
+import PromptSuggestionsStartExample from './prompt-suggestions/prompt-suggestions-start'
+import ModelPickerModelsExample from './model-picker/model-picker-models'
+import VoiceInputRecordingExample from './voice-input/voice-input-recording'
+import CodeBlockFunctionExample from './code-block/code-block-function'
+import ConversationListGroupedExample from './conversation-list/conversation-list-grouped'
+import GeneratedImageResultExample from './generated-image/generated-image-result'
+import ArtifactPanelDocumentExample from './artifact-panel/artifact-panel-document'
+import AssistantPanelCopilotExample from './assistant-panel/assistant-panel-copilot'
+import ResponseCompareTwoRepliesExample from './response-compare/response-compare-two-replies'
+import AgentStatusAllExample from './agent-status/agent-status-all'
+import AgentCardWorkingExample from './agent-card/agent-card-working'
+import AgentPlanRunningExample from './agent-plan/agent-plan-running'
+import ToolCallResultsExample from './tool-call/tool-call-results'
+import ApprovalRequestSendEmailExample from './approval-request/approval-request-send-email'
+import AgentQuestionWhichOneExample from './agent-question/agent-question-which-one'
+import RunTraceReportExample from './run-trace/run-trace-report'
+import DiffViewCodeChangeExample from './diff-view/diff-view-code-change'
+import DiffViewTextChangeExample from './diff-view/diff-view-text-change'
+import TerminalTestRunExample from './terminal/terminal-test-run'
+import ContextMeterBreakdownExample from './context-meter/context-meter-breakdown'
+import AutonomyControlLevelsExample from './autonomy-control/autonomy-control-levels'
+import ConnectorCardServicesExample from './connector-card/connector-card-services'
+import MemoryListFactsExample from './memory-list/memory-list-facts'
+import AgentFlowRefundsExample from './agent-flow/agent-flow-refunds'
+import AgentTableFleetExample from './agent-table/agent-table-fleet'
+import ToggleButtonFormatsExample from './toggle-button/toggle-button-formats'
+import ToolbarFormattingExample from './toolbar/toolbar-formatting'
+import SearchFieldResultsExample from './search-field/search-field-results'
+import PasswordFieldNewPasswordExample from './password-field/password-field-new-password'
+import PinInputCodeExample from './pin-input/pin-input-code'
+import TimePickerMeetingExample from './time-picker/time-picker-meeting'
+import ColorPickerBrandExample from './color-picker/color-picker-brand'
+import TagInputSkillsExample from './tag-input/tag-input-skills'
+import RatingGiveAndShowExample from './rating/rating-give-and-show'
+import InlineEditTitleExample from './inline-edit/inline-edit-title'
+import TransferListColumnsExample from './transfer-list/transfer-list-columns'
+import TreeViewFilesExample from './tree-view/tree-view-files'
+import ListPeopleExample from './list/list-people'
+import TimelineOrderExample from './timeline/timeline-order'
+import KeyboardKeyShortcutsExample from './keyboard-key/keyboard-key-shortcuts'
+import DividerLinesExample from './divider/divider-lines'
+import CarouselTemplatesExample from './carousel/carousel-templates'
+import CommentThreadExample from './comment/comment-thread'
+import EventCalendarMonthExample from './event-calendar/event-calendar-month'
+import LineChartSessionsExample from './line-chart/line-chart-sessions'
+import LineChartAreaExample from './line-chart/line-chart-area'
+import SparklineTrendsExample from './sparkline/sparkline-trends'
+import HeatmapHoursExample from './heatmap/heatmap-hours'
+import FunnelChartSignupExample from './funnel-chart/funnel-chart-signup'
+import TopBarSiteExample from './top-bar/top-bar-site'
+import FooterSiteExample from './footer/footer-site'
+import AnchorNavSectionsExample from './anchor-nav/anchor-nav-sections'
+import HoverCardPersonExample from './hover-card/hover-card-person'
+import ContextMenuFileExample from './context-menu/context-menu-file'
+import TourStepsExample from './tour/tour-steps'
+import LightboxPhotosExample from './lightbox/lightbox-photos'
+import SplitViewListAndDetailExample from './split-view/split-view-list-and-detail'
+import ScrollAreaTermsExample from './scroll-area/scroll-area-terms'
+import PricingCardPlansExample from './pricing-card/pricing-card-plans'
+import SignInFormProvidersExample from './sign-in-form/sign-in-form-providers'
+import SettingsListNotificationsExample from './settings-list/settings-list-notifications'
+import UsageCardPlanExample from './usage-card/usage-card-plan'
+import ConsentBannerCookiesExample from './consent-banner/consent-banner-cookies'
 export const examples: Record<string, ComponentType> = {
   'button-variants': ButtonVariantsExample,
   'button-sizes-and-states': ButtonSizesAndStatesExample,
@@ -152,4 +225,77 @@ export const examples: Record<string, ComponentType> = {
   'ring-chart-campaign': RingChartCampaignExample,
   'stacked-bar-chart-sources': StackedBarChartSourcesExample,
   'detail-view-invoice': DetailViewInvoiceExample,
+  'prompt-input-composer': PromptInputComposerExample,
+  'message-conversation': MessageConversationExample,
+  'message-statuses': MessageStatusesExample,
+  'chat-thread-live-chat': ChatThreadLiveChatExample,
+  'message-actions-versions': MessageActionsVersionsExample,
+  'copy-button-copies': CopyButtonCopiesExample,
+  'thinking-indicator-steps': ThinkingIndicatorStepsExample,
+  'reasoning-collapsed': ReasoningCollapsedExample,
+  'citation-inline': CitationInlineExample,
+  'attachment-kinds': AttachmentKindsExample,
+  'prompt-suggestions-start': PromptSuggestionsStartExample,
+  'model-picker-models': ModelPickerModelsExample,
+  'voice-input-recording': VoiceInputRecordingExample,
+  'code-block-function': CodeBlockFunctionExample,
+  'conversation-list-grouped': ConversationListGroupedExample,
+  'generated-image-result': GeneratedImageResultExample,
+  'artifact-panel-document': ArtifactPanelDocumentExample,
+  'assistant-panel-copilot': AssistantPanelCopilotExample,
+  'response-compare-two-replies': ResponseCompareTwoRepliesExample,
+  'agent-status-all': AgentStatusAllExample,
+  'agent-card-working': AgentCardWorkingExample,
+  'agent-plan-running': AgentPlanRunningExample,
+  'tool-call-results': ToolCallResultsExample,
+  'approval-request-send-email': ApprovalRequestSendEmailExample,
+  'agent-question-which-one': AgentQuestionWhichOneExample,
+  'run-trace-report': RunTraceReportExample,
+  'diff-view-code-change': DiffViewCodeChangeExample,
+  'diff-view-text-change': DiffViewTextChangeExample,
+  'terminal-test-run': TerminalTestRunExample,
+  'context-meter-breakdown': ContextMeterBreakdownExample,
+  'autonomy-control-levels': AutonomyControlLevelsExample,
+  'connector-card-services': ConnectorCardServicesExample,
+  'memory-list-facts': MemoryListFactsExample,
+  'agent-flow-refunds': AgentFlowRefundsExample,
+  'agent-table-fleet': AgentTableFleetExample,
+  'toggle-button-formats': ToggleButtonFormatsExample,
+  'toolbar-formatting': ToolbarFormattingExample,
+  'search-field-results': SearchFieldResultsExample,
+  'password-field-new-password': PasswordFieldNewPasswordExample,
+  'pin-input-code': PinInputCodeExample,
+  'time-picker-meeting': TimePickerMeetingExample,
+  'color-picker-brand': ColorPickerBrandExample,
+  'tag-input-skills': TagInputSkillsExample,
+  'rating-give-and-show': RatingGiveAndShowExample,
+  'inline-edit-title': InlineEditTitleExample,
+  'transfer-list-columns': TransferListColumnsExample,
+  'tree-view-files': TreeViewFilesExample,
+  'list-people': ListPeopleExample,
+  'timeline-order': TimelineOrderExample,
+  'keyboard-key-shortcuts': KeyboardKeyShortcutsExample,
+  'divider-lines': DividerLinesExample,
+  'carousel-templates': CarouselTemplatesExample,
+  'comment-thread': CommentThreadExample,
+  'event-calendar-month': EventCalendarMonthExample,
+  'line-chart-sessions': LineChartSessionsExample,
+  'line-chart-area': LineChartAreaExample,
+  'sparkline-trends': SparklineTrendsExample,
+  'heatmap-hours': HeatmapHoursExample,
+  'funnel-chart-signup': FunnelChartSignupExample,
+  'top-bar-site': TopBarSiteExample,
+  'footer-site': FooterSiteExample,
+  'anchor-nav-sections': AnchorNavSectionsExample,
+  'hover-card-person': HoverCardPersonExample,
+  'context-menu-file': ContextMenuFileExample,
+  'tour-steps': TourStepsExample,
+  'lightbox-photos': LightboxPhotosExample,
+  'split-view-list-and-detail': SplitViewListAndDetailExample,
+  'scroll-area-terms': ScrollAreaTermsExample,
+  'pricing-card-plans': PricingCardPlansExample,
+  'sign-in-form-providers': SignInFormProvidersExample,
+  'settings-list-notifications': SettingsListNotificationsExample,
+  'usage-card-plan': UsageCardPlanExample,
+  'consent-banner-cookies': ConsentBannerCookiesExample,
 }

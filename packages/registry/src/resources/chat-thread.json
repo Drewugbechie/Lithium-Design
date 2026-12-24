@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "chat-thread",
+  "kind": "component",
+  "title": "Chat thread",
+  "category": "AI conversation",
+  "summary": "The scrolling conversation, which follows new text until you scroll up.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show a conversation"
+    ],
+    "useFor": [
+      "chats with an AI",
+      "any growing list of messages"
+    ],
+    "avoidFor": [
+      "a fixed list (use List)"
+    ],
+    "keywords": [
+      "chat",
+      "messages",
+      "log",
+      "autoscroll"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "message"
+    },
+    {
+      "type": "recommended-with",
+      "target": "prompt-input"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "role=\"log\" with a name.",
+      "Focusable, so it scrolls from the keyboard."
+    ],
+    "keyboard": [
+      "Up, Down, Page Up and Page Down scroll once it has focus."
+    ],
+    "dynamicContent": [
+      "busy holds announcements until a reply is finished."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "space.6 between turns.",
+      "Latest appears only when the newest message is out of view."
+    ],
+    "implementation": [
+      "Set busy while a reply streams.",
+      "Give it a height, or let a flex parent give it one."
+    ],
+    "commonMistakes": [
+      "Pulling people back down while they read."
+    ]
+  },
+  "exampleIds": [
+    "chat-thread-live-chat"
+  ]
+}

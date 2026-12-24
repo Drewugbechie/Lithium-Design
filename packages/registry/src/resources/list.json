@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "list",
+  "kind": "component",
+  "title": "List",
+  "category": "Data display",
+  "summary": "Rows with a title, a detail and something at either end.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show a list"
+    ],
+    "useFor": [
+      "people, files and settings"
+    ],
+    "avoidFor": [
+      "columns to compare (use Data table)"
+    ],
+    "keywords": [
+      "rows",
+      "items",
+      "collection"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "data-table"
+    },
+    {
+      "type": "recommended-with",
+      "target": "avatar"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A real list, so its length is read out.",
+      "A row that leads somewhere is one link."
+    ],
+    "keyboard": [
+      "Tab moves through the rows that lead somewhere."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "At least 44 px high, with a hairline between.",
+      "A chevron only when the row goes somewhere."
+    ],
+    "implementation": [
+      "Give each row one main action."
+    ],
+    "commonMistakes": [
+      "A link and buttons fighting over one row."
+    ]
+  },
+  "exampleIds": [
+    "list-people"
+  ]
+}

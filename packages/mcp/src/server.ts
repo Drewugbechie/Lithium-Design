@@ -116,7 +116,7 @@ export function createServer(registry: Registry = registryData) {
     title: 'List components',
     description: 'Everything in the LithiumUI registry, optionally filtered by category, kind or implementation status.',
     inputSchema: {
-      category: z.string().optional().describe('For example "Forms", "Navigation" or "Status and feedback".'),
+      category: z.string().optional().describe('For example "AI conversation", "AI agents", "Forms" or "Charts".'),
       kind: z.enum(['component', 'pattern', 'template']).optional(),
       implemented: z.boolean().optional(),
     },

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "inline-edit",
+  "kind": "component",
+  "title": "Inline edit",
+  "category": "Forms",
+  "summary": "Text you change where it stands.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "rename something"
+    ],
+    "useFor": [
+      "titles, names and single values"
+    ],
+    "avoidFor": [
+      "several fields at once (use Form layout)"
+    ],
+    "keywords": [
+      "rename",
+      "edit in place"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "text-field"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A button that says the value and Edit.",
+      "Focus goes to the field, then back to the text."
+    ],
+    "keyboard": [
+      "Enter saves. Escape puts the old text back."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "A pencil shows it can be changed.",
+      "The text does not move when editing starts."
+    ],
+    "implementation": [
+      "Save on Enter or the tick, never while typing."
+    ],
+    "commonMistakes": [
+      "Hiding the pencil until hover."
+    ]
+  },
+  "exampleIds": [
+    "inline-edit-title"
+  ]
+}

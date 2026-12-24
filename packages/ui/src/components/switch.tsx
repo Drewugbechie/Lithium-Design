@@ -5,8 +5,8 @@ import { cx } from '../cx.js'
 import { describedBy } from '../field.js'
 
 export interface SwitchProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'role'> {
-  /** Visible label describing what turns on. */
-  label: ReactNode
+  /** Visible label describing what turns on. Leave it out only when a row beside it says so, and pass `aria-label`. */
+  label?: ReactNode
   /** Secondary line under the label. */
   description?: ReactNode
 }
@@ -18,10 +18,12 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
   return (
     <div className={cx('li-check', className)}>
       <input ref={ref} id={id} type="checkbox" role="switch" className="li-switch" {...props} aria-describedby={describedBy(description ? `${id}-description` : undefined, ariaDescribedBy)} />
-      <div className="li-check-text">
-        <label htmlFor={id}>{label}</label>
-        {description ? <p id={`${id}-description`} className="li-field-description">{description}</p> : null}
-      </div>
+      {label || description ? (
+        <div className="li-check-text">
+          {label ? <label htmlFor={id}>{label}</label> : null}
+          {description ? <p id={`${id}-description`} className="li-field-description">{description}</p> : null}
+        </div>
+      ) : null}
     </div>
   )
 })

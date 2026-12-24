@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "diff-view",
+  "kind": "component",
+  "title": "Diff view",
+  "category": "AI output",
+  "summary": "What an AI wants to change, line by line.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "review a change"
+    ],
+    "useFor": [
+      "edits to code, writing or settings"
+    ],
+    "avoidFor": [
+      "whole new files (use Code block)"
+    ],
+    "keywords": [
+      "changes",
+      "patch",
+      "compare"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "code-block"
+    },
+    {
+      "type": "recommended-with",
+      "target": "approval-request"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Added and Removed are read out before each line.",
+      "Plus and minus signs, not only colour."
+    ],
+    "keyboard": [
+      "Arrow keys scroll it once it has focus."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "success.bg for added, danger.bg for removed.",
+      "Use text format for prose. It wraps."
+    ],
+    "implementation": [
+      "Show a few unchanged lines around each change.",
+      "Give Undo the same weight as Keep."
+    ],
+    "commonMistakes": [
+      "Applying the change before it is reviewed, with no way back."
+    ]
+  },
+  "exampleIds": [
+    "diff-view-code-change",
+    "diff-view-text-change"
+  ]
+}

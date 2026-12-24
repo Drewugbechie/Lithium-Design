@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "assistant-panel",
+  "kind": "pattern",
+  "title": "Assistant panel",
+  "category": "AI conversation",
+  "summary": "A copilot beside the work, with its chat and prompt box.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "add an assistant to a product"
+    ],
+    "useFor": [
+      "help on the page people are using"
+    ],
+    "avoidFor": [
+      "a product that is only a chat (use Chat thread)"
+    ],
+    "keywords": [
+      "copilot",
+      "side panel",
+      "sidebar chat"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "chat-thread"
+    },
+    {
+      "type": "composes",
+      "target": "prompt-input"
+    },
+    {
+      "type": "composes",
+      "target": "prompt-suggestions"
+    },
+    {
+      "type": "composes",
+      "target": "agent-status"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A section named by its title.",
+      "Close and New chat are named buttons."
+    ],
+    "keyboard": [
+      "Tab order is header, conversation, prompt box."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "360 to 400 px wide at the side of the page.",
+      "Say what it can see right under its name."
+    ],
+    "implementation": [
+      "Show Prompt suggestions when the chat is empty.",
+      "Keep the chat when the panel is closed."
+    ],
+    "commonMistakes": [
+      "Hiding what the assistant can read."
+    ]
+  },
+  "exampleIds": [
+    "assistant-panel-copilot"
+  ]
+}

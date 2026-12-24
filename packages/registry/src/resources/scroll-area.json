@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "scroll-area",
+  "kind": "component",
+  "title": "Scroll area",
+  "category": "Layout",
+  "summary": "A box that scrolls and shows there is more.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "scroll inside a box"
+    ],
+    "useFor": [
+      "long lists in a panel"
+    ],
+    "avoidFor": [
+      "the whole page"
+    ],
+    "keywords": [
+      "overflow",
+      "scrollbar"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "card"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Named and focusable, so it scrolls without a mouse."
+    ],
+    "keyboard": [
+      "Arrow keys, Page Up and Page Down scroll it."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "A thin scrollbar and a soft edge where there is more."
+    ],
+    "implementation": [
+      "Cut the last row in half so it is clear there is more."
+    ],
+    "commonMistakes": [
+      "A box that scrolls inside a box that scrolls."
+    ]
+  },
+  "exampleIds": [
+    "scroll-area-terms"
+  ]
+}

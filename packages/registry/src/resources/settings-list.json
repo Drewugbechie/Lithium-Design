@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "settings-list",
+  "kind": "pattern",
+  "title": "Settings list",
+  "category": "Page patterns",
+  "summary": "Settings with their explanation and control.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show settings"
+    ],
+    "useFor": [
+      "account and agent settings"
+    ],
+    "avoidFor": [
+      "long forms (use Form layout)"
+    ],
+    "keywords": [
+      "preferences",
+      "options"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "switch"
+    },
+    {
+      "type": "recommended-with",
+      "target": "select"
+    },
+    {
+      "type": "alternative-to",
+      "target": "form-layout"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A section named by its title.",
+      "Each control needs its own name."
+    ],
+    "keyboard": [
+      "Tab moves through the controls."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Name and reason on the left, control on the right.",
+      "Put things that cannot be undone last."
+    ],
+    "implementation": [
+      "Save switches at once and say if it failed."
+    ],
+    "commonMistakes": [
+      "A Save button under a list of switches."
+    ]
+  },
+  "exampleIds": [
+    "settings-list-notifications"
+  ]
+}

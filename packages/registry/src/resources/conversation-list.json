@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "conversation-list",
+  "kind": "component",
+  "title": "Conversation list",
+  "category": "AI conversation",
+  "summary": "Past conversations, grouped by date.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "find an earlier chat"
+    ],
+    "useFor": [
+      "the side of a chat product"
+    ],
+    "avoidFor": [
+      "app navigation (use Sidebar)"
+    ],
+    "keywords": [
+      "history",
+      "threads",
+      "chats"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "sidebar"
+    },
+    {
+      "type": "recommended-with",
+      "target": "chat-thread"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A named navigation landmark.",
+      "The open conversation has aria-current. Running and unread are said in words."
+    ],
+    "keyboard": [
+      "Tab moves through the conversations."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "36 px rows. The open one uses bg.sunken.",
+      "A spinner for running, a blue dot for unread."
+    ],
+    "implementation": [
+      "Name each chat from its content after the first reply.",
+      "Let people rename and delete through the row action."
+    ],
+    "commonMistakes": [
+      "Calling every chat New chat."
+    ]
+  },
+  "exampleIds": [
+    "conversation-list-grouped"
+  ]
+}

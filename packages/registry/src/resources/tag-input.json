@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "tag-input",
+  "kind": "component",
+  "title": "Tag input",
+  "category": "Forms",
+  "summary": "Several short values in one field.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "add tags"
+    ],
+    "useFor": [
+      "labels, skills and email addresses"
+    ],
+    "avoidFor": [
+      "picking from a known list (use Combobox)"
+    ],
+    "keywords": [
+      "tokens",
+      "keywords",
+      "multi value"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "input-chip"
+    },
+    {
+      "type": "alternative-to",
+      "target": "combobox"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Each tag has a named remove button."
+    ],
+    "keyboard": [
+      "Enter or comma adds. Backspace on an empty field removes the last."
+    ],
+    "dynamicContent": [
+      "Added and removed tags are announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "32 px chips inside a field that grows."
+    ],
+    "implementation": [
+      "A list pasted with commas becomes separate tags.",
+      "Say the limit in the description."
+    ],
+    "commonMistakes": [
+      "Losing the last word when people leave the field."
+    ]
+  },
+  "exampleIds": [
+    "tag-input-skills"
+  ]
+}

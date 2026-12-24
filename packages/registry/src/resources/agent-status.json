@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-status",
+  "kind": "component",
+  "title": "Agent status",
+  "category": "AI agents",
+  "summary": "One set of words and colours for what an agent is doing.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show agent state"
+    ],
+    "useFor": [
+      "cards, tables and headers about agents"
+    ],
+    "avoidFor": [
+      "the status of ordinary things (use Status chip)"
+    ],
+    "keywords": [
+      "running",
+      "idle",
+      "waiting"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "status-chip"
+    },
+    {
+      "type": "recommended-with",
+      "target": "agent-card"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "The state is always written out.",
+      "The icon is decorative."
+    ],
+    "dynamicContent": [
+      "Put it in a live region if it can change while people wait."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Blue for working, amber for needs you, green for done, red for failed."
+    ],
+    "implementation": [
+      "Use the same state names in your data."
+    ],
+    "commonMistakes": [
+      "Showing waiting on you as if it were still working."
+    ]
+  },
+  "exampleIds": [
+    "agent-status-all"
+  ]
+}

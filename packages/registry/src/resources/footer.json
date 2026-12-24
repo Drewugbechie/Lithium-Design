@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "footer",
+  "kind": "pattern",
+  "title": "Footer",
+  "category": "Navigation",
+  "summary": "The end of a page: brand, links and legal lines.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "end a page"
+    ],
+    "useFor": [
+      "marketing sites and docs"
+    ],
+    "avoidFor": [
+      "apps"
+    ],
+    "keywords": [
+      "links",
+      "legal",
+      "sitemap"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "top-bar"
+    },
+    {
+      "type": "composes",
+      "target": "link"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A footer landmark. Each group is a named navigation."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Brand takes twice the width of a link group.",
+      "Two columns under 640 px."
+    ],
+    "implementation": [
+      "Put help and contact here even if they are elsewhere."
+    ],
+    "commonMistakes": [
+      "Forty links nobody can scan."
+    ]
+  },
+  "exampleIds": [
+    "footer-site"
+  ]
+}

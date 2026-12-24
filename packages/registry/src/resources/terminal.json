@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "terminal",
+  "kind": "component",
+  "title": "Terminal",
+  "category": "AI output",
+  "summary": "A command an agent ran and what it printed.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show a command and its output"
+    ],
+    "useFor": [
+      "coding agents",
+      "setup steps"
+    ],
+    "avoidFor": [
+      "code to read (use Code block)"
+    ],
+    "keywords": [
+      "shell",
+      "console",
+      "cli",
+      "logs"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "copy-button"
+    },
+    {
+      "type": "alternative-to",
+      "target": "code-block"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "The result is in words: Finished, Running or Failed with its exit code.",
+      "The $ is hidden from screen readers and not copied."
+    ],
+    "keyboard": [
+      "Arrow keys scroll it once it has focus."
+    ],
+    "dynamicContent": [
+      "The result is announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Same frame as Code block, so they sit together.",
+      "The command is darker than its output."
+    ],
+    "implementation": [
+      "Strip colour codes from the output.",
+      "Cut very long output in the middle and say so."
+    ],
+    "commonMistakes": [
+      "Showing a failure only by its colour."
+    ]
+  },
+  "exampleIds": [
+    "terminal-test-run"
+  ]
+}

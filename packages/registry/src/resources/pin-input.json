@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "pin-input",
+  "kind": "component",
+  "title": "Pin input",
+  "category": "Forms",
+  "summary": "A short code in separate boxes.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "enter a verification code"
+    ],
+    "useFor": [
+      "codes sent by text or email"
+    ],
+    "avoidFor": [
+      "passwords (use Password field)"
+    ],
+    "keywords": [
+      "otp",
+      "code",
+      "verification",
+      "2fa"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "text-field"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "One real field, so it is announced once and codes can be pasted.",
+      "Phones can fill in the code from a message."
+    ],
+    "keyboard": [
+      "Type or paste. Backspace deletes."
+    ],
+    "dynamicContent": [
+      "An error is linked to the field."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "40 by 44 px boxes, 8 px apart.",
+      "The next box has the focus ring."
+    ],
+    "implementation": [
+      "Check the code when the last digit is typed.",
+      "Say where it was sent and offer another."
+    ],
+    "commonMistakes": [
+      "A separate field for each digit."
+    ]
+  },
+  "exampleIds": [
+    "pin-input-code"
+  ]
+}

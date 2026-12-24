@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "prompt-suggestions",
+  "kind": "component",
+  "title": "Prompt suggestions",
+  "category": "AI conversation",
+  "summary": "Ready-made prompts for an empty chat or a follow-up.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "help people start with an AI",
+      "suggest a follow-up"
+    ],
+    "useFor": [
+      "an empty conversation",
+      "after a reply"
+    ],
+    "avoidFor": [
+      "quick actions on content (use Suggestion chip)"
+    ],
+    "keywords": [
+      "starter prompts",
+      "examples",
+      "follow up"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "suggestion-chip"
+    },
+    {
+      "type": "recommended-with",
+      "target": "chat-thread"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A named group of real buttons."
+    ],
+    "keyboard": [
+      "Tab moves between them."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Two columns of cards at the start, one list for follow-ups.",
+      "One column under 480 px."
+    ],
+    "implementation": [
+      "Base them on what the person can see or did last.",
+      "Put the text in the prompt box if it needs a detail filled in."
+    ],
+    "commonMistakes": [
+      "Generic prompts that show nothing the AI can do here."
+    ]
+  },
+  "exampleIds": [
+    "prompt-suggestions-start"
+  ]
+}

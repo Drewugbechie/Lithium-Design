@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "tour",
+  "kind": "component",
+  "title": "Tour",
+  "category": "Overlays",
+  "summary": "A short walk through what is new.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "introduce a feature"
+    ],
+    "useFor": [
+      "a first visit",
+      "a changed screen"
+    ],
+    "avoidFor": [
+      "explaining a confusing screen (fix the screen)"
+    ],
+    "keywords": [
+      "onboarding",
+      "coach mark",
+      "walkthrough"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "popover"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A dialog named by its step. Focus moves to each step."
+    ],
+    "keyboard": [
+      "Tab moves through the buttons. Escape closes it."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "320 px at most, with an arrow toward the thing it describes.",
+      "Count and buttons on one line."
+    ],
+    "implementation": [
+      "Three to five steps.",
+      "Remember that it was closed."
+    ],
+    "commonMistakes": [
+      "Blocking the screen until it is finished."
+    ]
+  },
+  "exampleIds": [
+    "tour-steps"
+  ]
+}

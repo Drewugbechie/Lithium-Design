@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "citation",
+  "kind": "component",
+  "title": "Citation",
+  "category": "AI conversation",
+  "summary": "A numbered link to the source of a claim, with a preview.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show where a fact came from"
+    ],
+    "useFor": [
+      "facts taken from pages or files"
+    ],
+    "avoidFor": [
+      "links in ordinary text (use Link)"
+    ],
+    "keywords": [
+      "source",
+      "reference",
+      "footnote",
+      "grounding"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "hover-card"
+    },
+    {
+      "type": "recommended-with",
+      "target": "message"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "The link name says the source number, its title and that it opens in a new tab.",
+      "Everything in the preview is also on the page it links to."
+    ],
+    "keyboard": [
+      "Tab reaches it and shows the preview. Escape hides it."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "An 18 px mark in bg.sunken straight after the claim.",
+      "The same number in the list of sources."
+    ],
+    "implementation": [
+      "Put it after the exact claim, not at the end of the paragraph.",
+      "Pass the passage the claim rests on as excerpt."
+    ],
+    "commonMistakes": [
+      "One citation for a whole answer.",
+      "Citing a page that does not say it."
+    ]
+  },
+  "exampleIds": [
+    "citation-inline"
+  ]
+}

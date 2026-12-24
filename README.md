@@ -2,8 +2,8 @@
 
 LithiumUI is a design system for people and AI agents. It ships React components that read only design tokens, a machine-readable registry that describes every component, and an MCP server so coding agents can query the system while they work.
 
-- **17 components built** in `@lithium/ui`, each with examples, extracted props, accessibility notes and tests.
-- **50 more components and patterns designed and specified** in the registry, each with a ready-to-paste build prompt.
+- **137 components and patterns built** in `@lithium/ui`, each with examples, pinned states, extracted props and accessibility notes.
+- **A full set for AI products and agents**: conversation (prompt input, messages, reasoning, citations), agents (plans, tool calls, approvals, traces, autonomy) and output (artifacts, code, diffs, images).
 - **200+ design tokens** with light and dark themes, exported as CSS variables, JSON and Figma variables.
 
 ## Start locally

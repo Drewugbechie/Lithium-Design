@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "id": "message-actions",
+  "kind": "component",
+  "title": "Message actions",
+  "category": "AI conversation",
+  "summary": "Copy, rate, retry and move between versions of a reply.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "act on an AI reply",
+      "give feedback on an answer"
+    ],
+    "useFor": [
+      "under every finished AI reply"
+    ],
+    "avoidFor": [
+      "under the person’s own message",
+      "while a reply streams"
+    ],
+    "keywords": [
+      "thumbs up",
+      "feedback",
+      "regenerate",
+      "versions"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "copy-button"
+    },
+    {
+      "type": "composes",
+      "target": "icon-button"
+    },
+    {
+      "type": "recommended-with",
+      "target": "message"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A named group of buttons.",
+      "The rating uses aria-pressed."
+    ],
+    "keyboard": [
+      "Tab moves through the buttons."
+    ],
+    "dynamicContent": [
+      "The version number is announced when it changes."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Ghost 28 px icon buttons, 2 px apart, lined up with the text.",
+      "Pressed uses action.selected."
+    ],
+    "implementation": [
+      "Pressing a rating again takes it back, so handle null.",
+      "Ask what went wrong after a bad rating, but never require it."
+    ],
+    "commonMistakes": [
+      "Showing them before the reply has finished."
+    ]
+  },
+  "exampleIds": [
+    "message-actions-versions"
+  ]
+}

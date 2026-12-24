@@ -47,5 +47,3 @@ export function useChartColumns(count: number, initial: number) {
   })
   return { active, setActive, tip, column, onKeyDown }
 }
-
-export const defaultFormat = (value: number) => value.toLocaleString('en-US')

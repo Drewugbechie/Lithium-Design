@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "heatmap",
+  "kind": "component",
+  "title": "Heatmap",
+  "category": "Charts",
+  "summary": "A grid where a stronger colour means more.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "find busy times"
+    ],
+    "useFor": [
+      "hours, days and usage"
+    ],
+    "avoidFor": [
+      "exact comparison (use Bar chart)"
+    ],
+    "keywords": [
+      "density",
+      "grid",
+      "matrix"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "dot-matrix-chart"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A real table, so every number can be read."
+    ],
+    "keyboard": [
+      "Arrow keys scroll it on small screens."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Four steps of data.blue on bg.surface.",
+      "A key from less to more below."
+    ],
+    "implementation": [
+      "Show the numbers when there are under about 60 cells."
+    ],
+    "commonMistakes": [
+      "Red to green scales that some people cannot tell apart."
+    ]
+  },
+  "exampleIds": [
+    "heatmap-hours"
+  ]
+}

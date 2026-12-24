@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "autonomy-control",
+  "kind": "component",
+  "title": "Autonomy control",
+  "category": "AI agents",
+  "summary": "Sets how far an agent goes before it asks.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "set how independent an agent is"
+    ],
+    "useFor": [
+      "settings for an agent",
+      "starting a long task"
+    ],
+    "avoidFor": [
+      "switching one feature on (use Switch)"
+    ],
+    "keywords": [
+      "permission",
+      "level",
+      "trust"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "approval-request"
+    },
+    {
+      "type": "alternative-to",
+      "target": "segmented-control"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Radio buttons in a fieldset.",
+      "The meaning of each level is announced when it changes."
+    ],
+    "keyboard": [
+      "Arrow keys change the level."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Four bars fill from careful to free.",
+      "The meaning sits below in one sentence."
+    ],
+    "implementation": [
+      "Start at Ask first.",
+      "Keep high-risk actions behind an Approval request at every level."
+    ],
+    "commonMistakes": [
+      "Naming levels without saying what they allow."
+    ]
+  },
+  "exampleIds": [
+    "autonomy-control-levels"
+  ]
+}

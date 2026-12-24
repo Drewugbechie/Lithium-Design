@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "event-calendar",
+  "kind": "component",
+  "title": "Event calendar",
+  "category": "Data display",
+  "summary": "A month of events.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show events by date"
+    ],
+    "useFor": [
+      "schedules and plans"
+    ],
+    "avoidFor": [
+      "choosing a date (use Date picker)"
+    ],
+    "keywords": [
+      "month",
+      "schedule",
+      "agenda"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "date-picker"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A real table with weekday headers.",
+      "Today is said in words."
+    ],
+    "keyboard": [
+      "Tab moves through the events."
+    ],
+    "dynamicContent": [
+      "The month is announced when it changes."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Events are 24 px with a colour edge.",
+      "A list of days under 640 px."
+    ],
+    "implementation": [
+      "Start the week on Monday or Sunday to suit the reader."
+    ],
+    "commonMistakes": [
+      "Filling events with colour until the text is hard to read."
+    ]
+  },
+  "exampleIds": [
+    "event-calendar-month"
+  ]
+}

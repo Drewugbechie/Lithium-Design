@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-question",
+  "kind": "component",
+  "title": "Agent question",
+  "category": "AI agents",
+  "summary": "A question an agent asks when it needs a decision.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "ask a person to choose"
+    ],
+    "useFor": [
+      "missing details",
+      "a choice the agent should not make"
+    ],
+    "avoidFor": [
+      "permission to act (use Approval request)"
+    ],
+    "keywords": [
+      "clarify",
+      "options",
+      "ask"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "approval-request"
+    },
+    {
+      "type": "alternative-to",
+      "target": "radio-group"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A fieldset with the question as its legend.",
+      "Real radio buttons or checkboxes."
+    ],
+    "keyboard": [
+      "Arrow keys move between answers. Enter continues."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Two to four answers with one line on what each means.",
+      "The chosen one uses action.selected.bg."
+    ],
+    "implementation": [
+      "Put the likely answer first.",
+      "Set answer afterwards so the choice stays in the chat."
+    ],
+    "commonMistakes": [
+      "Asking for something the agent could look up."
+    ]
+  },
+  "exampleIds": [
+    "agent-question-which-one"
+  ]
+}

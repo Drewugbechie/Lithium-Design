@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "timeline",
+  "kind": "component",
+  "title": "Timeline",
+  "category": "Data display",
+  "summary": "What happened and when.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show history"
+    ],
+    "useFor": [
+      "orders, activity and changes"
+    ],
+    "avoidFor": [
+      "how long things took (use Run trace)"
+    ],
+    "keywords": [
+      "activity",
+      "log",
+      "history"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "run-trace"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "An ordered list with times as text."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "24 px marks joined by a hairline.",
+      "Colour only for things that went well or badly."
+    ],
+    "implementation": [
+      "Newest first for activity.",
+      "Group many small events into one."
+    ],
+    "commonMistakes": [
+      "Every event in a different colour."
+    ]
+  },
+  "exampleIds": [
+    "timeline-order"
+  ]
+}

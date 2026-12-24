@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "model-picker",
+  "kind": "component",
+  "title": "Model picker",
+  "category": "AI conversation",
+  "summary": "Chooses which model answers, described by what it does best.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "choose a model"
+    ],
+    "useFor": [
+      "products with more than one model"
+    ],
+    "avoidFor": [
+      "a single model (say which one in Settings)"
+    ],
+    "keywords": [
+      "llm",
+      "engine",
+      "select"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "select"
+    },
+    {
+      "type": "recommended-with",
+      "target": "prompt-input"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A listbox opened by a button that says the current model."
+    ],
+    "keyboard": [
+      "Arrow keys, Home and End move. Enter chooses. Escape closes."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "A quiet 28 px button inside the prompt box.",
+      "Each model has one line on what it is for."
+    ],
+    "implementation": [
+      "Offer a good default. Most people never change it."
+    ],
+    "commonMistakes": [
+      "Listing version numbers with no explanation."
+    ]
+  },
+  "exampleIds": [
+    "model-picker-models"
+  ]
+}

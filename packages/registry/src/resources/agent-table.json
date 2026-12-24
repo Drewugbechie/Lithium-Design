@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-table",
+  "kind": "pattern",
+  "title": "Agent table",
+  "category": "AI agents",
+  "summary": "Many agent runs in one list, with the ones that need you first.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "watch many agents"
+    ],
+    "useFor": [
+      "running several agents at once"
+    ],
+    "avoidFor": [
+      "one agent (use Agent card)"
+    ],
+    "keywords": [
+      "fleet",
+      "queue",
+      "runs",
+      "monitor"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "agent-status"
+    },
+    {
+      "type": "alternative-to",
+      "target": "data-table"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A list with each state in words.",
+      "The number that need you is announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Runs that need a person use warning.bg.",
+      "Each run stacks into two lines under 640 px."
+    ],
+    "implementation": [
+      "Sort by what needs a person, then by newest.",
+      "Show cost and time for every run."
+    ],
+    "commonMistakes": [
+      "Making people open each run to see if it is stuck."
+    ]
+  },
+  "exampleIds": [
+    "agent-table-fleet"
+  ]
+}

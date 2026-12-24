@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "prompt-input",
+  "kind": "component",
+  "title": "Prompt input",
+  "category": "AI conversation",
+  "summary": "The box people write to an AI in, with attachments, tools and Stop.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "write to an AI",
+      "send a prompt"
+    ],
+    "useFor": [
+      "chat with an AI",
+      "asking an agent to do a task"
+    ],
+    "avoidFor": [
+      "search (use Search field)",
+      "long documents (use Textarea)"
+    ],
+    "keywords": [
+      "composer",
+      "chat box",
+      "prompt",
+      "ask"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "attachment"
+    },
+    {
+      "type": "composes",
+      "target": "model-picker"
+    },
+    {
+      "type": "recommended-with",
+      "target": "voice-input"
+    },
+    {
+      "type": "recommended-with",
+      "target": "chat-thread"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A labelled textarea, so it is announced as a text field.",
+      "Send and Stop are real buttons with names."
+    ],
+    "keyboard": [
+      "Enter sends. Shift and Enter adds a line.",
+      "Enter that confirms a Japanese, Chinese or Korean word does not send."
+    ],
+    "dynamicContent": [
+      "An error is announced as an alert and linked to the field."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "radius.2xl with shadow.raised, so it is the clearest thing on the page.",
+      "Attachments sit above the text, tools bottom left, Send bottom right.",
+      "Send uses action.ink. It turns into Stop in the same place."
+    ],
+    "implementation": [
+      "Set status to streaming while a reply arrives and handle onStop.",
+      "Keep the draft if sending fails, and pass error."
+    ],
+    "commonMistakes": [
+      "Clearing the text before the message is accepted.",
+      "Hiding Stop while a reply streams."
+    ]
+  },
+  "exampleIds": [
+    "prompt-input-composer"
+  ]
+}

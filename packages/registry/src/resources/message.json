@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "id": "message",
+  "kind": "component",
+  "title": "Message",
+  "category": "AI conversation",
+  "summary": "One turn in a conversation: a person’s bubble or an AI’s reply on the page.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show a chat message"
+    ],
+    "useFor": [
+      "AI replies",
+      "what a person asked",
+      "notes such as a model change"
+    ],
+    "avoidFor": [
+      "comments on work (use Comment)"
+    ],
+    "keywords": [
+      "chat bubble",
+      "reply",
+      "turn",
+      "markdown"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "message-actions"
+    },
+    {
+      "type": "recommended-with",
+      "target": "citation"
+    },
+    {
+      "type": "recommended-with",
+      "target": "reasoning"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "An article named with the writer and time.",
+      "The person is told apart by position, fill and name, not by colour alone."
+    ],
+    "dynamicContent": [
+      "aria-busy while streaming, so the reply is not read out word by word."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "People get a bubble on the right. AI text has no bubble, because it is often long.",
+      "The AI’s mark is square and people’s avatars are round."
+    ],
+    "implementation": [
+      "Render markdown to plain HTML inside it. li-prose styles it.",
+      "Set status to stopped or error so the end is explained."
+    ],
+    "commonMistakes": [
+      "Putting long AI answers in a bubble.",
+      "Leaving a failed reply blank."
+    ]
+  },
+  "exampleIds": [
+    "message-conversation",
+    "message-statuses"
+  ]
+}

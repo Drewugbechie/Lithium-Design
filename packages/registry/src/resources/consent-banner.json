@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "consent-banner",
+  "kind": "pattern",
+  "title": "Consent banner",
+  "category": "Page patterns",
+  "summary": "Asks before storing anything optional.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "ask for cookie consent"
+    ],
+    "useFor": [
+      "sites with optional cookies"
+    ],
+    "avoidFor": [
+      "notices with no choice (use Banner)"
+    ],
+    "keywords": [
+      "cookies",
+      "privacy",
+      "gdpr"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "button"
+    },
+    {
+      "type": "composes",
+      "target": "switch"
+    },
+    {
+      "type": "alternative-to",
+      "target": "banner"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A named section that does not trap focus."
+    ],
+    "keyboard": [
+      "Tab reaches Reject before Accept."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Reject and Accept look the same.",
+      "It sits in a corner and does not cover the page."
+    ],
+    "implementation": [
+      "Store nothing optional until people choose.",
+      "Leave a link to change the choice later."
+    ],
+    "commonMistakes": [
+      "A bright Accept beside a faint Reject."
+    ]
+  },
+  "exampleIds": [
+    "consent-banner-cookies"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "keyboard-key",
+  "kind": "component",
+  "title": "Keyboard key",
+  "category": "Data display",
+  "summary": "Keys to press, drawn as keys.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show a shortcut"
+    ],
+    "useFor": [
+      "help and menus"
+    ],
+    "avoidFor": [
+      "code (use Code block)"
+    ],
+    "keywords": [
+      "kbd",
+      "shortcut",
+      "hotkey"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "command-menu"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Symbols are read out by name, such as Command."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "24 px high, 20 px in menus.",
+      "A 2 px lower edge makes it look like a key."
+    ],
+    "implementation": [
+      "Show Ctrl on Windows and ⌘ on a Mac."
+    ],
+    "commonMistakes": [
+      "Showing shortcuts on phones."
+    ]
+  },
+  "exampleIds": [
+    "keyboard-key-shortcuts"
+  ]
+}

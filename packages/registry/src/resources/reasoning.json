@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "reasoning",
+  "kind": "component",
+  "title": "Reasoning",
+  "category": "AI conversation",
+  "summary": "The AI’s working, folded under one line.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show how an AI reached an answer"
+    ],
+    "useFor": [
+      "models that return their reasoning",
+      "long research steps"
+    ],
+    "avoidFor": [
+      "the answer itself"
+    ],
+    "keywords": [
+      "chain of thought",
+      "thinking",
+      "explain"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "message"
+    },
+    {
+      "type": "alternative-to",
+      "target": "accordion"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A button with aria-expanded and aria-controls."
+    ],
+    "keyboard": [
+      "Enter or Space opens and closes it."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Closed by default once finished.",
+      "A 2 px rule and smaller text set it apart from the answer."
+    ],
+    "implementation": [
+      "Update summary while active, then set how long it took."
+    ],
+    "commonMistakes": [
+      "Opening it by default, so people read the working as the answer."
+    ]
+  },
+  "exampleIds": [
+    "reasoning-collapsed"
+  ]
+}

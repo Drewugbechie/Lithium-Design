@@ -1,15 +1,13 @@
 'use client'
 
 import {
-  createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState,
+  useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState,
   type HTMLAttributes, type KeyboardEvent, type ReactNode,
 } from 'react'
 import { cx } from '../cx.js'
 import { CheckIcon, MoreIcon, SearchIcon } from '../icons.js'
+import { MenuContext } from '../menu-context.js'
 import { useDismiss } from '../popover.js'
-
-type MenuContextValue = { query: string; close: () => void }
-const MenuContext = createContext<MenuContextValue | null>(null)
 
 function useMenu(part: string) {
   const context = useContext(MenuContext)

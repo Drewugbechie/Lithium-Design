@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "attachment",
+  "kind": "component",
+  "title": "Attachment",
+  "category": "AI conversation",
+  "summary": "A file, image, snippet or link given to the AI.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show an attached file"
+    ],
+    "useFor": [
+      "context in a prompt box",
+      "files in a sent message"
+    ],
+    "avoidFor": [
+      "a list of uploads in a form (use File upload)"
+    ],
+    "keywords": [
+      "file",
+      "context",
+      "upload"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "file-upload"
+    },
+    {
+      "type": "recommended-with",
+      "target": "prompt-input"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "The remove button names the file.",
+      "Upload and error states are text, not only an icon."
+    ],
+    "keyboard": [
+      "Tab reaches Remove."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "36 px thumbnail or icon, name, then type and size.",
+      "At most 240 px wide, with the name cut off."
+    ],
+    "implementation": [
+      "Say why a file failed and which kinds work."
+    ],
+    "commonMistakes": [
+      "Accepting a file the model cannot read."
+    ]
+  },
+  "exampleIds": [
+    "attachment-kinds"
+  ]
+}

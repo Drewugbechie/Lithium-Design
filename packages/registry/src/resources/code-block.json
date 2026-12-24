@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "code-block",
+  "kind": "component",
+  "title": "Code block",
+  "category": "AI output",
+  "summary": "Code with a name, copy button and line numbers.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show code"
+    ],
+    "useFor": [
+      "code in replies",
+      "docs"
+    ],
+    "avoidFor": [
+      "changes to code (use Diff view)",
+      "one word of code"
+    ],
+    "keywords": [
+      "snippet",
+      "syntax",
+      "pre"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "composes",
+      "target": "copy-button"
+    },
+    {
+      "type": "alternative-to",
+      "target": "diff-view"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "The code can be focused and scrolled from the keyboard.",
+      "Line numbers are hidden from screen readers and not copied."
+    ],
+    "keyboard": [
+      "Arrow keys scroll it once it has focus."
+    ],
+    "dynamicContent": [
+      "Copied is announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Mono 13 px on bg.surface with a bg.tray header.",
+      "Four colours: comments, strings, keywords, numbers."
+    ],
+    "implementation": [
+      "Colouring is light and works for most languages."
+    ],
+    "commonMistakes": [
+      "Wrapping code so its lines break."
+    ]
+  },
+  "exampleIds": [
+    "code-block-function"
+  ]
+}

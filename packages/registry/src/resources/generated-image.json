@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "id": "generated-image",
+  "kind": "component",
+  "title": "Generated image",
+  "category": "AI output",
+  "summary": "An image the AI made or is making, with its prompt.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show an AI image"
+    ],
+    "useFor": [
+      "image replies",
+      "image tools"
+    ],
+    "avoidFor": [
+      "photos people uploaded (use Lightbox)"
+    ],
+    "keywords": [
+      "picture",
+      "art",
+      "diffusion"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "message"
+    },
+    {
+      "type": "alternative-to",
+      "target": "skeleton"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "alt describes the picture, not the prompt.",
+      "Progress and failure are in words."
+    ],
+    "dynamicContent": [
+      "Progress is a status. A failure is an alert."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "The space is held from the start, so nothing jumps.",
+      "The prompt sits below as the caption."
+    ],
+    "implementation": [
+      "Pass the ratio that was asked for.",
+      "Say what to change when a prompt is refused."
+    ],
+    "commonMistakes": [
+      "Using the prompt as the description of the picture."
+    ]
+  },
+  "exampleIds": [
+    "generated-image-result"
+  ]
+}

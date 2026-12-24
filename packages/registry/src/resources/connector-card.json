@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "connector-card",
+  "kind": "component",
+  "title": "Connector card",
+  "category": "AI agents",
+  "summary": "A service the AI can use, and what it may do there.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "connect a tool or service"
+    ],
+    "useFor": [
+      "tool servers",
+      "email, calendar and file access"
+    ],
+    "avoidFor": [
+      "links to other sites"
+    ],
+    "keywords": [
+      "integration",
+      "mcp",
+      "plugin",
+      "tool"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "autonomy-control"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Connect and Manage name the service.",
+      "Connected and Sign in again are written out."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Icon, name, one line on what it is for, then the button.",
+      "What it may do shows as small tags."
+    ],
+    "implementation": [
+      "List what it can do before connecting, and what it cannot.",
+      "Ask for the least access that works."
+    ],
+    "commonMistakes": [
+      "Asking for write access that is never used."
+    ]
+  },
+  "exampleIds": [
+    "connector-card-services"
+  ]
+}

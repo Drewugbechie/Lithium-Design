@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "toggle-button",
+  "kind": "component",
+  "title": "Toggle button",
+  "category": "Actions",
+  "summary": "A button that stays on or off.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "turn something on in a toolbar"
+    ],
+    "useFor": [
+      "bold and italic",
+      "favourites",
+      "show and hide"
+    ],
+    "avoidFor": [
+      "settings (use Switch)",
+      "choosing one of several (use Segmented control)"
+    ],
+    "keywords": [
+      "pressed",
+      "state"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "switch"
+    },
+    {
+      "type": "recommended-with",
+      "target": "toolbar"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "aria-pressed says whether it is on.",
+      "Icon-only buttons need aria-label."
+    ],
+    "keyboard": [
+      "Enter or Space turns it on and off."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "On uses action.selected with an info.border."
+    ],
+    "implementation": [
+      "Keep the label the same in both states."
+    ],
+    "commonMistakes": [
+      "Changing the label and the pressed state together."
+    ]
+  },
+  "exampleIds": [
+    "toggle-button-formats"
+  ]
+}

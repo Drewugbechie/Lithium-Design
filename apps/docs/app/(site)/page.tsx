@@ -54,13 +54,13 @@ const paths = [
 ]
 
 export default function Home() {
-  const featured = registry.resources.filter((item) => item.implemented && item.kind === 'component').slice(0, 8)
+  const featured = ['prompt-input', 'agent-plan', 'approval-request', 'run-trace', 'button', 'data-table', 'line-chart', 'dialog'].flatMap((id) => registry.resources.filter((item) => item.id === id))
   return (
     <main id="content" className="home">
       <section className="home-hero" aria-labelledby="home-title">
         <p className="eyebrow">LithiumUI design system · v0.1</p>
         <h1 id="home-title">Lightweight by nature. Built&nbsp;to&nbsp;scale.</h1>
-        <p className="lede">A modern design system for design and code. Calm components, token-driven styles and a machine-readable registry help you, and the agents you work with, build consistent interfaces at the speed of light.</p>
+        <p className="lede">A modern design system for design and code. Calm components, a full set for AI products and agents, and a machine-readable registry help you, and the agents you work with, build consistent interfaces at the speed of light.</p>
         <div className="home-actions">
           <Link className="li-button" data-variant="ink" data-size="lg" href="/docs">Get started</Link>
           <Link className="li-button" data-variant="secondary" data-size="lg" href="/docs/components">Browse components</Link>

@@ -16,6 +16,13 @@ export function DocsNav({ groups }: { groups: NavGroup[] }) {
 
   useEffect(() => setOpen(false), [pathname])
 
+  // The dev server compiles a page on its first visit. All component pages share one, so compile it before the first click
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'development') return
+    const timer = window.setTimeout(() => void fetch('/docs/components/button').catch(() => {}), 500)
+    return () => window.clearTimeout(timer)
+  }, [])
+
   return (
     <div className="docs-nav" data-open={open || undefined}>
       <button type="button" className="docs-nav-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>

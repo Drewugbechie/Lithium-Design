@@ -9,7 +9,9 @@ export default function DocsHome() {
   return (
     <article className="prose">
       <PageHeader overline="Get started" title="Introduction">
-        <p>LithiumUI is a lightweight, scalable design system for design and code. Like chemistry, it builds up from small parts: foundations bond into components, and components combine into patterns. It serves two kinds of users: people building products, and the AI agents that write code alongside them.</p>
+        <p>A design system for humans and AI.</p>
+        <p>LithiumUI brings foundations, components and patterns into one lightweight, scalable system for design and code.</p>
+        <p>It goes beyond traditional UI with a dedicated toolkit for AI experiences: conversations, agent workflows, human approvals, actions and generated outputs.</p>
       </PageHeader>
 
       <Alert tone="info" title={`All ${counts.built} components and patterns are built`}>
@@ -28,6 +30,7 @@ export default function DocsHome() {
       <Section id="paths" title="Pick your path">
         <div className="link-cards">
           <Link href="/docs/installation" className="link-card"><strong>Install the packages</strong><span>React components and tokens in a few lines.</span></Link>
+          <Link href="/docs/components#cat-AI-agents" className="link-card"><strong>Design an AI product</strong><span>Chat, agent plans, approvals, traces and output.</span></Link>
           <Link href="/docs/components" className="link-card"><strong>Browse components</strong><span>Live previews, props, copyable code and source.</span></Link>
           <Link href="/docs/ai-agents" className="link-card"><strong>Point an agent at it</strong><span>llms.txt, registry JSON and intent search.</span></Link>
           <Link href="/docs/mcp" className="link-card"><strong>Connect over MCP</strong><span>Let Claude, Cursor or any MCP client query the system.</span></Link>

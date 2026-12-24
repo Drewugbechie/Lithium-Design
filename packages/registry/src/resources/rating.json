@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "rating",
+  "kind": "component",
+  "title": "Rating",
+  "category": "Forms",
+  "summary": "Stars to give a rating or show an average.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "rate something",
+      "show an average rating"
+    ],
+    "useFor": [
+      "reviews",
+      "feedback on an answer"
+    ],
+    "avoidFor": [
+      "yes or no (use Message actions)"
+    ],
+    "keywords": [
+      "stars",
+      "review",
+      "score"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "slider"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Radio buttons named 1 star, 2 stars and so on.",
+      "An average is one image with its value in words."
+    ],
+    "keyboard": [
+      "Arrow keys change the rating."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Filled stars use data.orange.",
+      "The number sits beside an average."
+    ],
+    "implementation": [
+      "Never choose a rating for people.",
+      "Show how many ratings an average has."
+    ],
+    "commonMistakes": [
+      "An average with no count."
+    ]
+  },
+  "exampleIds": [
+    "rating-give-and-show"
+  ]
+}

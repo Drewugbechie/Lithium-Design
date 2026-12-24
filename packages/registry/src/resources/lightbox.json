@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "lightbox",
+  "kind": "component",
+  "title": "Lightbox",
+  "category": "Overlays",
+  "summary": "A grid of pictures that open large.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "view pictures"
+    ],
+    "useFor": [
+      "photos and screenshots"
+    ],
+    "avoidFor": [
+      "a picture the AI is making (use Generated image)"
+    ],
+    "keywords": [
+      "gallery",
+      "image viewer",
+      "zoom"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "carousel"
+    },
+    {
+      "type": "composes",
+      "target": "dialog"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "Each picture needs a description.",
+      "A native dialog, so focus stays inside and returns."
+    ],
+    "keyboard": [
+      "Left and Right move. Escape closes."
+    ],
+    "dynamicContent": [
+      "The caption and count are announced."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "4 by 3 thumbnails, 8 px apart.",
+      "The large picture is never cropped when it is a photo."
+    ],
+    "implementation": [
+      "Load small thumbnails and the large file on open."
+    ],
+    "commonMistakes": [
+      "Pictures described as image 1, image 2."
+    ]
+  },
+  "exampleIds": [
+    "lightbox-photos"
+  ]
+}

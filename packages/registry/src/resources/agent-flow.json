@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-flow",
+  "kind": "component",
+  "title": "Agent flow",
+  "category": "AI agents",
+  "summary": "How agents and people pass work along.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "show a multi-agent workflow"
+    ],
+    "useFor": [
+      "flows of two to six stages"
+    ],
+    "avoidFor": [
+      "a drawing people edit",
+      "what happened when (use Run trace)"
+    ],
+    "keywords": [
+      "workflow",
+      "graph",
+      "pipeline",
+      "orchestration"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "run-trace"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "An ordered list of stages. Parallel ones say how many run at once.",
+      "Each step is a button that says its state."
+    ],
+    "keyboard": [
+      "Tab moves through the steps. Enter selects one."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Left to right on wide screens, top to bottom under 768 px.",
+      "People use the person mark so handovers stand out."
+    ],
+    "implementation": [
+      "Select a node to show its details beside it."
+    ],
+    "commonMistakes": [
+      "Drawing every tool call as a step."
+    ]
+  },
+  "exampleIds": [
+    "agent-flow-refunds"
+  ]
+}

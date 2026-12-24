@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "approval-request",
+  "kind": "component",
+  "title": "Approval request",
+  "category": "AI agents",
+  "summary": "Stops an agent and asks before it does something that matters.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "ask a person before an agent acts"
+    ],
+    "useFor": [
+      "sending, spending, deleting or publishing"
+    ],
+    "avoidFor": [
+      "choices between options (use Agent question)",
+      "confirming a person’s own action (use Dialog)"
+    ],
+    "keywords": [
+      "human in the loop",
+      "permission",
+      "confirm"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "dialog"
+    },
+    {
+      "type": "recommended-with",
+      "target": "autonomy-control"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A section named by the question.",
+      "Risk is in the words as well as the colour."
+    ],
+    "keyboard": [
+      "Tab reaches Deny before Approve."
+    ],
+    "dynamicContent": [
+      "The answer is announced and stays on the page."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "Deny and Approve are the same size.",
+      "High risk uses danger for the button and icon."
+    ],
+    "implementation": [
+      "Show the exact content: who gets it, how much, what it says.",
+      "Do nothing if the request times out.",
+      "Never offer Always allow for high risk."
+    ],
+    "commonMistakes": [
+      "Asking Continue? without saying what will happen.",
+      "Asking so often that people stop reading."
+    ]
+  },
+  "exampleIds": [
+    "approval-request-send-email"
+  ]
+}

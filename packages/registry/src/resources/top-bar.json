@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "top-bar",
+  "kind": "component",
+  "title": "Top bar",
+  "category": "Navigation",
+  "summary": "The bar across the top of a site.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "navigate a site"
+    ],
+    "useFor": [
+      "marketing sites and docs"
+    ],
+    "avoidFor": [
+      "an app with many sections (use Sidebar)"
+    ],
+    "keywords": [
+      "header",
+      "navbar",
+      "menu"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "sidebar"
+    },
+    {
+      "type": "recommended-with",
+      "target": "footer"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A header with a named navigation landmark.",
+      "The menu button says whether it is open."
+    ],
+    "keyboard": [
+      "Tab moves through the links. Escape closes the menu."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "60 px high. The current page is darker and medium weight.",
+      "Links fold behind a button under 640 px."
+    ],
+    "implementation": [
+      "Three to six links.",
+      "Keep the main action visible on phones."
+    ],
+    "commonMistakes": [
+      "Hiding the links behind a button on wide screens."
+    ]
+  },
+  "exampleIds": [
+    "top-bar-site"
+  ]
+}

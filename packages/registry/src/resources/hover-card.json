@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "hover-card",
+  "kind": "component",
+  "title": "Hover card",
+  "category": "Overlays",
+  "summary": "A preview on hover or focus.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "preview a link"
+    ],
+    "useFor": [
+      "people, pages and sources"
+    ],
+    "avoidFor": [
+      "a short label (use Tooltip)",
+      "things to press (use Popover)"
+    ],
+    "keywords": [
+      "preview",
+      "peek"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "tooltip"
+    },
+    {
+      "type": "alternative-to",
+      "target": "popover"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "It opens on keyboard focus too, and describes its link.",
+      "The pointer can move into it."
+    ],
+    "keyboard": [
+      "Tab opens it. Escape closes it."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "280 px at most, with shadow.overlay.",
+      "It opens after 250 ms so it does not flash past."
+    ],
+    "implementation": [
+      "Nothing in it may be the only way to reach something. Touch screens never show it."
+    ],
+    "commonMistakes": [
+      "Putting buttons in it."
+    ]
+  },
+  "exampleIds": [
+    "hover-card-person"
+  ]
+}

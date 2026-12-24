@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "time-picker",
+  "kind": "component",
+  "title": "Time picker",
+  "category": "Forms",
+  "summary": "Picks a time from a list of sensible steps.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "choose a time"
+    ],
+    "useFor": [
+      "meetings and opening hours"
+    ],
+    "avoidFor": [
+      "an exact minute (use Text field with type=\"time\")"
+    ],
+    "keywords": [
+      "clock",
+      "hour",
+      "schedule"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "date-picker"
+    },
+    {
+      "type": "alternative-to",
+      "target": "select"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A listbox opened by a button that says the label and time."
+    ],
+    "keyboard": [
+      "Arrow keys, Home and End move. Enter chooses. Escape closes."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "The list opens at the chosen time.",
+      "tabular numbers, so times line up."
+    ],
+    "implementation": [
+      "Limit it with min and max.",
+      "Say the time zone when people are in more than one."
+    ],
+    "commonMistakes": [
+      "Offering every minute."
+    ]
+  },
+  "exampleIds": [
+    "time-picker-meeting"
+  ]
+}

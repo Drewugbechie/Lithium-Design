@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "split-view",
+  "kind": "component",
+  "title": "Split view",
+  "category": "Layout",
+  "summary": "Two panes with a divider to drag.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "resize two panes"
+    ],
+    "useFor": [
+      "lists with a detail",
+      "code and preview"
+    ],
+    "avoidFor": [
+      "fixed layouts (use Detail view)"
+    ],
+    "keywords": [
+      "resizable",
+      "panels",
+      "master detail"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "alternative-to",
+      "target": "detail-view"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "The divider is a focusable separator that says its position."
+    ],
+    "keyboard": [
+      "Left and Right move it by 5%. Home and End go to the limits."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "An 8 px handle around a hairline.",
+      "The panes stack under 640 px."
+    ],
+    "implementation": [
+      "Set limits so neither pane becomes useless.",
+      "Remember where people leave it."
+    ],
+    "commonMistakes": [
+      "A divider too thin to grab."
+    ]
+  },
+  "exampleIds": [
+    "split-view-list-and-detail"
+  ]
+}

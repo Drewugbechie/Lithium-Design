@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "divider",
+  "kind": "component",
+  "title": "Divider",
+  "category": "Layout",
+  "summary": "A hairline between things.",
+  "status": "beta",
+  "access": "free",
+  "discovery": {
+    "intents": [
+      "separate content"
+    ],
+    "useFor": [
+      "groups that space alone does not separate"
+    ],
+    "avoidFor": [
+      "every row of a list (use List)"
+    ],
+    "keywords": [
+      "rule",
+      "separator",
+      "line"
+    ]
+  },
+  "composition": {},
+  "relations": [
+    {
+      "type": "recommended-with",
+      "target": "card"
+    }
+  ],
+  "accessibility": {
+    "requirements": [
+      "A separator, or plain text when it has a label."
+    ]
+  },
+  "guidance": {
+    "design": [
+      "1 px in border.default.",
+      "The label is text.tertiary in the middle."
+    ],
+    "implementation": [
+      "Try more space first."
+    ],
+    "commonMistakes": [
+      "Lines around everything."
+    ]
+  },
+  "exampleIds": [
+    "divider-lines"
+  ]
+}
