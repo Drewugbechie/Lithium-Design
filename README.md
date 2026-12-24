@@ -2,6 +2,8 @@
 
 Lithium Design is a design system for people and AI agents. It ships React components that read only design tokens, a machine-readable registry that describes every component, and an MCP server so coding agents can query the system while they work.
 
+**Try it live: [lithium-design.vercel.app](https://lithium-design.vercel.app)**
+
 - **137 components and patterns built** in `@lithium-design/ui`, each with examples, pinned states, extracted props and accessibility notes.
 - **A full set for AI products and agents**: conversation (prompt input, messages, reasoning, citations), agents (plans, tool calls, approvals, traces, autonomy) and output (artifacts, code, diffs, images).
 - **200+ design tokens** with light and dark themes, exported as CSS variables, JSON and Figma variables.
