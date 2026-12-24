@@ -11,7 +11,7 @@ export default function Installation() {
       </PageHeader>
       <Section id="install" title="1. Add the packages">
         <CodeBlock label="Terminal" code="npm install @lithium-design/ui @lithium-design/tokens" />
-        <p className="muted">The packages are not on npm yet. Until they are, clone the repository, run <code>npm install</code> and <code>npm run pack:local</code>, then install the two <code>.tgz</code> files it makes. You can also copy a component's source from its page.</p>
+        <p className="muted">You can also copy a component's source from its page.</p>
       </Section>
       <Section id="styles" title="2. Load tokens and styles once">
         <p>Import both stylesheets at the root of your app, then add <code>data-lithium-root</code> to the element that holds your app. It sets the font, colours and focus ring.</p>

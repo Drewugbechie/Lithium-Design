@@ -58,7 +58,8 @@ describe('Breadcrumbs', () => {
 describe('Link', () => {
   it('says external links open in a new tab', () => {
     render(<Link href="https://status.stripe.com" external variant="standalone">Stripe status</Link>)
-    const link = screen.getByRole('link', { name: 'Stripe status (opens in a new tab)' })
+    // The space before the bracket depends on the stylesheet, which these tests do not load.
+    const link = screen.getByRole('link', { name: /^Stripe status\s*\(opens in a new tab\)$/ })
     expect(link.getAttribute('target')).toBe('_blank')
     expect(link.getAttribute('rel')).toContain('noopener')
   })

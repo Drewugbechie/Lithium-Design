@@ -57,10 +57,10 @@ export const authoredResourceSchema = z.object({
   }).strict().optional(),
 }).strict().superRefine((resource, context) => {
   if (resource.status === 'deprecated' && !resource.deprecation) {
-    context.addIssue({ code: z.ZodIssueCode.custom, message: 'Deprecated resources require deprecation guidance.', path: ['deprecation'] })
+    context.addIssue({ code: 'custom', message: 'Deprecated resources require deprecation guidance.', path: ['deprecation'] })
   }
   if (resource.status === 'stable' && (!resource.figma?.fileKey || !resource.figma.nodeId)) {
-    context.addIssue({ code: z.ZodIssueCode.custom, message: 'Stable resources require a Figma mapping.', path: ['figma'] })
+    context.addIssue({ code: 'custom', message: 'Stable resources require a Figma mapping.', path: ['figma'] })
   }
 })
 

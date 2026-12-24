@@ -17,22 +17,11 @@ Open [http://localhost:3000](http://localhost:3000). Set `NEXT_PUBLIC_SITE_URL` 
 
 ## Use it in a project
 
-The packages are not on npm yet. Until they are, build them from this repository:
-
 ```bash
-git clone https://github.com/Drewugbechie/Lithium-Design.git
-cd Lithium-Design
-npm install
-npm run pack:local
+npm install @lithium-design/ui @lithium-design/tokens
 ```
 
-Then install the two files it makes from your own project:
-
-```bash
-npm install /path/to/Lithium-Design/lithium-design-tokens-0.1.0.tgz /path/to/Lithium-Design/lithium-design-ui-0.1.0.tgz
-```
-
-Once they are published, this becomes `npm install @lithium-design/ui @lithium-design/tokens`. Either way, the imports are the same:
+Then load the styles once and import components:
 
 ```tsx
 // app/layout.tsx
@@ -58,15 +47,9 @@ Needs React 19. You can also copy a component's source from its docs page.
 
 ### MCP server
 
-From a clone of this repository, build once, then register the server:
-
 ```bash
-npm install
-npm run build:foundations
-claude mcp add lithium -- node /path/to/Lithium-Design/packages/mcp/dist/index.js
+claude mcp add lithium -- npx -y @lithium-design/mcp
 ```
-
-Once it is on npm, the command becomes `claude mcp add lithium -- npx -y @lithium-design/mcp`.
 
 Tools: `search_components`, `get_component`, `list_components`, `get_tokens`, `get_guidelines`.
 
@@ -85,6 +68,8 @@ Set the same new version in `packages/tokens`, `ui`, `registry` and `mcp`, along
 ```bash
 npm run release
 ```
+
+If only some packages changed, raise just those and publish them on their own, for example `npm publish --workspace=@lithium-design/mcp`. npm never accepts the same version twice.
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for ownership boundaries and how to add a component.
 

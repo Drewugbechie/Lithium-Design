@@ -25,20 +25,17 @@ export default function Mcp() {
         <p className="muted">It also exposes each component as a resource at <code>lithium://components/&lt;id&gt;</code> and the tokens at <code>lithium://tokens</code>.</p>
       </Section>
       <Section id="claude-code" title="Claude Code">
-        <p>The package is not on npm yet. From a clone of the repository, build once, then register the server.</p>
-        <CodeBlock label="Terminal" code={`npm install && npm run build:foundations
-claude mcp add lithium -- node /path/to/Lithium-Design/packages/mcp/dist/index.js`} />
+        <CodeBlock label="Terminal" code="claude mcp add lithium -- npx -y @lithium-design/mcp" />
       </Section>
       <Section id="json-config" title="Claude Desktop, Cursor and other clients">
         <CodeBlock label="mcp.json" code={`{
   "mcpServers": {
     "lithium": {
-      "command": "node",
-      "args": ["/path/to/Lithium-Design/packages/mcp/dist/index.js"]
+      "command": "npx",
+      "args": ["-y", "@lithium-design/mcp"]
     }
   }
 }`} />
-        <p className="muted">Once <code>@lithium-design/mcp</code> is on npm, the command becomes <code>npx -y @lithium-design/mcp</code>.</p>
       </Section>
       <Section id="try" title="Try it">
         <p>Ask your agent something like: “Using the lithium MCP server, find the right component to confirm deleting a campaign and build the dialog.” It will call <code>search_components</code>, then <code>get_component</code>, and follow the guidance it gets back.</p>

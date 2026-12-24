@@ -50,7 +50,7 @@ README.md
 eslint.config.mjs
 package.json                  npm workspaces and commands
 tsconfig.json                 shared strict TypeScript configuration
-vitest.config.ts
+vitest.config.mts
 ```
 
 npm workspaces handle package linking. No task runner is needed at this size; root scripts explicitly order foundation builds.

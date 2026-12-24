@@ -1,6 +1,6 @@
 {
   "name": "@lithium-design/registry",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Machine-readable registry of every Lithium Design component.",
   "keywords": [
     "lithium-design",
@@ -27,7 +27,7 @@
     "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "zod": "^3.24.1"
+    "zod": "^4.6.7"
   },
   "exports": {
     ".": {

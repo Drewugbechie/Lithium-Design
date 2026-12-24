@@ -1,6 +1,6 @@
 {
   "name": "@lithium-design/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Model Context Protocol server for Lithium Design.",
   "keywords": [
     "lithium-design",
@@ -40,10 +40,10 @@
     "dist"
   ],
   "dependencies": {
-    "@lithium-design/registry": "^0.1.0",
+    "@lithium-design/registry": "^0.1.1",
     "@lithium-design/tokens": "^0.1.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "zod": "^3.25.0"
+    "zod": "^4.6.7"
   },
   "engines": {
     "node": ">=20"
