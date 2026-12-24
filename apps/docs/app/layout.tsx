@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
+import { Analytics } from '@vercel/analytics/next'
 import './layers.css'
 import '@lithium-design/tokens/theme.css'
 import './lithium.generated.css'
@@ -18,6 +19,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body data-lithium-root>
         <Script id="lithium-theme" strategy="beforeInteractive">{themeScript}</Script>
         {children}
+        <Analytics />
       </body>
     </html>
   )
