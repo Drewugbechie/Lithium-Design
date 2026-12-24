@@ -74,9 +74,9 @@ async function publish(resource: AuthoredResource): Promise<PublishedResource> {
     contract,
     installation: {
       packageName: contract.packageName,
-      command: 'npm install @lithium/ui @lithium/tokens',
+      command: 'npm install @lithium-design/ui @lithium-design/tokens',
       importStatement: contract.importStatement,
-      setup: ["import '@lithium/tokens/theme.css'", "import '@lithium/ui/styles.css'"],
+      setup: ["import '@lithium-design/tokens/theme.css'", "import '@lithium-design/ui/styles.css'"],
     },
     source: { path: sourcePath, code },
     examples,

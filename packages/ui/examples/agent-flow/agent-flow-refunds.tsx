@@ -1,4 +1,4 @@
-import { AgentFlow } from '@lithium/ui'
+import { AgentFlow } from '@lithium-design/ui'
 
 /** Agents and a person */
 export default function AgentFlowRefundsExample() {

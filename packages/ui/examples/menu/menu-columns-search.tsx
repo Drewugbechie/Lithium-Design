@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Menu, MenuCheckboxItem, MenuGroup } from '@lithium/ui'
+import { Menu, MenuCheckboxItem, MenuGroup } from '@lithium-design/ui'
 
 const columns = ['Status', 'Budget used', 'Spend', 'Return', 'Owner', 'Start date', 'End date', 'Creators', 'Posts']
 

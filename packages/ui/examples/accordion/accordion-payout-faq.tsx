@@ -1,6 +1,6 @@
 'use client'
 
-import { Accordion, AccordionItem } from '@lithium/ui'
+import { Accordion, AccordionItem } from '@lithium-design/ui'
 
 /** Payout questions */
 export default function AccordionPayoutFaqExample() {

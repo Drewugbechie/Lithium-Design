@@ -1,4 +1,4 @@
-import { Rating } from '@lithium/ui'
+import { Rating } from '@lithium-design/ui'
 
 /** Give one, show an average */
 export default function RatingGiveAndShowExample() {

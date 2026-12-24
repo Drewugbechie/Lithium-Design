@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Avatar, Button, CommandMenu, MegaphoneIcon, PlusIcon, SearchIcon, UsersIcon, type CommandGroup } from '@lithium/ui'
+import { Avatar, Button, CommandMenu, MegaphoneIcon, PlusIcon, SearchIcon, UsersIcon, type CommandGroup } from '@lithium-design/ui'
 
 const tile = (letter: string, color: string) => (
   <span aria-hidden="true" style={{ width: '1.375rem', height: '1.375rem', borderRadius: '0.375rem', background: color, color: '#fff', fontSize: '0.6875rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{letter}</span>

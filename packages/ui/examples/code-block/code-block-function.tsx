@@ -1,4 +1,4 @@
-import { CodeBlock } from '@lithium/ui'
+import { CodeBlock } from '@lithium-design/ui'
 
 const code = `import { refund } from './payments'
 

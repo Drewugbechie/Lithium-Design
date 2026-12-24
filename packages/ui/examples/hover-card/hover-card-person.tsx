@@ -1,4 +1,4 @@
-import { Avatar, HoverCard, Link } from '@lithium/ui'
+import { Avatar, HoverCard, Link } from '@lithium-design/ui'
 
 /** Preview a person */
 export default function HoverCardPersonExample() {

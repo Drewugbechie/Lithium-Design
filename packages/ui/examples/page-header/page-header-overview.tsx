@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, CalendarIcon, DownloadIcon, GridIcon, IconButton, PageHeader, PlusIcon, RefreshIcon, SegmentedControl } from '@lithium/ui'
+import { Button, CalendarIcon, DownloadIcon, GridIcon, IconButton, PageHeader, PlusIcon, RefreshIcon, SegmentedControl } from '@lithium-design/ui'
 
 /** Overview with filters */
 export default function PageHeaderOverviewExample() {

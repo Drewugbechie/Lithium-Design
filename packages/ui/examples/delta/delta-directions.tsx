@@ -1,4 +1,4 @@
-import { Delta } from '@lithium/ui'
+import { Delta } from '@lithium-design/ui'
 
 /** Directions */
 export default function DeltaDirectionsExample() {

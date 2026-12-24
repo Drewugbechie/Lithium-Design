@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { AssistantPanel, Button, ChatThread, Message, MessageActions, PromptInput, PromptSuggestions, ToolCall } from '@lithium/ui'
+import { AssistantPanel, Button, ChatThread, Message, MessageActions, PromptInput, PromptSuggestions, ToolCall } from '@lithium-design/ui'
 
 /** Copilot beside the work */
 export default function AssistantPanelCopilotExample() {

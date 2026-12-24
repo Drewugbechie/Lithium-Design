@@ -1,4 +1,4 @@
-import { Button, Comment } from '@lithium/ui'
+import { Button, Comment } from '@lithium-design/ui'
 
 /** With a reply */
 export default function CommentThreadExample() {

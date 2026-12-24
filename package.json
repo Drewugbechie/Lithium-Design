@@ -1,5 +1,5 @@
 {
-  "name": "lithium-ui",
+  "name": "lithium-design",
   "version": "0.0.0",
   "private": true,
   "packageManager": "npm@10.9.3",
@@ -11,15 +11,18 @@
     "packages/*"
   ],
   "scripts": {
-    "build:foundations": "npm run build --workspace=@lithium/tokens && npm run build --workspace=@lithium/registry && npm run build --workspace=@lithium/ui && npm run build --workspace=@lithium/mcp",
-    "build": "npm run build:foundations && npm run build --workspace=@lithium/docs",
+    "build:foundations": "npm run build --workspace=@lithium-design/tokens && npm run build --workspace=@lithium-design/registry && npm run build --workspace=@lithium-design/ui && npm run build --workspace=@lithium-design/mcp",
+    "build": "npm run build:foundations && npm run build --workspace=@lithium-design/docs",
     "dev": "npm run docs",
-    "docs": "npm run dev --workspace=@lithium/docs",
+    "docs": "npm run dev --workspace=@lithium-design/docs",
     "typecheck": "npm run build:foundations && npm run typecheck --workspaces --if-present",
     "lint": "eslint . --max-warnings=0",
     "test": "npm run build:foundations && vitest run",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build",
-    "mcp": "npm run build:foundations && node packages/mcp/dist/index.js"
+    "mcp": "npm run build:foundations && node packages/mcp/dist/index.js",
+    "clean": "npm run clean --workspaces --if-present",
+    "pack:local": "npm run build:foundations && npm pack --workspace=@lithium-design/tokens --workspace=@lithium-design/ui",
+    "release": "npm run clean && npm run build:foundations && vitest run && npm publish --workspace=@lithium-design/tokens --workspace=@lithium-design/ui --workspace=@lithium-design/registry --workspace=@lithium-design/mcp"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",
@@ -37,5 +40,6 @@
     "typescript": "^5.9.2",
     "typescript-eslint": "^8.41.0",
     "vitest": "^3.2.4"
-  }
+  },
+  "license": "MIT"
 }

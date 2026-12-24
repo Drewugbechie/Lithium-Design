@@ -1,4 +1,4 @@
-import { Alert } from '@lithium/ui'
+import { Alert } from '@lithium-design/ui'
 
 /** Tones */
 export default function AlertTonesExample() {

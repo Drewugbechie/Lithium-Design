@@ -1,4 +1,4 @@
-import { Button, UsageCard } from '@lithium/ui'
+import { Button, UsageCard } from '@lithium-design/ui'
 
 /** Plan limits and cost */
 export default function UsageCardPlanExample() {

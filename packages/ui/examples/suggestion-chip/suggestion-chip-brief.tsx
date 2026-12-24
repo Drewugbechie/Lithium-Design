@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { SuggestionChip, Textarea } from '@lithium/ui'
+import { SuggestionChip, Textarea } from '@lithium-design/ui'
 
 const original = 'Show how you fit a protein shake into a busy morning. Keep it real: your kitchen, your routine, no studio lighting. Mention the 20 g of protein and the new vanilla flavour, and tag us so we can reshare.'
 

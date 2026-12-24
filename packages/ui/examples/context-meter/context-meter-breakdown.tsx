@@ -1,4 +1,4 @@
-import { ContextMeter } from '@lithium/ui'
+import { ContextMeter } from '@lithium-design/ui'
 
 /** What fills the context */
 export default function ContextMeterBreakdownExample() {

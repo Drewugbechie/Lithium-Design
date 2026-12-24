@@ -1,4 +1,4 @@
-import { Button } from '@lithium/ui'
+import { Button } from '@lithium-design/ui'
 
 /** Sizes and states */
 export default function ButtonSizesAndStatesExample() {

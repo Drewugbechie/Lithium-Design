@@ -1,4 +1,4 @@
-import { AgentTable, Button } from '@lithium/ui'
+import { AgentTable, Button } from '@lithium-design/ui'
 
 /** Runs that need you come first */
 export default function AgentTableFleetExample() {

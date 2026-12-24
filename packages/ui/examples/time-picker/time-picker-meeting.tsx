@@ -1,4 +1,4 @@
-import { TimePicker } from '@lithium/ui'
+import { TimePicker } from '@lithium-design/ui'
 
 /** Working hours */
 export default function TimePickerMeetingExample() {

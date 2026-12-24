@@ -1,4 +1,4 @@
-import { IconButton } from '@lithium/ui'
+import { IconButton } from '@lithium-design/ui'
 
 /** Shapes */
 export default function IconButtonShapesExample() {

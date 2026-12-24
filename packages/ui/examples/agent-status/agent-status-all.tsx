@@ -1,4 +1,4 @@
-import { AgentStatus } from '@lithium/ui'
+import { AgentStatus } from '@lithium-design/ui'
 
 /** Every state */
 export default function AgentStatusAllExample() {

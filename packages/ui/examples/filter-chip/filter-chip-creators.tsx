@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { FilterChip } from '@lithium/ui'
+import { FilterChip } from '@lithium-design/ui'
 
 const filters = [
   { id: 'active', label: 'Active', count: 48 },

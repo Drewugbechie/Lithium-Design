@@ -1,4 +1,4 @@
-import { Link, SignInForm, UsersIcon } from '@lithium/ui'
+import { Link, SignInForm, UsersIcon } from '@lithium-design/ui'
 
 /** Provider or email */
 export default function SignInFormProvidersExample() {

@@ -1,4 +1,4 @@
-import { ScrollArea } from '@lithium/ui'
+import { ScrollArea } from '@lithium-design/ui'
 
 /** More below */
 export default function ScrollAreaTermsExample() {

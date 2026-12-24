@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Button, Tour } from '@lithium/ui'
+import { Button, Tour } from '@lithium-design/ui'
 
 const steps = [
   { title: 'Agents live here', text: 'Each one has a job. Open it to see what it did today.' },

@@ -1,4 +1,4 @@
-import { StatusChip } from '@lithium/ui'
+import { StatusChip } from '@lithium-design/ui'
 
 /** Soft, for system state */
 export default function StatusChipSoftExample() {

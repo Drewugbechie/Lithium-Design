@@ -1,4 +1,4 @@
-import { Button } from '@lithium/ui'
+import { Button } from '@lithium-design/ui'
 
 /** Variants */
 export default function ButtonVariantsExample() {

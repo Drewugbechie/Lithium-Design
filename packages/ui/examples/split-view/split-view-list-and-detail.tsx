@@ -1,4 +1,4 @@
-import { SplitView } from '@lithium/ui'
+import { SplitView } from '@lithium-design/ui'
 
 /** List and detail */
 export default function SplitViewListAndDetailExample() {

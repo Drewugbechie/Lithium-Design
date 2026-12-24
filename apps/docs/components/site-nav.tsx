@@ -26,7 +26,7 @@ export function SiteNav() {
       {links.map(({ href, label }) => (
         <Link key={href} href={href} aria-current={href === pathname ? 'page' : href === section ? 'true' : undefined}>{label}</Link>
       ))}
-      <a href="https://github.com/Drewugbechie/Lithium-Design-System">GitHub</a>
+      <a href="https://github.com/Drewugbechie/Lithium-Design">GitHub</a>
     </nav>
   )
 }

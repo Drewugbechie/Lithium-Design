@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Button, CreateSheet, PlusIcon, type CreateSheetValue } from '@lithium/ui'
+import { Button, CreateSheet, PlusIcon, type CreateSheetValue } from '@lithium-design/ui'
 
 const glyph = (d: string) => <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={d} /></svg>
 

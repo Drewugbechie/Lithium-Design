@@ -1,4 +1,4 @@
-import { Link } from '@lithium/ui'
+import { Link } from '@lithium-design/ui'
 
 /** Inline, standalone and external */
 export default function LinkPayoutScheduleExample() {

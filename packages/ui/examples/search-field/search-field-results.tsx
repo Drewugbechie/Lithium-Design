@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { SearchField } from '@lithium/ui'
+import { SearchField } from '@lithium-design/ui'
 
 const people = ['Dana Hughes', 'Sam Reyes', 'Priya Nair', 'Daniel Osei', 'Ana Duarte']
 

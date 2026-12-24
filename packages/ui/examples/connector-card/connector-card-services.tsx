@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CalendarIcon, ConnectorCard, DatabaseIcon } from '@lithium/ui'
+import { CalendarIcon, ConnectorCard, DatabaseIcon } from '@lithium-design/ui'
 
 /** Connected and available */
 export default function ConnectorCardServicesExample() {

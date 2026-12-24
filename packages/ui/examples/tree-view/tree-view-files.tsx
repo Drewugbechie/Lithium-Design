@@ -1,4 +1,4 @@
-import { TreeView } from '@lithium/ui'
+import { TreeView } from '@lithium-design/ui'
 
 /** Project files */
 export default function TreeViewFilesExample() {

@@ -1,10 +1,29 @@
 {
-  "name": "@lithium/tokens",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@lithium-design/tokens",
+  "version": "0.1.0",
+  "description": "Design tokens for Lithium Design: CSS variables, JSON and Figma variables with light and dark themes.",
+  "keywords": [
+    "lithium-design",
+    "design-system",
+    "design-tokens",
+    "css-variables",
+    "figma"
+  ],
+  "license": "MIT",
+  "author": "Drew Ugbechie (https://www.drewugbechie.com)",
+  "homepage": "https://github.com/Drewugbechie/Lithium-Design#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Drewugbechie/Lithium-Design.git",
+    "directory": "packages/tokens"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-tokens.mjs"
+    "build": "node scripts/build-tokens.mjs",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\""
   },
   "exports": {
     "./theme.css": "./dist/theme.css",

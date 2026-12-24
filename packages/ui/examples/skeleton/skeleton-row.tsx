@@ -1,4 +1,4 @@
-import { Skeleton } from '@lithium/ui'
+import { Skeleton } from '@lithium-design/ui'
 
 /** Loading row */
 export default function SkeletonRowExample() {

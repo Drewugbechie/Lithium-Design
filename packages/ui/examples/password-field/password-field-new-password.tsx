@@ -1,6 +1,6 @@
 'use client'
 
-import { PasswordField } from '@lithium/ui'
+import { PasswordField } from '@lithium-design/ui'
 
 const rules = [
   { label: 'At least 12 characters', test: (value: string) => value.length >= 12 },

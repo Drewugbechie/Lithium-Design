@@ -1,4 +1,4 @@
-# Lithium UI architecture
+# Lithium Design architecture
 
 Status: Phase 3, first component set and agent interfaces implemented
 
@@ -6,13 +6,13 @@ Status: Phase 3, first component set and agent interfaces implemented
 
 Lithium has one documentation app and four packages. Each fact has one owner:
 
-- `@lithium/tokens` owns visual values and themes.
-- `@lithium/ui` owns React behavior, public TypeScript APIs and runnable examples.
-- `@lithium/registry` owns structured meaning, validation, discovery, and relationships. It derives contracts, examples and source from `@lithium/ui`.
-- `@lithium/mcp` exposes the published registry and tokens to agents over the Model Context Protocol.
-- `@lithium/docs` presents generated outputs to people and exposes thin machine-readable routes.
+- `@lithium-design/tokens` owns visual values and themes.
+- `@lithium-design/ui` owns React behavior, public TypeScript APIs and runnable examples.
+- `@lithium-design/registry` owns structured meaning, validation, discovery, and relationships. It derives contracts, examples and source from `@lithium-design/ui`.
+- `@lithium-design/mcp` exposes the published registry and tokens to agents over the Model Context Protocol.
+- `@lithium-design/docs` presents generated outputs to people and exposes thin machine-readable routes.
 
-The token set, components and registry entries come from the LithiumUI design canvas: foundations (colour, type, spacing, radius, elevation, motion, accessibility, theming, voice) and component sheets. 17 components are implemented. A further 50 components and patterns are authored in the registry as `experimental` with `implemented: false`, so people and agents can find them, read their guidance and build them to spec before they ship in the package.
+The token set, components and registry entries come from the Lithium Design canvas: foundations (colour, type, spacing, radius, elevation, motion, accessibility, theming, voice) and component sheets. 17 components are implemented. A further 50 components and patterns are authored in the registry as `experimental` with `implemented: false`, so people and agents can find them, read their guidance and build them to spec before they ship in the package.
 
 ## System
 
@@ -121,7 +121,7 @@ The public interfaces have distinct jobs:
 - `/api/search?q=<intent>&implemented=<bool>` performs deterministic task-oriented search and returns compact results with resource URLs.
 - `/llms.txt` tells agents where to begin; `/llms-full.txt` holds every component brief in one file.
 - `/tokens/tokens.json` and `/tokens/theme.css` serve the generated tokens.
-- `@lithium/mcp` offers the same data as tools (`search_components`, `get_component`, `list_components`, `get_tokens`, `get_guidelines`) and resources (`lithium://components/<id>`, `lithium://tokens`, `lithium://guidelines`).
+- `@lithium-design/mcp` offers the same data as tools (`search_components`, `get_component`, `list_components`, `get_tokens`, `get_guidelines`) and resources (`lithium://components/<id>`, `lithium://tokens`, `lithium://guidelines`).
 
 There is no duplicate REST endpoint for exact resource retrieval.
 
@@ -140,7 +140,7 @@ Component rules:
 - define keyboard, focus, disabled, dynamic-announcement, responsive, and reduced-motion behavior;
 - never expose private model reasoning as a Thinking component.
 
-Public compound APIs must be tested from an external TypeScript consumer so documentation cannot advertise code that fails to compile. The examples import from `@lithium/ui` and are type-checked against the built package, and every example is rendered in tests.
+Public compound APIs must be tested from an external TypeScript consumer so documentation cannot advertise code that fails to compile. The examples import from `@lithium-design/ui` and are type-checked against the built package, and every example is rendered in tests.
 
 ## Documentation
 

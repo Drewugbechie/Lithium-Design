@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { FileUpload, type UploadFile } from '@lithium/ui'
+import { FileUpload, type UploadFile } from '@lithium-design/ui'
 
 /** Brand assets */
 export default function FileUploadBrandAssetsExample() {

@@ -1,4 +1,4 @@
-import { AgentCard, Button, Menu, MenuItem } from '@lithium/ui'
+import { AgentCard, Button, Menu, MenuItem } from '@lithium-design/ui'
 
 /** Working, and waiting for you */
 export default function AgentCardWorkingExample() {

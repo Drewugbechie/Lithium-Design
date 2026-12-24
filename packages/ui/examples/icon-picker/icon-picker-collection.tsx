@@ -1,6 +1,6 @@
 'use client'
 
-import { IconPicker } from '@lithium/ui'
+import { IconPicker } from '@lithium-design/ui'
 
 const glyph = (d: string) => <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={d} /></svg>
 

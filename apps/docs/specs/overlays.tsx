@@ -1,7 +1,7 @@
 import {
   Accordion, AccordionItem, ActionCard, Avatar, Button, Card, Checkbox, EmptyState, FormFooter, IconButton, KanbanCard, Link, MetricCard,
   MobileTabBar, MobileTopBar, PageHeader, Popover, SegmentedControl, SheetGroup, Sidebar, SidebarItem, SidebarSection, Skeleton, TextField, Tray, WidgetCard,
-} from '@lithium/ui'
+} from '@lithium-design/ui'
 import type { ReactNode } from 'react'
 import { Icon } from './icons'
 import {

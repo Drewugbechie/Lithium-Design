@@ -1,4 +1,4 @@
-import { Button, PricingCard } from '@lithium/ui'
+import { Button, PricingCard } from '@lithium-design/ui'
 
 /** Two plans */
 export default function PricingCardPlansExample() {

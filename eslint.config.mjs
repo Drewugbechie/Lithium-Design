@@ -17,7 +17,7 @@ export default tseslint.config(
     },
   },
   {
-    // Next.js rules apply to the docs app only. @lithium/ui is framework-neutral.
+    // Next.js rules apply to the docs app only. @lithium-design/ui is framework-neutral.
     files: ['apps/docs/**/*.{ts,tsx}'],
     plugins: { '@next/next': nextPlugin },
     settings: { next: { rootDir: 'apps/docs/' } },

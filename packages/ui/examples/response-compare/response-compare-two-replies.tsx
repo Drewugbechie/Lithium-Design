@@ -1,4 +1,4 @@
-import { ResponseCompare } from '@lithium/ui'
+import { ResponseCompare } from '@lithium-design/ui'
 
 /** Two replies, one choice */
 export default function ResponseCompareTwoRepliesExample() {

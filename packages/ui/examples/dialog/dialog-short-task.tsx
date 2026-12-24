@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Button, Dialog, TextField } from '@lithium/ui'
+import { Button, Dialog, TextField } from '@lithium-design/ui'
 
 /** Short task with a field */
 export default function DialogShortTaskExample() {

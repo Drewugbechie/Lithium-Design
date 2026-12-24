@@ -1,4 +1,4 @@
-import { InlineEdit } from '@lithium/ui'
+import { InlineEdit } from '@lithium-design/ui'
 
 /** Title and text */
 export default function InlineEditTitleExample() {

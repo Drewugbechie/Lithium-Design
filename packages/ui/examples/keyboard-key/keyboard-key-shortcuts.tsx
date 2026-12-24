@@ -1,4 +1,4 @@
-import { KeyboardKey } from '@lithium/ui'
+import { KeyboardKey } from '@lithium-design/ui'
 
 /** Shortcuts */
 export default function KeyboardKeyShortcutsExample() {

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { Alert, StatusChip } from '@lithium/ui'
-import { examples } from '@lithium/ui/examples'
+import { Alert, StatusChip } from '@lithium-design/ui'
+import { examples } from '../../../../../../../packages/ui/examples'
 import { CodeBlock } from '../../../../../components/code-block'
 import { CopyButton } from '../../../../../components/copy-button'
 import { AnatomyFigure } from '../../../../../components/anatomy-figure'
@@ -74,7 +74,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ id: 
 
       {!resource.implemented ? (
         <Alert tone="warning" title="Designed, not built yet">
-          This {resource.kind} is specified in the LithiumUI design and registry but is not in <code>@lithium/ui</code> yet. Copy the build prompt and your agent can build it to spec with LithiumUI tokens.
+          This {resource.kind} is specified in the Lithium Design canvas and registry but is not in <code>@lithium-design/ui</code> yet. Copy the build prompt and your agent can build it to spec with Lithium Design tokens.
         </Alert>
       ) : null}
 
@@ -190,7 +190,7 @@ export default async function ComponentPage({ params }: { params: Promise<{ id: 
 
       {resource.source ? (
         <Section id="source" title="Source">
-          <p className="muted">Prefer to own the code? Copy this file into your project along with <code>@lithium/ui/styles.css</code>.</p>
+          <p className="muted">Prefer to own the code? Copy this file into your project along with <code>@lithium-design/ui/styles.css</code>.</p>
           <details className="source-details">
             <summary>Show {resource.source.path}</summary>
             <CodeBlock label={resource.source.path} code={resource.source.code} copyLabel="Copy source" />

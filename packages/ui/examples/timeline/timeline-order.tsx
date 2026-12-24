@@ -1,4 +1,4 @@
-import { CheckIcon, FileIcon, Timeline, UploadIcon } from '@lithium/ui'
+import { CheckIcon, FileIcon, Timeline, UploadIcon } from '@lithium-design/ui'
 
 /** Order history */
 export default function TimelineOrderExample() {

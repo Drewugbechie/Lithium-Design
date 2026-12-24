@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArtifactPanel, CodeBlock, CopyButton } from '@lithium/ui'
+import { ArtifactPanel, CodeBlock, CopyButton } from '@lithium-design/ui'
 
 /** Document with versions */
 export default function ArtifactPanelDocumentExample() {

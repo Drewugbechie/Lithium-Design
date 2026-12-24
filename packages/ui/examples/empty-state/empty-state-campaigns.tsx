@@ -1,4 +1,4 @@
-import { Button, EmptyState } from '@lithium/ui'
+import { Button, EmptyState } from '@lithium-design/ui'
 
 const FlagIcon = () => (
   <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

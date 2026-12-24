@@ -1,4 +1,4 @@
-import { Footer, SparkleIcon } from '@lithium/ui'
+import { Footer, SparkleIcon } from '@lithium-design/ui'
 
 /** Site footer */
 export default function FooterSiteExample() {

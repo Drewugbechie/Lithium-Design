@@ -8,7 +8,7 @@ const config: NextConfig = {
   eslint: { ignoreDuringBuilds: true },
   // In development, keep pages compiled for an hour. Next drops them after a minute by default, and the next click waits for a recompile
   onDemandEntries: { maxInactiveAge: 60 * 60 * 1000, pagesBufferLength: 50 },
-  transpilePackages: ['@lithium/registry', '@lithium/tokens', '@lithium/ui'],
+  transpilePackages: ['@lithium-design/registry', '@lithium-design/tokens', '@lithium-design/ui'],
   async rewrites() {
     return [{ source: '/registry/v1/resources/:id.json', destination: '/registry/v1/resources/:id' }]
   },

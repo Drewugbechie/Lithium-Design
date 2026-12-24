@@ -1,4 +1,4 @@
-import { TagInput } from '@lithium/ui'
+import { TagInput } from '@lithium-design/ui'
 
 /** Add and remove tags */
 export default function TagInputSkillsExample() {

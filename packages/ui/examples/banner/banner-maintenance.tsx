@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Banner, Button } from '@lithium/ui'
+import { Banner, Button } from '@lithium-design/ui'
 
 /** Planned maintenance */
 export default function BannerMaintenanceExample() {

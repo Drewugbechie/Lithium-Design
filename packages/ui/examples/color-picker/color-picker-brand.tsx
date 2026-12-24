@@ -1,4 +1,4 @@
-import { ColorPicker } from '@lithium/ui'
+import { ColorPicker } from '@lithium-design/ui'
 
 /** Swatches and any colour */
 export default function ColorPickerBrandExample() {

@@ -44,7 +44,7 @@ describe('Lithium MCP server', () => {
     const { text } = await call('get_component', { id: 'button' })
     const button = JSON.parse(text)
     expect(button.contract.exportName).toBe('Button')
-    expect(button.installation.command).toContain('@lithium/ui')
+    expect(button.installation.command).toContain('@lithium-design/ui')
     expect(button.source).toBeUndefined()
     expect(button.sourceAvailable).toBe(true)
   })

@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- a 5 KB SVG; next/image adds nothing here */
 
-/** The LithiumUI mark: an L built from stacked layers. Decorative wherever the name is also written. */
+/** The Lithium Design mark: an L built from stacked layers. Decorative wherever the name is also written. */
 export function LogoMark({ size = 28, className }: { size?: number; className?: string }) {
   return <img src="/brand/lithium-mark.svg" width={size} height={size} alt="" className={['logo-mark', className].filter(Boolean).join(' ')} />
 }

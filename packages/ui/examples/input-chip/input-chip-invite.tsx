@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { Avatar, InputChip } from '@lithium/ui'
+import { Avatar, InputChip } from '@lithium-design/ui'
 
 /** Invited creators */
 export default function InputChipInviteExample() {

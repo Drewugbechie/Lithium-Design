@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { MessageActions } from '@lithium/ui'
+import { MessageActions } from '@lithium-design/ui'
 
 /** Rate, copy and page through versions */
 export default function MessageActionsVersionsExample() {

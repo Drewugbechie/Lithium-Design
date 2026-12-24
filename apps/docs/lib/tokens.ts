@@ -1,4 +1,4 @@
-import tokens from '@lithium/tokens/tokens.json'
+import tokens from '@lithium-design/tokens/tokens.json'
 
 type TokenNode = { $value?: unknown; $type?: string; [key: string]: unknown }
 export type FlatToken = { path: string; cssVar: string; value: unknown; type?: string }

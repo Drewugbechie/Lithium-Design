@@ -1,4 +1,4 @@
-import { Button, SparkleIcon, TopBar } from '@lithium/ui'
+import { Button, SparkleIcon, TopBar } from '@lithium-design/ui'
 
 /** Site header */
 export default function TopBarSiteExample() {

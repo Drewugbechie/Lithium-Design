@@ -1,4 +1,4 @@
-import { ConsentBanner, Link } from '@lithium/ui'
+import { ConsentBanner, Link } from '@lithium-design/ui'
 
 /** Equal choices */
 export default function ConsentBannerCookiesExample() {

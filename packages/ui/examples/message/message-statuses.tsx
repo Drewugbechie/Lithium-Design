@@ -1,4 +1,4 @@
-import { Message } from '@lithium/ui'
+import { Message } from '@lithium-design/ui'
 
 /** Streaming, stopped and failed */
 export default function MessageStatusesExample() {

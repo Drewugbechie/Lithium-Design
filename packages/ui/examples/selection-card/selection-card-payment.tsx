@@ -1,6 +1,6 @@
 'use client'
 
-import { SelectionCard, SelectionCardGroup } from '@lithium/ui'
+import { SelectionCard, SelectionCardGroup } from '@lithium-design/ui'
 
 /** Payment model */
 export default function SelectionCardPaymentExample() {

@@ -1,4 +1,4 @@
-import { ModelPicker } from '@lithium/ui'
+import { ModelPicker } from '@lithium-design/ui'
 
 /** Models described by what they do best */
 export default function ModelPickerModelsExample() {

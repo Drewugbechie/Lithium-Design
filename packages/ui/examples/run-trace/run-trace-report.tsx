@@ -1,4 +1,4 @@
-import { RunTrace } from '@lithium/ui'
+import { RunTrace } from '@lithium-design/ui'
 
 /** Steps, tools and time */
 export default function RunTraceReportExample() {

@@ -1,6 +1,6 @@
 'use client'
 
-import { Slider } from '@lithium/ui'
+import { Slider } from '@lithium-design/ui'
 
 const followers = (n: number) => (n >= 100 ? '100K+' : n === 0 ? '0' : `${n}K`)
 

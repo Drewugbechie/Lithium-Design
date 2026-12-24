@@ -1,4 +1,4 @@
-import { Spinner } from '@lithium/ui'
+import { Spinner } from '@lithium-design/ui'
 
 /** Sizes */
 export default function SpinnerSizesExample() {

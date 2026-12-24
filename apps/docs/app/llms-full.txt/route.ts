@@ -10,7 +10,7 @@ export function GET() {
     promptFor(resource),
   ].join('\n'))
   const body = [
-    '# LithiumUI, full reference',
+    '# Lithium Design, full reference',
     '',
     `${counts.built} components and patterns, all built.${counts.planned ? ` ${counts.planned} more are designed.` : ''} Source of truth: ${siteUrl}/registry/v1/index.json`,
     '',

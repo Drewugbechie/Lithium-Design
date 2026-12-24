@@ -1,4 +1,4 @@
-import { LegendList } from '@lithium/ui'
+import { LegendList } from '@lithium-design/ui'
 
 /** Revenue by campaign */
 export default function LegendListRevenueExample() {

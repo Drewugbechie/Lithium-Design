@@ -4,7 +4,7 @@
 import {
   Banner, Breadcrumbs, ErrorState, Menu, MenuCheckboxItem, MenuGroup, MenuItem, MenuSeparator, NotificationBell, NotificationList, Pagination, Stepper, Toast,
   type BreadcrumbItem, type NotificationItem, type StepperStep, type ToastOptions,
-} from '@lithium/ui'
+} from '@lithium-design/ui'
 import { useState, type ReactNode } from 'react'
 
 const none = () => {}

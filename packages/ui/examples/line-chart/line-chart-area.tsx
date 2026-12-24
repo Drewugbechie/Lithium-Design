@@ -1,4 +1,4 @@
-import { LineChart } from '@lithium/ui'
+import { LineChart } from '@lithium-design/ui'
 
 /** Area */
 export default function LineChartAreaExample() {

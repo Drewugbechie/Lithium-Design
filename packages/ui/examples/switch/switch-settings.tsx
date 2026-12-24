@@ -1,4 +1,4 @@
-import { Switch } from '@lithium/ui'
+import { Switch } from '@lithium-design/ui'
 
 /** Settings */
 export default function SwitchSettingsExample() {

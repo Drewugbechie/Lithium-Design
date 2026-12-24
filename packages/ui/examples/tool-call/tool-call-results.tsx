@@ -1,4 +1,4 @@
-import { CalendarIcon, ToolCall } from '@lithium/ui'
+import { CalendarIcon, ToolCall } from '@lithium-design/ui'
 
 /** Done, running and failed */
 export default function ToolCallResultsExample() {

@@ -1,4 +1,4 @@
-import { SegmentedControl } from '@lithium/ui'
+import { SegmentedControl } from '@lithium-design/ui'
 
 /** Filter */
 export default function SegmentedControlFilterExample() {

@@ -1,7 +1,7 @@
 import {
   AgentCard, AgentFlow, AgentPlan, AgentStatus, AgentTable, ApprovalRequest, AutonomyControl, Button, CalendarIcon, ConnectorCard, ContextMeter, MemoryList, RunTrace,
   ToolCall, UsageCard, type StepState,
-} from '@lithium/ui'
+} from '@lithium-design/ui'
 import { AskingAgent } from './live'
 import type { Spec } from './types'
 

@@ -1,4 +1,4 @@
-import { TextField } from '@lithium/ui'
+import { TextField } from '@lithium-design/ui'
 
 /** States */
 export default function TextFieldStatesExample() {

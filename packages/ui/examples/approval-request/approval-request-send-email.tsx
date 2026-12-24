@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ApprovalRequest, Button } from '@lithium/ui'
+import { ApprovalRequest, Button } from '@lithium-design/ui'
 
 /** Before something is sent */
 export default function ApprovalRequestSendEmailExample() {

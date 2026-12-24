@@ -1,6 +1,6 @@
 'use client'
 
-import { StackedBarChart } from '@lithium/ui'
+import { StackedBarChart } from '@lithium-design/ui'
 
 const days = [
   { label: 'Mon', fullLabel: 'Monday', values: [320, 140], changes: [4, -2] },

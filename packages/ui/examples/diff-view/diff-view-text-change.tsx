@@ -1,4 +1,4 @@
-import { DiffView } from '@lithium/ui'
+import { DiffView } from '@lithium-design/ui'
 
 /** A change to writing */
 export default function DiffViewTextChangeExample() {

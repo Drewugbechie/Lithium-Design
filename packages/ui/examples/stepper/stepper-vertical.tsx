@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Stepper } from '@lithium/ui'
+import { Stepper } from '@lithium-design/ui'
 
 const steps = [
   { label: 'Brief' },

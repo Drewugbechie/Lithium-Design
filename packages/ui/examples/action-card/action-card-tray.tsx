@@ -1,4 +1,4 @@
-import { ActionCard, Button, Tray } from '@lithium/ui'
+import { ActionCard, Button, Tray } from '@lithium-design/ui'
 
 const Glyph = ({ d }: { d: string }) => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

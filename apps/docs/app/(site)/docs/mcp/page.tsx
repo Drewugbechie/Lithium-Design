@@ -8,14 +8,14 @@ const tools = [
   ['get_component', 'id', 'The full spec: props, variants, examples, install steps, accessibility, guidance and source.'],
   ['list_components', 'category?, kind?, implemented?', 'Everything in the registry, optionally filtered.'],
   ['get_tokens', 'format?, group?', 'Design tokens as CSS variables or JSON, optionally narrowed to a group such as color or space.'],
-  ['get_guidelines', 'none', 'Rules for building with LithiumUI: tokens only, accessibility, voice and formatting.'],
+  ['get_guidelines', 'none', 'Rules for building with Lithium Design: tokens only, accessibility, voice and formatting.'],
 ]
 
 export default function Mcp() {
   return (
     <article className="prose">
       <PageHeader overline="Get started" title="MCP server">
-        <p>The <code>@lithium/mcp</code> package runs a Model Context Protocol server over stdio. Any MCP client, including Claude Code, Claude Desktop and Cursor, can then search the system and read exact component specs while it writes code.</p>
+        <p>The <code>@lithium-design/mcp</code> package runs a Model Context Protocol server over stdio. Any MCP client, including Claude Code, Claude Desktop and Cursor, can then search the system and read exact component specs while it writes code.</p>
       </PageHeader>
       <Section id="tools" title="Tools">
         <div className="table-scroll"><table className="doc-table">
@@ -25,20 +25,20 @@ export default function Mcp() {
         <p className="muted">It also exposes each component as a resource at <code>lithium://components/&lt;id&gt;</code> and the tokens at <code>lithium://tokens</code>.</p>
       </Section>
       <Section id="claude-code" title="Claude Code">
-        <p>From a clone of the repository, build once, then register the server.</p>
-        <CodeBlock label="Terminal" code={`npm install && npm run build:foundations && npm run build --workspace=@lithium/mcp
-claude mcp add lithium -- node /path/to/Lithium-Design-System/packages/mcp/dist/index.js`} />
+        <p>The package is not on npm yet. From a clone of the repository, build once, then register the server.</p>
+        <CodeBlock label="Terminal" code={`npm install && npm run build:foundations
+claude mcp add lithium -- node /path/to/Lithium-Design/packages/mcp/dist/index.js`} />
       </Section>
       <Section id="json-config" title="Claude Desktop, Cursor and other clients">
         <CodeBlock label="mcp.json" code={`{
   "mcpServers": {
     "lithium": {
       "command": "node",
-      "args": ["/path/to/Lithium-Design-System/packages/mcp/dist/index.js"]
+      "args": ["/path/to/Lithium-Design/packages/mcp/dist/index.js"]
     }
   }
 }`} />
-        <p className="muted">Once <code>@lithium/mcp</code> is published to npm, the command becomes <code>npx -y @lithium/mcp</code>.</p>
+        <p className="muted">Once <code>@lithium-design/mcp</code> is on npm, the command becomes <code>npx -y @lithium-design/mcp</code>.</p>
       </Section>
       <Section id="try" title="Try it">
         <p>Ask your agent something like: “Using the lithium MCP server, find the right component to confirm deleting a campaign and build the dialog.” It will call <code>search_components</code>, then <code>get_component</code>, and follow the guidance it gets back.</p>

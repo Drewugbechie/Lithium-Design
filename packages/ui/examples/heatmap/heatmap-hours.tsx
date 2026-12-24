@@ -1,4 +1,4 @@
-import { Heatmap } from '@lithium/ui'
+import { Heatmap } from '@lithium-design/ui'
 
 /** Busy hours */
 export default function HeatmapHoursExample() {

@@ -29,7 +29,7 @@ function isExported(node: ts.Node) {
  * Reads a component source file and derives its public contract.
  * The `<Export>Props` interface is the single source of truth for props, defaults, descriptions and variants.
  */
-export function extractContract(id: string, code: string, sourcePath: string, packageName = '@lithium/ui'): ComponentContract {
+export function extractContract(id: string, code: string, sourcePath: string, packageName = '@lithium-design/ui'): ComponentContract {
   const exportName = pascal(id)
   const file = ts.createSourceFile(sourcePath, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
   const propsInterface = file.statements.find((statement): statement is ts.InterfaceDeclaration =>

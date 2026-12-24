@@ -1,4 +1,4 @@
-import { Checkbox } from '@lithium/ui'
+import { Checkbox } from '@lithium-design/ui'
 
 /** States */
 export default function CheckboxStatesExample() {

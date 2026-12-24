@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { VoiceInput } from '@lithium/ui'
+import { VoiceInput } from '@lithium-design/ui'
 
 /** Record, then use or cancel */
 export default function VoiceInputRecordingExample() {

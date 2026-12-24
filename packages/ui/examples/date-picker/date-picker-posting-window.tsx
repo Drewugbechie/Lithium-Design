@@ -1,6 +1,6 @@
 'use client'
 
-import { DatePicker } from '@lithium/ui'
+import { DatePicker } from '@lithium-design/ui'
 
 const today = new Date()
 const day = (offset: number) => new Date(today.getFullYear(), today.getMonth(), today.getDate() + offset)

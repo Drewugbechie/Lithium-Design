@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CalendarIcon, EditIcon, PromptSuggestions, SearchIcon, UsersIcon } from '@lithium/ui'
+import { CalendarIcon, EditIcon, PromptSuggestions, SearchIcon, UsersIcon } from '@lithium-design/ui'
 
 const suggestions = [
   { title: 'Summarise this week', detail: 'Orders, refunds and what changed', icon: <CalendarIcon /> },

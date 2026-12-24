@@ -1,4 +1,4 @@
-import tokens from '@lithium/tokens/tokens.json'
+import tokens from '@lithium-design/tokens/tokens.json'
 
 export const dynamic = 'force-static'
 

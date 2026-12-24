@@ -1,4 +1,4 @@
-import { RingChart } from '@lithium/ui'
+import { RingChart } from '@lithium-design/ui'
 
 /** Budget and posts */
 export default function RingChartCampaignExample() {

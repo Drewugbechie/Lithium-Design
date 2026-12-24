@@ -1,4 +1,4 @@
-import { AgentPlan } from '@lithium/ui'
+import { AgentPlan } from '@lithium-design/ui'
 
 /** In progress */
 export default function AgentPlanRunningExample() {

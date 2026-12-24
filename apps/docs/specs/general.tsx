@@ -3,7 +3,7 @@ import {
   FunnelChart, Heatmap, HoverCard, IconButton, InlineEdit, KeyboardKey, Lightbox, LineChart, Link, LinkIcon, List, ListIcon, ListItem, MenuItem, MenuSeparator,
   PasswordField, PinInput, PricingCard, Rating, ScrollArea, SearchField, SettingsList, SettingsRow, SignInForm, SparkleIcon, Sparkline, SplitView, StarIcon, StatusChip,
   Switch, TagInput, TimePicker, Timeline, ToggleButton, Toolbar, ToolbarSeparator, TopBar, TransferList, TreeView, UsersIcon,
-} from '@lithium/ui'
+} from '@lithium-design/ui'
 import { NewPasswordField, StaticTour } from './live'
 import type { Spec } from './types'
 

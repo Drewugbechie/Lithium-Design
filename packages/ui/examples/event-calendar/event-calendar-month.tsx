@@ -1,4 +1,4 @@
-import { EventCalendar } from '@lithium/ui'
+import { EventCalendar } from '@lithium-design/ui'
 
 /** A month of events */
 export default function EventCalendarMonthExample() {

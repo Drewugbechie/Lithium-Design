@@ -1,6 +1,6 @@
 'use client'
 
-import { ThemePicker } from '@lithium/ui'
+import { ThemePicker } from '@lithium-design/ui'
 
 /** Workspace theme */
 export default function ThemePickerWorkspaceExample() {

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react'
-import { SegmentedControl, Tab, TabList, TabPanel, Tabs } from '@lithium/ui'
+import { SegmentedControl, Tab, TabList, TabPanel, Tabs } from '@lithium-design/ui'
 
 export type ExplorerItem = { id: string; label: string; preview: ReactNode; code?: ReactNode }
 

@@ -1,15 +1,34 @@
 {
-  "name": "@lithium/mcp",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Model Context Protocol server for the LithiumUI design system.",
+  "name": "@lithium-design/mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for Lithium Design.",
+  "keywords": [
+    "lithium-design",
+    "design-system",
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "agents"
+  ],
+  "license": "MIT",
+  "author": "Drew Ugbechie (https://www.drewugbechie.com)",
+  "homepage": "https://github.com/Drewugbechie/Lithium-Design#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Drewugbechie/Lithium-Design.git",
+    "directory": "packages/mcp"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "bin": {
-    "lithium-mcp": "./dist/index.js"
+    "lithium-mcp": "dist/index.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\""
   },
   "exports": {
     ".": {
@@ -17,11 +36,16 @@
       "import": "./dist/server.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "dependencies": {
-    "@lithium/registry": "file:../registry",
-    "@lithium/tokens": "file:../tokens",
+    "@lithium-design/registry": "^0.1.0",
+    "@lithium-design/tokens": "^0.1.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
     "zod": "^3.25.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

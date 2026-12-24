@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Avatar, Button, DataTable, Menu, MenuItem, MenuSeparator, ProgressBar, StatusChip, type SortState } from '@lithium/ui'
+import { Avatar, Button, DataTable, Menu, MenuItem, MenuSeparator, ProgressBar, StatusChip, type SortState } from '@lithium-design/ui'
 
 type Campaign = { id: string; name: string; code: string; status: 'Live' | 'Paused' | 'Draft'; budget: number; spend: number; roas: number | null; owner: string }
 

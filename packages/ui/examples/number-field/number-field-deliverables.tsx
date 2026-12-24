@@ -1,6 +1,6 @@
 'use client'
 
-import { NumberField } from '@lithium/ui'
+import { NumberField } from '@lithium-design/ui'
 
 /** Deliverables */
 export default function NumberFieldDeliverablesExample() {

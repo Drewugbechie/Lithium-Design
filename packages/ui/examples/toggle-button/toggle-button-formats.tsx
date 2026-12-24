@@ -1,4 +1,4 @@
-import { StarIcon, ToggleButton } from '@lithium/ui'
+import { StarIcon, ToggleButton } from '@lithium-design/ui'
 
 /** On and off */
 export default function ToggleButtonFormatsExample() {

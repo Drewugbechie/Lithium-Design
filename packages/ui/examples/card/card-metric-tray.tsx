@@ -1,4 +1,4 @@
-import { Card, CardBody, CardHeader, Delta, IconTile, Tray } from '@lithium/ui'
+import { Card, CardBody, CardHeader, Delta, IconTile, Tray } from '@lithium-design/ui'
 
 /** Metric cards in a tray */
 export default function CardMetricTrayExample() {

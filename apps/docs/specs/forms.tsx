@@ -1,6 +1,6 @@
 import {
   Avatar, Combobox, DatePicker, IconPicker, NumberField, RadioGroup, Select, SelectionCard, SelectionCardGroup, StatusChip, ThemePicker,
-} from '@lithium/ui'
+} from '@lithium-design/ui'
 import { FormattedSlider, StaticUpload } from './live'
 import type { Spec } from './types'
 

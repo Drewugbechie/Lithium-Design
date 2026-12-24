@@ -4,7 +4,7 @@
 import {
   Avatar, BarChart, Button, DataTable, DotMatrixChart, EmptyState, ErrorState, Menu, MenuItem, MenuSeparator, ProgressBar, StackedBarChart, StatusChip,
   type BarChartProps, type DataTableColumn, type DotMatrixChartProps, type StackedBarChartProps,
-} from '@lithium/ui'
+} from '@lithium-design/ui'
 
 const money = (value: number) => `$${value.toLocaleString('en-US')}`
 

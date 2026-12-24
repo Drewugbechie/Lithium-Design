@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, DataTable } from '@lithium/ui'
+import { Button, DataTable } from '@lithium-design/ui'
 
 const columns = [
   { key: 'name', header: 'Campaign' },

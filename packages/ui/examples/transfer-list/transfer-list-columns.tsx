@@ -1,4 +1,4 @@
-import { TransferList } from '@lithium/ui'
+import { TransferList } from '@lithium-design/ui'
 
 /** Choose report columns */
 export default function TransferListColumnsExample() {

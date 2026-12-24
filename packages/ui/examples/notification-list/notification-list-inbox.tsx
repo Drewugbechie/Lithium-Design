@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { NotificationBell, NotificationList, type NotificationItem } from '@lithium/ui'
+import { NotificationBell, NotificationList, type NotificationItem } from '@lithium-design/ui'
 
 const DollarIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">

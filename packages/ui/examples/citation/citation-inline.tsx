@@ -1,4 +1,4 @@
-import { Citation, SourceList } from '@lithium/ui'
+import { Citation, SourceList } from '@lithium-design/ui'
 
 const sources = [
   { title: 'Working time rules', href: '#hours', site: 'gov.uk', excerpt: 'Workers have the right to one uninterrupted 20 minute rest break.' },

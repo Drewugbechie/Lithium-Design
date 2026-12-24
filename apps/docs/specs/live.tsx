@@ -5,7 +5,7 @@ import { useLayoutEffect, useRef, type ReactNode } from 'react'
 import {
   AgentQuestion, ArtifactPanel, FileUpload, InputChip, PasswordField, Slider, Tour,
   type AgentQuestionProps, type ArtifactPanelProps, type PasswordFieldProps, type TourProps, type FileUploadProps, type InputChipProps, type SliderProps,
-} from '@lithium/ui'
+} from '@lithium-design/ui'
 
 const noop = () => {}
 const formats = {

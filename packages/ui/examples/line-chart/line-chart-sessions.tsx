@@ -1,4 +1,4 @@
-import { LineChart } from '@lithium/ui'
+import { LineChart } from '@lithium-design/ui'
 
 /** Two series */
 export default function LineChartSessionsExample() {

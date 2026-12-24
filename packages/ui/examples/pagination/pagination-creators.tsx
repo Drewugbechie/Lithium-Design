@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Pagination } from '@lithium/ui'
+import { Pagination } from '@lithium-design/ui'
 
 /** Creator list pages */
 export default function PaginationCreatorsExample() {

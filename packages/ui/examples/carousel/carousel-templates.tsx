@@ -1,4 +1,4 @@
-import { Card, CardBody, Carousel } from '@lithium/ui'
+import { Card, CardBody, Carousel } from '@lithium-design/ui'
 
 const templates = [['Weekly report', 'Every Monday, from your own numbers'], ['Meeting notes', 'Decisions and who does what'], ['Launch plan', 'Dates, owners and risks'], ['Hiring brief', 'The job in one page']]
 

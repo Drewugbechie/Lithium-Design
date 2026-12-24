@@ -1,4 +1,4 @@
-import { BellIcon, HomeIcon, MegaphoneIcon, MobileTabBar, MobileTopBar, PlusIcon, StatusChip, UsersIcon } from '@lithium/ui'
+import { BellIcon, HomeIcon, MegaphoneIcon, MobileTabBar, MobileTopBar, PlusIcon, StatusChip, UsersIcon } from '@lithium-design/ui'
 
 const rows = [
   { name: 'Summer hydration', status: 'success' as const, label: 'Live' },

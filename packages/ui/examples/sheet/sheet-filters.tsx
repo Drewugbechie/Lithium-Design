@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Button, Checkbox, SegmentedControl, Sheet, SheetGroup, TextField } from '@lithium/ui'
+import { Button, Checkbox, SegmentedControl, Sheet, SheetGroup, TextField } from '@lithium-design/ui'
 
 /** Campaign filters */
 export default function SheetFiltersExample() {

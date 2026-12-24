@@ -1,4 +1,4 @@
-import { Avatar, Button, FilterChip, IconButton, Link, MenuItem, MenuSeparator, SplitButton, SuggestionChip, Tooltip } from '@lithium/ui'
+import { Avatar, Button, FilterChip, IconButton, Link, MenuItem, MenuSeparator, SplitButton, SuggestionChip, Tooltip } from '@lithium-design/ui'
 import { Icon } from './icons'
 import { RemovableChip, Reveal } from './live'
 import type { Spec } from './types'

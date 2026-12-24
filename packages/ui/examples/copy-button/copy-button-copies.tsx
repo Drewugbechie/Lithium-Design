@@ -1,4 +1,4 @@
-import { CopyButton } from '@lithium/ui'
+import { CopyButton } from '@lithium-design/ui'
 
 /** With text and icon only */
 export default function CopyButtonCopiesExample() {

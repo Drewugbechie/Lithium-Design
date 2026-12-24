@@ -1,4 +1,4 @@
-import { Textarea } from '@lithium/ui'
+import { Textarea } from '@lithium-design/ui'
 
 /** With counter */
 export default function TextareaCounterExample() {

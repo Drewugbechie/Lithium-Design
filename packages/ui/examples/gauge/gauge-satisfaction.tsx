@@ -1,4 +1,4 @@
-import { Gauge } from '@lithium/ui'
+import { Gauge } from '@lithium-design/ui'
 
 const insight = { title: 'On track, needs improvement', text: 'Sales are stable. Tighten deal execution to reach the next target.' }
 

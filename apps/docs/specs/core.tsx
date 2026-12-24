@@ -1,7 +1,7 @@
 import {
   Alert, Avatar, AvatarGroup, Badge, Card, CardBody, CardHeader, Checkbox, Delta, IconTile, ProgressBar, SegmentedControl, Skeleton, Spinner,
   StatusChip, Switch, Tab, TabList, TabPanel, Tabs, TextField, Textarea, Tray,
-} from '@lithium/ui'
+} from '@lithium-design/ui'
 import { Icon } from './icons'
 import type { Spec } from './types'
 

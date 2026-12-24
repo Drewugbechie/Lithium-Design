@@ -1,4 +1,4 @@
-import { StatusChip } from '@lithium/ui'
+import { StatusChip } from '@lithium-design/ui'
 
 /** Outline and solid */
 export default function StatusChipOutlineSolidExample() {

@@ -1,4 +1,4 @@
-import { Divider } from '@lithium/ui'
+import { Divider } from '@lithium-design/ui'
 
 /** Plain, with words and upright */
 export default function DividerLinesExample() {

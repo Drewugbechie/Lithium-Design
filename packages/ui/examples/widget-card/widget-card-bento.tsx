@@ -1,4 +1,4 @@
-import { Delta, WidgetCard, WidgetGrid } from '@lithium/ui'
+import { Delta, WidgetCard, WidgetGrid } from '@lithium-design/ui'
 
 const months = [
   { m: 'Apr', v: 52 },

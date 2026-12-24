@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Attachment, ContextMeter, IconButton, ModelPicker, PaperclipIcon, PromptInput, VoiceInput } from '@lithium/ui'
+import { Attachment, ContextMeter, IconButton, ModelPicker, PaperclipIcon, PromptInput, VoiceInput } from '@lithium-design/ui'
 
 const models = [
   { value: 'deep', name: 'Deep', description: 'Hard problems and long documents' },

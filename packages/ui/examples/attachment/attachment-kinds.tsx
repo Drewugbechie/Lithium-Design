@@ -1,4 +1,4 @@
-import { Attachment } from '@lithium/ui'
+import { Attachment } from '@lithium-design/ui'
 
 /** Files, links and uploads */
 export default function AttachmentKindsExample() {

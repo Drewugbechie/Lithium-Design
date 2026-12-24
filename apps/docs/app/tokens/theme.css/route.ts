@@ -1,4 +1,4 @@
-import css from '@lithium/tokens/theme-css'
+import css from '@lithium-design/tokens/theme-css'
 
 export const dynamic = 'force-static'
 

@@ -1,4 +1,4 @@
-import { HexMosaic, LegendList, type SeriesColor } from '@lithium/ui'
+import { HexMosaic, LegendList, type SeriesColor } from '@lithium-design/ui'
 
 const items: { name: string; value: number; color: SeriesColor }[] = [
   { name: 'Stir in strength', value: 3420, color: 'purple' },

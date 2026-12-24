@@ -1,5 +1,5 @@
-import registry from '@lithium/registry/data'
-import { getResource } from '@lithium/registry'
+import registry from '@lithium-design/registry/data'
+import { getResource } from '@lithium-design/registry'
 
 export async function GET(_: Request, context: { params: Promise<{ id: string }> }) {
   const resource = getResource(registry, (await context.params).id)

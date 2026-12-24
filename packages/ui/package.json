@@ -1,14 +1,35 @@
 {
-  "name": "@lithium/ui",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@lithium-design/ui",
+  "version": "0.1.0",
+  "description": "Lithium Design React components for products and AI agents.",
+  "keywords": [
+    "lithium-design",
+    "design-system",
+    "react",
+    "components",
+    "ui",
+    "ai",
+    "agents"
+  ],
+  "license": "MIT",
+  "author": "Drew Ugbechie (https://www.drewugbechie.com)",
+  "homepage": "https://github.com/Drewugbechie/Lithium-Design#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Drewugbechie/Lithium-Design.git",
+    "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/build.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\""
   },
   "peerDependencies": {
-    "@lithium/tokens": "*",
+    "@lithium-design/tokens": "^0.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -17,16 +38,11 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/styles.css",
-    "./examples": {
-      "types": "./examples/index.ts",
-      "import": "./examples/index.ts"
-    }
+    "./styles.css": "./dist/styles.css"
   },
   "files": [
     "dist"
   ],
-  "description": "Lithium UI React components and styles.",
   "sideEffects": [
     "*.css"
   ]

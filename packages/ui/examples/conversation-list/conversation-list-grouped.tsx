@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ConversationList } from '@lithium/ui'
+import { ConversationList } from '@lithium-design/ui'
 
 const groups = [
   { label: 'Today', items: [{ id: '1', title: 'Late orders this week' }, { id: '2', title: 'Supplier research', state: 'running' as const }, { id: '3', title: 'Holiday rota', state: 'unread' as const }] },

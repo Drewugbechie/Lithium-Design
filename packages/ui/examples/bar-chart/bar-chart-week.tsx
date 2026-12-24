@@ -1,6 +1,6 @@
 'use client'
 
-import { BarChart } from '@lithium/ui'
+import { BarChart } from '@lithium-design/ui'
 
 const money = (v: number) => `$${v.toLocaleString('en-US')}`
 

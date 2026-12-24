@@ -1,4 +1,4 @@
-import { Avatar, Select, StatusChip } from '@lithium/ui'
+import { Avatar, Select, StatusChip } from '@lithium-design/ui'
 
 /** Campaign settings */
 export default function SelectCampaignSettingsExample() {

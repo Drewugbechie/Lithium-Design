@@ -1,4 +1,4 @@
-import { Button, DownloadIcon, GeneratedImage } from '@lithium/ui'
+import { Button, DownloadIcon, GeneratedImage } from '@lithium-design/ui'
 
 /** Finished and in progress */
 export default function GeneratedImageResultExample() {

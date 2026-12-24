@@ -1,4 +1,4 @@
-import { Terminal } from '@lithium/ui'
+import { Terminal } from '@lithium-design/ui'
 
 /** Finished and failed */
 export default function TerminalTestRunExample() {

@@ -1,6 +1,6 @@
 'use client'
 
-import { DotMatrixChart } from '@lithium/ui'
+import { DotMatrixChart } from '@lithium-design/ui'
 
 const start = new Date(2026, 6, 6)
 const data = Array.from({ length: 30 }, (_, i) => {

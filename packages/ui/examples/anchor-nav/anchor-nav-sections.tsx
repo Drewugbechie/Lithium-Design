@@ -1,4 +1,4 @@
-import { AnchorNav } from '@lithium/ui'
+import { AnchorNav } from '@lithium-design/ui'
 
 /** Sections of a page */
 export default function AnchorNavSectionsExample() {

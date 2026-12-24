@@ -8,7 +8,7 @@ export default function Components() {
   return (
     <article>
       <PageHeader overline="Components" title="All components">
-        <p>{counts.built} components and patterns ship in <code>@lithium/ui</code>. The first three groups are for AI products and agents. Open any card for live previews, states, props, accessibility notes and source.</p>
+        <p>{counts.built} components and patterns ship in <code>@lithium-design/ui</code>. The first three groups are for AI products and agents. Open any card for live previews, states, props, accessibility notes and source.</p>
       </PageHeader>
       {componentGroups.map(({ category, items }) => (
         <section className="catalog-group" key={category} aria-labelledby={`cat-${category.replace(/\W+/g, '-')}`}>

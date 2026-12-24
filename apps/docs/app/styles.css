@@ -88,7 +88,7 @@
   .home-banner .logo-mark { width: clamp(2.75rem, 6vw, 4rem); height: auto; }
   .home-banner .logo-word { font-size: clamp(2rem, 5.2vw, 3.75rem); letter-spacing: -0.04em; }
 
-  /* What is LithiumUI */
+  /* What is Lithium Design */
   .home-about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .home-about h2 { margin-bottom: var(--li-space-5); text-wrap: balance; }
   .home-about p:not(.eyebrow) { max-width: 36rem; margin: 0; color: var(--li-color-text-secondary); font-size: var(--li-font-size-lg); line-height: var(--li-font-line-height-body); }

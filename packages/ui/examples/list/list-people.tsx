@@ -1,4 +1,4 @@
-import { Avatar, List, ListItem, StatusChip } from '@lithium/ui'
+import { Avatar, List, ListItem, StatusChip } from '@lithium-design/ui'
 
 /** People, with links */
 export default function ListPeopleExample() {

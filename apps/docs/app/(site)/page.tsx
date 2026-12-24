@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- static brand images, already sized and compressed */
 import Link from 'next/link'
-import { Card, CardBody, Tray } from '@lithium/ui'
+import { Card, CardBody, Tray } from '@lithium-design/ui'
 import { counts, registry } from '../../lib/registry'
 import { tokenCount } from '../../lib/tokens'
 import { CodeBlock } from '../../components/code-block'
@@ -29,17 +29,17 @@ const steps = [
   {
     title: 'Install the packages',
     body: 'Two packages: the components and the tokens they read.',
-    code: { label: 'Terminal', code: 'npm install @lithium/ui @lithium/tokens' },
+    code: { label: 'Terminal', code: 'npm install @lithium-design/ui @lithium-design/tokens' },
   },
   {
     title: 'Load the foundations',
     body: 'Import both stylesheets once, at the root of your app. Colour, type and spacing come with them.',
-    code: { label: 'app/layout.tsx', code: "import '@lithium/tokens/theme.css'\nimport '@lithium/ui/styles.css'" },
+    code: { label: 'app/layout.tsx', code: "import '@lithium-design/tokens/theme.css'\nimport '@lithium-design/ui/styles.css'" },
   },
   {
     title: 'Assemble with components',
     body: 'Start with the foundations, build screens from components, and reach for patterns when a layout repeats.',
-    code: { label: 'page.tsx', code: "import { Button, StatusChip } from '@lithium/ui'" },
+    code: { label: 'page.tsx', code: "import { Button, StatusChip } from '@lithium-design/ui'" },
   },
   {
     title: 'Stay consistent',
@@ -58,7 +58,7 @@ export default function Home() {
   return (
     <main id="content" className="home">
       <section className="home-hero" aria-labelledby="home-title">
-        <p className="eyebrow">LithiumUI design system · v0.1</p>
+        <p className="eyebrow">Lithium Design · v0.1</p>
         <h1 id="home-title">Lightweight by nature. Built&nbsp;to&nbsp;scale.</h1>
         <p className="lede">A modern design system for design and code. Calm components, a full set for AI products and agents, and a machine-readable registry help you, and the agents you work with, build consistent interfaces at the speed of light.</p>
         <div className="home-actions">
@@ -72,7 +72,7 @@ export default function Home() {
         <div className="home-banner-glass">
           <Logo size={64} />
         </div>
-        <figcaption className="li-visually-hidden">The LithiumUI logo on a soft silver wave</figcaption>
+        <figcaption className="li-visually-hidden">The Lithium Design logo on a soft silver wave</figcaption>
       </figure>
 
       <Tray columns={4} className="home-stats" role="group" aria-label="What is inside">
@@ -93,9 +93,9 @@ export default function Home() {
 
       <section className="home-about" aria-labelledby="about-title">
         <div>
-          <p className="eyebrow">What is LithiumUI?</p>
+          <p className="eyebrow">What is Lithium Design?</p>
           <h2 id="about-title">Interfaces, built like chemistry.</h2>
-          <p>Lithium is the lightest metal. LithiumUI takes the same idea to interfaces: a small set of foundations, like colour, type, spacing and motion, bond into components. Components combine into patterns. Every piece is built from the ones below it, so the whole stays light and consistent.</p>
+          <p>Lithium is the lightest metal. Lithium Design takes the same idea to interfaces: a small set of foundations, like colour, type, spacing and motion, bond into components. Components combine into patterns. Every piece is built from the ones below it, so the whole stays light and consistent.</p>
           <p>Whether you are shipping a first MVP or scaling an enterprise product, you get the visual language, the components and the design tokens you need, without the bloat.</p>
         </div>
         <img className="home-about-image" src="/brand/lithium-element.webp" alt="A brushed-metal periodic table tile for lithium, Li, atomic number 3, beside raw lithium nuggets" width={1600} height={1199} loading="lazy" />
@@ -103,7 +103,7 @@ export default function Home() {
 
       <section className="home-reasons" aria-labelledby="reasons-title">
         <div className="section-head">
-          <h2 id="reasons-title">Why LithiumUI</h2>
+          <h2 id="reasons-title">Why Lithium Design</h2>
         </div>
         <ul className="reason-grid">
           {reasons.map((reason, index) => (
@@ -118,7 +118,7 @@ export default function Home() {
 
       <section className="home-steps" aria-labelledby="steps-title">
         <div className="section-head">
-          <h2 id="steps-title">How to use LithiumUI</h2>
+          <h2 id="steps-title">How to use Lithium Design</h2>
           <Link href="/docs/installation" className="text-link">Full installation guide →</Link>
         </div>
         <ol className="step-list">

@@ -1,15 +1,15 @@
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js'
-import registryData from '@lithium/registry/data'
-import { getResource, listResources, searchResources, type PublishedResource, type Registry } from '@lithium/registry'
-import themeCss from '@lithium/tokens/theme-css'
-import tokens from '@lithium/tokens/tokens.json' with { type: 'json' }
+import registryData from '@lithium-design/registry/data'
+import { getResource, listResources, searchResources, type PublishedResource, type Registry } from '@lithium-design/registry'
+import themeCss from '@lithium-design/tokens/theme-css'
+import tokens from '@lithium-design/tokens/tokens.json' with { type: 'json' }
 import { z } from 'zod'
 
-export const guidelines = `# Building with LithiumUI
+export const guidelines = `# Building with Lithium Design
 
 ## Setup
-- npm install @lithium/ui @lithium/tokens
-- Import '@lithium/tokens/theme.css' and '@lithium/ui/styles.css' once at the app root.
+- npm install @lithium-design/ui @lithium-design/tokens
+- Import '@lithium-design/tokens/theme.css' and '@lithium-design/ui/styles.css' once at the app root.
 - Put data-lithium-root on the element that holds the app. Set data-theme="dark" on <html> for dark mode.
 - With Tailwind CSS v4, declare "@layer theme, base, lithium, components, utilities;" before importing Tailwind.
 
@@ -73,15 +73,15 @@ const json = (value: unknown) => ({ content: [{ type: 'text' as const, text: typ
 export function createServer(registry: Registry = registryData) {
   const server = new McpServer(
     { name: 'lithium', version: registry.registryVersion },
-    { instructions: 'LithiumUI design system. Call get_guidelines once, search_components to find the right component for a task, then get_component for its exact props, examples and accessibility rules.' },
+    { instructions: 'Lithium Design is a design system for people and AI agents. Call get_guidelines once, search_components to find the right component for a task, then get_component for its exact props, examples and accessibility rules.' },
   )
 
   server.registerTool('search_components', {
     title: 'Search components',
-    description: 'Find LithiumUI components and patterns by what you want to do, such as "confirm a delete" or "show payment status". Returns the best matches first.',
+    description: 'Find Lithium Design components and patterns by what you want to do, such as "confirm a delete" or "show payment status". Returns the best matches first.',
     inputSchema: {
       query: z.string().describe('The task or intent in plain language.'),
-      implemented: z.boolean().optional().describe('true for components that ship in @lithium/ui, false for designed but unbuilt ones.'),
+      implemented: z.boolean().optional().describe('true for components that ship in @lithium-design/ui, false for designed but unbuilt ones.'),
       limit: z.number().int().min(1).max(50).optional().describe('Maximum results. Defaults to 8.'),
     },
     annotations: { readOnlyHint: true, openWorldHint: false },
@@ -114,7 +114,7 @@ export function createServer(registry: Registry = registryData) {
 
   server.registerTool('list_components', {
     title: 'List components',
-    description: 'Everything in the LithiumUI registry, optionally filtered by category, kind or implementation status.',
+    description: 'Everything in the Lithium Design registry, optionally filtered by category, kind or implementation status.',
     inputSchema: {
       category: z.string().optional().describe('For example "AI conversation", "AI agents", "Forms" or "Charts".'),
       kind: z.enum(['component', 'pattern', 'template']).optional(),
@@ -130,7 +130,7 @@ export function createServer(registry: Registry = registryData) {
 
   server.registerTool('get_tokens', {
     title: 'Get design tokens',
-    description: 'LithiumUI design tokens as JSON (primitives plus light and dark themes) or as CSS variables. Narrow with a group such as "color", "color.action", "space", "radius", "shadow" or "motion".',
+    description: 'Lithium Design tokens as JSON (primitives plus light and dark themes) or as CSS variables. Narrow with a group such as "color", "color.action", "space", "radius", "shadow" or "motion".',
     inputSchema: {
       format: z.enum(['json', 'css']).optional().describe('Defaults to json.'),
       group: z.string().optional().describe('Dot path into the tokens, such as "space" or "color.bg".'),
@@ -140,7 +140,7 @@ export function createServer(registry: Registry = registryData) {
 
   server.registerTool('get_guidelines', {
     title: 'Get guidelines',
-    description: 'How to build with LithiumUI: setup, token rules, accessibility, voice and formatting. Read once before writing UI.',
+    description: 'How to build with Lithium Design: setup, token rules, accessibility, voice and formatting. Read once before writing UI.',
     annotations: { readOnlyHint: true, openWorldHint: false },
   }, async () => json(guidelines))
 
@@ -148,17 +148,17 @@ export function createServer(registry: Registry = registryData) {
     list: async () => ({
       resources: registry.resources.map((resource) => ({ uri: `lithium://components/${resource.id}`, name: resource.title, description: resource.summary, mimeType: 'application/json' })),
     }),
-  }), { title: 'LithiumUI component', mimeType: 'application/json' }, async (uri, { id }) => {
+  }), { title: 'Lithium Design component', mimeType: 'application/json' }, async (uri, { id }) => {
     const resource = getResource(registry, String(id))
     if (!resource) throw new Error(`No component with id "${String(id)}".`)
     return { contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify(resource, null, 2) }] }
   })
 
-  server.registerResource('tokens', 'lithium://tokens', { title: 'LithiumUI design tokens', mimeType: 'application/json' }, async (uri) => ({
+  server.registerResource('tokens', 'lithium://tokens', { title: 'Lithium Design tokens', mimeType: 'application/json' }, async (uri) => ({
     contents: [{ uri: uri.href, mimeType: 'application/json', text: JSON.stringify(tokens, null, 2) }],
   }))
 
-  server.registerResource('guidelines', 'lithium://guidelines', { title: 'LithiumUI guidelines', mimeType: 'text/markdown' }, async (uri) => ({
+  server.registerResource('guidelines', 'lithium://guidelines', { title: 'Lithium Design guidelines', mimeType: 'text/markdown' }, async (uri) => ({
     contents: [{ uri: uri.href, mimeType: 'text/markdown', text: guidelines }],
   }))
 

@@ -18,7 +18,7 @@ export default function AiAgents() {
   return (
     <article className="prose">
       <PageHeader overline="Get started" title="For AI agents">
-        <p>LithiumUI is written to be read by machines as well as people. An agent can find the right component from a plain-language task, read its exact props, and copy tested example code.</p>
+        <p>Lithium Design is written to be read by machines as well as people. An agent can find the right component from a plain-language task, read its exact props, and copy tested example code.</p>
       </PageHeader>
       <Section id="endpoints" title="Endpoints">
         <div className="table-scroll"><table className="doc-table">
@@ -33,10 +33,10 @@ export default function AiAgents() {
       <Section id="copy-prompt" title="Copy prompt">
         <p>Every component page has a <strong>Copy prompt</strong> button. It copies a self-contained brief with install steps, props, accessibility rules and an example. Paste it into any coding agent. Planned components copy a build brief instead, so the agent can build them to spec in your project.</p>
       </Section>
-      <Section id="instructions" title="Add LithiumUI to your agent's instructions">
+      <Section id="instructions" title="Add Lithium Design to your agent's instructions">
         <p>Drop this into <code>CLAUDE.md</code>, <code>AGENTS.md</code> or your editor's rules file.</p>
         <CodeBlock label="CLAUDE.md" code={`## UI
-Use the LithiumUI design system for all interface work.
+Use Lithium Design for all interface work.
 - Before building UI, read ${siteUrl}/llms.txt.
 - Find components by intent: ${siteUrl}/api/search?q=<what you need>
 - Read the exact spec before using a component: ${siteUrl}/registry/v1/resources/<id>.json

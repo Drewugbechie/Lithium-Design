@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import './layers.css'
-import '@lithium/tokens/theme.css'
+import '@lithium-design/tokens/theme.css'
 import './lithium.generated.css'
 import './styles.css'
 
 export const metadata: Metadata = {
-  title: { default: 'LithiumUI', template: '%s · LithiumUI' },
+  title: { default: 'Lithium Design', template: '%s · Lithium Design' },
   description: 'A design system for people and AI agents. Copy components, read the registry, or connect over MCP.',
 }
 

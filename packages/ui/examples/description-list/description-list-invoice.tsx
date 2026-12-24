@@ -1,4 +1,4 @@
-import { DescriptionList } from '@lithium/ui'
+import { DescriptionList } from '@lithium-design/ui'
 
 /** Invoice summary */
 export default function DescriptionListInvoiceExample() {

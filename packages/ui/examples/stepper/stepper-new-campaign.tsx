@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Button, Stepper } from '@lithium/ui'
+import { Button, Stepper } from '@lithium-design/ui'
 
 const steps = [{ label: 'Brief' }, { label: 'Creators' }, { label: 'Budget' }, { label: 'Review' }]
 

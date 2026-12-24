@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Button, FormFooter, FormFull, FormLayout, FormSection, Select, TextField } from '@lithium/ui'
+import { Button, FormFooter, FormFull, FormLayout, FormSection, Select, TextField } from '@lithium-design/ui'
 
 /** New campaign */
 export default function FormLayoutCampaignExample() {

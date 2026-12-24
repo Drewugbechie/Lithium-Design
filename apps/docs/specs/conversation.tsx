@@ -2,7 +2,7 @@ import {
   AssistantPanel, Attachment, Button, CalendarIcon, ChatThread, Citation, CodeBlock, ContextMeter, ConversationList, CopyButton, DiffView, EditIcon,
   GeneratedImage, IconButton, Message, MessageActions, ModelPicker, PaperclipIcon, PromptInput, PromptSuggestions, Reasoning, ResponseCompare, SourceList, Terminal,
   ThinkingIndicator, VoiceInput,
-} from '@lithium/ui'
+} from '@lithium-design/ui'
 import { ClosableArtifact } from './live'
 import type { Spec } from './types'
 

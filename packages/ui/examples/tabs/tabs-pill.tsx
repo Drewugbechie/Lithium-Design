@@ -1,4 +1,4 @@
-import { Tab, TabList, TabPanel, Tabs } from '@lithium/ui'
+import { Tab, TabList, TabPanel, Tabs } from '@lithium-design/ui'
 
 /** Pill tabs */
 export default function TabsPillExample() {

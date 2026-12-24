@@ -1,6 +1,6 @@
 'use client'
 
-import { RadioGroup } from '@lithium/ui'
+import { RadioGroup } from '@lithium-design/ui'
 
 /** Who can apply */
 export default function RadioGroupAccessExample() {

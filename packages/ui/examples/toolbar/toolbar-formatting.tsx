@@ -1,4 +1,4 @@
-import { CodeIcon, IconButton, LinkIcon, ListIcon, ToggleButton, Toolbar, ToolbarSeparator } from '@lithium/ui'
+import { CodeIcon, IconButton, LinkIcon, ListIcon, ToggleButton, Toolbar, ToolbarSeparator } from '@lithium-design/ui'
 
 /** Text formatting */
 export default function ToolbarFormattingExample() {

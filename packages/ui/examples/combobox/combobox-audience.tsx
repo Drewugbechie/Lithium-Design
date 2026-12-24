@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Combobox } from '@lithium/ui'
+import { Combobox } from '@lithium-design/ui'
 
 const interests = [
   { value: 'fitness', label: 'Fitness', count: 128 },

@@ -1,4 +1,4 @@
-import { FunnelChart } from '@lithium/ui'
+import { FunnelChart } from '@lithium-design/ui'
 
 /** Sign-up steps */
 export default function FunnelChartSignupExample() {

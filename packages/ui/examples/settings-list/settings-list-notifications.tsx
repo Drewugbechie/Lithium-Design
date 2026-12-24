@@ -1,4 +1,4 @@
-import { Button, SettingsList, SettingsRow, Switch } from '@lithium/ui'
+import { Button, SettingsList, SettingsRow, Switch } from '@lithium-design/ui'
 
 /** Agent settings */
 export default function SettingsListNotificationsExample() {

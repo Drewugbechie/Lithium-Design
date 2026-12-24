@@ -1,4 +1,4 @@
-import { Citation, Message, MessageActions } from '@lithium/ui'
+import { Citation, Message, MessageActions } from '@lithium-design/ui'
 
 const source = { title: 'Refund policy', href: '#refunds', site: 'Help centre', excerpt: 'Refunds are paid within 5 working days.' }
 

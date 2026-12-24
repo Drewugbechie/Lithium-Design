@@ -61,15 +61,15 @@ describe('published registry', () => {
     const tabs = getResource(await load(), 'tabs')
     expect(tabs?.contract?.parts).toEqual(expect.arrayContaining(['Tab', 'TabList', 'TabPanel']))
     expect(tabs?.contract?.clientComponent).toBe(true)
-    expect(tabs?.contract?.importStatement).toBe("import { Tab, TabList, TabPanel, Tabs } from '@lithium/ui'")
+    expect(tabs?.contract?.importStatement).toBe("import { Tab, TabList, TabPanel, Tabs } from '@lithium-design/ui'")
   })
 
   it('ships example code and full source for built components', async () => {
     const chip = getResource(await load(), 'status-chip')
     expect(chip?.examples.length).toBeGreaterThan(0)
-    expect(chip?.examples[0]?.code).toContain("from '@lithium/ui'")
+    expect(chip?.examples[0]?.code).toContain("from '@lithium-design/ui'")
     expect(chip?.source?.code).toContain('export const StatusChip')
-    expect(chip?.installation?.setup).toContain("import '@lithium/ui/styles.css'")
+    expect(chip?.installation?.setup).toContain("import '@lithium-design/ui/styles.css'")
   })
 
   it('keeps planned resources experimental and without contracts', async () => {

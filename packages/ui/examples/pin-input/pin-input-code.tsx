@@ -1,4 +1,4 @@
-import { PinInput } from '@lithium/ui'
+import { PinInput } from '@lithium-design/ui'
 
 /** Six digits */
 export default function PinInputCodeExample() {

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Button, ErrorState } from '@lithium/ui'
+import { Button, ErrorState } from '@lithium-design/ui'
 
 /** Failed load, not found and no access */
 export default function ErrorStateCampaignsExample() {

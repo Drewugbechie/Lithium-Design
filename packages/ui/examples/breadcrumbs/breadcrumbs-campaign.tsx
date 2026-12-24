@@ -1,6 +1,6 @@
 'use client'
 
-import { Breadcrumbs } from '@lithium/ui'
+import { Breadcrumbs } from '@lithium-design/ui'
 
 /** Full and collapsed paths */
 export default function BreadcrumbsCampaignExample() {

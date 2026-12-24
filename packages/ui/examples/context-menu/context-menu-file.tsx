@@ -1,4 +1,4 @@
-import { ContextMenu, CopyIcon, EditIcon, MenuItem, MenuSeparator, TrashIcon } from '@lithium/ui'
+import { ContextMenu, CopyIcon, EditIcon, MenuItem, MenuSeparator, TrashIcon } from '@lithium-design/ui'
 
 /** Right-click the card */
 export default function ContextMenuFileExample() {

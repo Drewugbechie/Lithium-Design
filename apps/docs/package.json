@@ -1,18 +1,18 @@
 {
-  "name": "@lithium/docs",
+  "name": "@lithium-design/docs",
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "predev": "npm run build --workspace=@lithium/tokens && npm run build --workspace=@lithium/registry && npm run build --workspace=@lithium/ui",
+    "predev": "npm run build --workspace=@lithium-design/tokens && npm run build --workspace=@lithium-design/registry && npm run build --workspace=@lithium-design/ui",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@lithium/registry": "file:../../packages/registry",
-    "@lithium/tokens": "file:../../packages/tokens",
-    "@lithium/ui": "file:../../packages/ui",
+    "@lithium-design/registry": "file:../../packages/registry",
+    "@lithium-design/tokens": "file:../../packages/tokens",
+    "@lithium-design/ui": "file:../../packages/ui",
     "next": "^15.5.2",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"

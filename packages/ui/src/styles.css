@@ -1,5 +1,5 @@
 /*
- * Lithium UI component styles.
+ * Lithium Design component styles.
  * Every value comes from a --li-* token. Variants are selected with data attributes.
  * All rules live in the `lithium` layer so product CSS can override them without specificity fights.
  */

@@ -1,4 +1,4 @@
-import { Reasoning } from '@lithium/ui'
+import { Reasoning } from '@lithium-design/ui'
 
 /** Finished and still thinking */
 export default function ReasoningCollapsedExample() {

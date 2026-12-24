@@ -1,8 +1,8 @@
 import Link from 'next/link'
-import { Avatar } from '@lithium/ui'
+import { Avatar } from '@lithium-design/ui'
 import { Logo } from './brand'
 
-const repo = 'https://github.com/Drewugbechie/Lithium-Design-System'
+const repo = 'https://github.com/Drewugbechie/Lithium-Design'
 
 const columns = [
   {
@@ -58,7 +58,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="site-footer-base">
-        <span>© {new Date().getFullYear()} LithiumUI. Checked against WCAG 2.2 AA.</span>
+        <span>© {new Date().getFullYear()} Lithium Design. Checked against WCAG 2.2 AA.</span>
         <span className="site-credit">
           <span>Built by</span>
           <a href="https://www.drewugbechie.com" target="_blank" rel="noopener">

@@ -1,4 +1,4 @@
-import { ThinkingIndicator } from '@lithium/ui'
+import { ThinkingIndicator } from '@lithium-design/ui'
 
 /** Named step and short wait */
 export default function ThinkingIndicatorStepsExample() {

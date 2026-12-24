@@ -7,14 +7,14 @@ export function GET() {
   const planned = registry.resources.filter((item) => !item.implemented)
   const line = (item: (typeof registry.resources)[number]) => `- [${item.title}](${siteUrl}/registry/v1/resources/${item.id}.json): ${item.summary}`
   const body = [
-    '# LithiumUI',
+    '# Lithium Design',
     '',
     '> A React design system for people and AI agents. Token-driven styles, a machine-readable registry and an MCP server.',
     '',
     `Registry version ${registry.registryVersion}. ${counts.built} components and patterns, all built.${counts.planned ? ` ${counts.planned} more are designed and specified.` : ''}`,
     '',
     '## Start here',
-    `- Install: npm install @lithium/ui @lithium/tokens, then import '@lithium/tokens/theme.css' and '@lithium/ui/styles.css' once at the app root.`,
+    `- Install: npm install @lithium-design/ui @lithium-design/tokens, then import '@lithium-design/tokens/theme.css' and '@lithium-design/ui/styles.css' once at the app root.`,
     `- Everything in one file: ${siteUrl}/llms-full.txt`,
     `- Full registry JSON: ${siteUrl}/registry/v1/index.json`,
     `- Search by intent: ${siteUrl}/api/search?q=<what you need>`,
@@ -26,7 +26,7 @@ export function GET() {
     '- Prefer native elements. Every status pairs colour with an icon and a word.',
     '- Read a component spec before using it. Follow its guidance and accessibility fields.',
     '',
-    '## Built components (in @lithium/ui)',
+    '## Built components (in @lithium-design/ui)',
     ...built.map(line),
     '',
     '## Designed, not built yet (build them with tokens, following the spec)',

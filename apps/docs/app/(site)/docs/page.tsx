@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Alert } from '@lithium/ui'
+import { Alert } from '@lithium-design/ui'
 import { PageHeader, Section } from '../../../components/page-header'
 import { counts } from '../../../lib/registry'
 
@@ -10,12 +10,12 @@ export default function DocsHome() {
     <article className="prose">
       <PageHeader overline="Get started" title="Introduction">
         <p>A design system for humans and AI.</p>
-        <p>LithiumUI brings foundations, components and patterns into one lightweight, scalable system for design and code.</p>
+        <p>Lithium Design brings foundations, components and patterns into one lightweight, scalable system for design and code.</p>
         <p>It goes beyond traditional UI with a dedicated toolkit for AI experiences: conversations, agent workflows, human approvals, actions and generated outputs.</p>
       </PageHeader>
 
       <Alert tone="info" title={`All ${counts.built} components and patterns are built`}>
-        They ship in <code>@lithium/ui</code>, each with a spec, live examples, accessibility notes and source you can copy into your own project.
+        They ship in <code>@lithium-design/ui</code>, each with a spec, live examples, accessibility notes and source you can copy into your own project.
       </Alert>
 
       <Section id="sources" title="Three sources, one answer">

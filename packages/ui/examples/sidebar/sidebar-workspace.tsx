@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Avatar, CompassIcon, GridIcon, IconButton, MegaphoneIcon, MessageIcon, MoreIcon, SearchIcon, Sidebar, SidebarItem, SidebarSection, Switch, UsersIcon } from '@lithium/ui'
+import { Avatar, CompassIcon, GridIcon, IconButton, MegaphoneIcon, MessageIcon, MoreIcon, SearchIcon, Sidebar, SidebarItem, SidebarSection, Switch, UsersIcon } from '@lithium-design/ui'
 
 /** Brand workspace */
 export default function SidebarWorkspaceExample() {

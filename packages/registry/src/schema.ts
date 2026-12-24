@@ -101,7 +101,7 @@ export type PublishedResource = AuthoredResource & {
   installation?: Installation
   /** Full component source, so people and agents can copy it into their own project. */
   source?: { path: string; code: string }
-  /** True when the component ships in @lithium/ui. False means designed and specified, not yet built. */
+  /** True when the component ships in @lithium-design/ui. False means designed and specified, not yet built. */
   implemented: boolean
   searchText: string
 }

@@ -1,5 +1,5 @@
-import registry from '@lithium/registry/data'
-import { searchResources } from '@lithium/registry'
+import registry from '@lithium-design/registry/data'
+import { searchResources } from '@lithium-design/registry'
 
 export function GET(request: Request) {
   const params = new URL(request.url).searchParams

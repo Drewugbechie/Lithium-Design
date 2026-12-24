@@ -1,4 +1,4 @@
-import { Avatar, AvatarGroup } from '@lithium/ui'
+import { Avatar, AvatarGroup } from '@lithium-design/ui'
 
 /** People and entities */
 export default function AvatarPeopleAndEntitiesExample() {

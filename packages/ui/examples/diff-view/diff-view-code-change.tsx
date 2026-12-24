@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Button, DiffView } from '@lithium/ui'
+import { Button, DiffView } from '@lithium-design/ui'
 
 /** Review a change */
 export default function DiffViewCodeChangeExample() {

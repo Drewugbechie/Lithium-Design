@@ -1,6 +1,6 @@
 'use client'
 
-import { Button, ToastProvider, useToast } from '@lithium/ui'
+import { Button, ToastProvider, useToast } from '@lithium-design/ui'
 
 function Triggers() {
   const toast = useToast()

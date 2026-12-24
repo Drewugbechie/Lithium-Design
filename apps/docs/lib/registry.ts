@@ -1,10 +1,10 @@
-import registry from '@lithium/registry/data'
-import type { PublishedResource } from '@lithium/registry'
+import registry from '@lithium-design/registry/data'
+import type { PublishedResource } from '@lithium-design/registry'
 
 export { registry }
 
 /**
- * How the library is laid out, in the sidebar and on All components. AI comes first because it is what LithiumUI is
+ * How the library is laid out, in the sidebar and on All components. AI comes first because it is what Lithium Design is
  * for; then the order an interface is built in: act, fill in, move around, show, tell. Within a group, the pieces
  * people reach for first lead. Anything not listed here still appears, after the rest of its group.
  */
@@ -99,7 +99,7 @@ export function promptFor(resource: PublishedResource) {
       .map((prop) => `- ${prop.name}${prop.required ? '' : '?'}: ${prop.type}${prop.defaultValue ? ` = ${prop.defaultValue}` : ''}${prop.description ? `. ${prop.description}` : ''}`)
       .join('\n')
     return [
-      `Use the LithiumUI ${resource.title} component. ${resource.summary}`,
+      `Use the Lithium Design ${resource.title} component. ${resource.summary}`,
       `Install: ${resource.installation.command}`,
       `Import the styles once at the app root:\n${resource.installation.setup.join('\n')}`,
       `Import: ${resource.installation.importStatement}`,
@@ -109,8 +109,8 @@ export function promptFor(resource: PublishedResource) {
     ].filter(Boolean).join('\n\n')
   }
   return [
-    `Build a ${resource.title} for a product that uses the LithiumUI design system. ${resource.summary}`,
-    'LithiumUI is not shipping this component yet, so build it in the project. Use only LithiumUI CSS variables (--li-*) for colour, type, spacing, radius, shadow and motion. Load them with @lithium/tokens/theme.css.',
+    `Build a ${resource.title} for a product that uses Lithium Design. ${resource.summary}`,
+    'Lithium Design is not shipping this component yet, so build it in the project. Use only Lithium Design CSS variables (--li-*) for colour, type, spacing, radius, shadow and motion. Load them with @lithium-design/tokens/theme.css.',
     `Use it for:\n${bullets(resource.discovery.useFor)}\nDo not use it for:\n${bullets(resource.discovery.avoidFor)}`,
     `Implementation notes:\n${bullets(resource.guidance.implementation)}`,
     ...common,

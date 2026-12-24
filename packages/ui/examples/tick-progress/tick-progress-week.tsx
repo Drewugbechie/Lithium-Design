@@ -1,4 +1,4 @@
-import { TickProgress } from '@lithium/ui'
+import { TickProgress } from '@lithium-design/ui'
 
 /** This week */
 export default function TickProgressWeekExample() {

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { MemoryList } from '@lithium/ui'
+import { MemoryList } from '@lithium-design/ui'
 
 /** Facts you can edit and forget */
 export default function MemoryListFactsExample() {

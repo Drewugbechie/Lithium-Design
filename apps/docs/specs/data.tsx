@@ -1,4 +1,4 @@
-import { DescriptionList, Gauge, HexMosaic, LegendList, RingChart, TickProgress, type SeriesColor } from '@lithium/ui'
+import { DescriptionList, Gauge, HexMosaic, LegendList, RingChart, TickProgress, type SeriesColor } from '@lithium-design/ui'
 import { CampaignTable, MoneyBarChart, MoneyDotMatrix, MoneyStackedBars } from './live-data'
 import type { Spec } from './types'
 

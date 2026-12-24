@@ -1,6 +1,6 @@
 'use client'
 
-import { InfoIcon, Link, Popover } from '@lithium/ui'
+import { InfoIcon, Link, Popover } from '@lithium-design/ui'
 
 /** Help on a metric */
 export default function PopoverReturnOnSpendExample() {

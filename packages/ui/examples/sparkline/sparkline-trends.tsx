@@ -1,4 +1,4 @@
-import { Sparkline } from '@lithium/ui'
+import { Sparkline } from '@lithium-design/ui'
 
 /** Beside a number */
 export default function SparklineTrendsExample() {

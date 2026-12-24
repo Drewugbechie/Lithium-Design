@@ -1,11 +1,30 @@
 {
-  "name": "@lithium/registry",
-  "version": "0.0.0",
-  "private": true,
+  "name": "@lithium-design/registry",
+  "version": "0.1.0",
+  "description": "Machine-readable registry of every Lithium Design component.",
+  "keywords": [
+    "lithium-design",
+    "design-system",
+    "registry",
+    "ai",
+    "agents"
+  ],
+  "license": "MIT",
+  "author": "Drew Ugbechie (https://www.drewugbechie.com)",
+  "homepage": "https://github.com/Drewugbechie/Lithium-Design#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Drewugbechie/Lithium-Design.git",
+    "directory": "packages/registry"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "scripts": {
     "build": "node --import tsx scripts/build-registry.ts && tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
     "zod": "^3.24.1"
@@ -21,5 +40,7 @@
     },
     "./search-index": "./dist/registry/v1/search-index.json"
   },
-  "files": ["dist"]
+  "files": [
+    "dist"
+  ]
 }

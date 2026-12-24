@@ -1,4 +1,4 @@
-import { Badge } from '@lithium/ui'
+import { Badge } from '@lithium-design/ui'
 
 /** Counts and value tags */
 export default function BadgeCountsExample() {

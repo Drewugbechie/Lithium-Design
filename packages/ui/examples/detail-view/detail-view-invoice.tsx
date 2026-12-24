@@ -1,6 +1,6 @@
 'use client'
 
-import { Card, CardHeader, DescriptionList, DetailView, MenuItem, SplitButton } from '@lithium/ui'
+import { Card, CardHeader, DescriptionList, DetailView, MenuItem, SplitButton } from '@lithium-design/ui'
 
 const lines = [
   { name: 'Unboxing reel · 1 post', amount: '$420.00' },

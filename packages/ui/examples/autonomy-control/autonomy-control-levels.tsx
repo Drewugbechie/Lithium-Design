@@ -1,4 +1,4 @@
-import { AutonomyControl } from '@lithium/ui'
+import { AutonomyControl } from '@lithium-design/ui'
 
 /** Four levels */
 export default function AutonomyControlLevelsExample() {

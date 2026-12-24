@@ -1,4 +1,4 @@
-import { ProgressBar } from '@lithium/ui'
+import { ProgressBar } from '@lithium-design/ui'
 
 /** Budget and import */
 export default function ProgressBarBudgetExample() {

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { Button, ChatThread, Message, ThinkingIndicator } from '@lithium/ui'
+import { Button, ChatThread, Message, ThinkingIndicator } from '@lithium-design/ui'
 
 const reply = 'Three orders are late. Two are waiting on the courier and one has the wrong postcode. I can write to all three customers, or fix the postcode first and see if it ships today.'.split(' ')
 

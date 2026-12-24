@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { AgentQuestion } from '@lithium/ui'
+import { AgentQuestion } from '@lithium-design/ui'
 
 const options = [
   { value: 'net', label: 'After refunds', description: 'Matches last month’s report' },

@@ -5,7 +5,7 @@ export type ResourceFilters = {
   category?: string
   status?: ResourceStatus
   access?: AccessLevel
-  /** true: ships in @lithium/ui. false: designed and specified, not built yet. */
+  /** true: ships in @lithium-design/ui. false: designed and specified, not built yet. */
   implemented?: boolean
 }
 
