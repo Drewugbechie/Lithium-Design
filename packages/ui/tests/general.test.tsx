@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
-  ColorPicker, ConsentBanner, ContextMenu, InlineEdit, KeyboardKey, LineChart, MenuItem, PasswordField, PinInput, Rating, SearchField, SignInForm, SplitView, Switch, TagInput,
+  Carousel, ColorPicker, ConsentBanner, ContextMenu, InlineEdit, KeyboardKey, LineChart, MenuItem, PasswordField, PinInput, Rating, SearchField, SignInForm, SplitView, Switch, TagInput,
   TimePicker, ToggleButton, Toolbar, Tour, TransferList, TreeView,
 } from '../src/index.js'
 
@@ -123,6 +123,27 @@ describe('navigation, overlays and layout', () => {
     expect(onStepChange).toHaveBeenCalledWith(1)
     fireEvent.keyDown(screen.getByRole('dialog'), { key: 'Escape' })
     expect(onClose).toHaveBeenCalled()
+  })
+  it('traps tour focus and returns it when the tour unmounts', () => {
+    const opener = document.createElement('button')
+    opener.textContent = 'Start tour'
+    document.body.append(opener)
+    opener.focus()
+    const { unmount } = render(<Tour steps={[{ title: 'One', text: 'a' }]} step={0} onStepChange={() => {}} onClose={() => {}} />)
+    const dialog = screen.getByRole('dialog')
+    expect(dialog.getAttribute('aria-modal')).toBe('true')
+    expect(document.activeElement).toBe(dialog)
+    const done = screen.getByRole('button', { name: 'Done' })
+    done.focus()
+    fireEvent.keyDown(dialog, { key: 'Tab' })
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Close tour' }))
+    unmount()
+    expect(document.activeElement).toBe(opener)
+    opener.remove()
+  })
+  it('announces carousel pages when more than one slide shows', () => {
+    render(<Carousel label="Templates" perView={2}><span>One</span><span>Two</span><span>Three</span></Carousel>)
+    expect(screen.getByRole('status').textContent).toBe('Page 1 of 2')
   })
   it('moves a split with the arrows and stops at its limits', () => {
     render(<SplitView label="List" start="a" end="b" defaultValue={36} />)

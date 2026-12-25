@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { useState } from 'react'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import {
-  Button, Combobox, DataTable, Dialog, Menu, MenuItem, MenuSeparator, Select, ToastProvider, Tooltip, useToast,
+  Button, Combobox, DataTable, Dialog, Lightbox, Menu, MenuCheckboxItem, MenuItem, MenuSeparator, Select, ToastProvider, Tooltip, useToast,
 } from '../src/index'
 
 afterEach(() => {
@@ -111,6 +111,20 @@ describe('Combobox', () => {
     fireEvent.change(screen.getByRole('combobox', { name: 'Interests' }), { target: { value: 'skiing' } })
     expect(screen.getByRole('listbox').textContent).toContain('No matches for “skiing”')
   })
+
+  it('wires the listbox popup and lets overflow chips be reached', () => {
+    const many = [
+      ...interests,
+      { value: 'cycling', label: 'Cycling' },
+      { value: 'yoga', label: 'Yoga' },
+    ]
+    render(<Combobox label="Interests" options={many} defaultValue={['fitness', 'nutrition', 'running', 'cycling', 'yoga']} maxChips={4} />)
+    const input = screen.getByRole('combobox', { name: 'Interests' })
+    expect(input.getAttribute('aria-haspopup')).toBe('listbox')
+    expect(screen.queryByRole('button', { name: 'Remove Yoga' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Show 1 more selected' }))
+    expect(screen.getByRole('button', { name: 'Remove Yoga' })).toBeTruthy()
+  })
 })
 
 describe('Menu', () => {
@@ -166,6 +180,42 @@ describe('Menu', () => {
     fireEvent.change(search, { target: { value: 'refund' } })
     expect(screen.getByRole('status').textContent).toContain('No actions match “refund”')
   })
+
+  it('keeps the search field outside the menu', () => {
+    render(<Example searchable />)
+    fireEvent.click(screen.getByRole('button', { name: 'Actions for Summer hydration' }))
+    const menu = screen.getByRole('menu')
+    expect(menu.contains(screen.getByRole('textbox', { name: 'Search actions' }))).toBe(false)
+  })
+
+  it('still runs onSelect when the item has its own onClick', () => {
+    const onSelect = vi.fn()
+    const onClick = vi.fn()
+    render(
+      <Menu label="Actions for Summer hydration">
+        <MenuItem onSelect={onSelect} onClick={onClick}>Delete</MenuItem>
+      </Menu>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Actions for Summer hydration' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Delete' }))
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(onSelect).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('menu')).toBeNull()
+  })
+
+  it('still toggles a checkbox item when the item has its own onClick', () => {
+    const onCheckedChange = vi.fn()
+    const onClick = vi.fn()
+    render(
+      <Menu label="Columns">
+        <MenuCheckboxItem checked={false} onCheckedChange={onCheckedChange} onClick={onClick}>Spend</MenuCheckboxItem>
+      </Menu>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Columns' }))
+    fireEvent.click(screen.getByRole('menuitemcheckbox', { name: 'Spend' }))
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(onCheckedChange).toHaveBeenCalledWith(true)
+  })
 })
 
 describe('Tooltip', () => {
@@ -200,6 +250,14 @@ describe('Toast', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Archive' }))
     expect(screen.getByRole('status').textContent).toContain('Campaign archived')
     act(() => { vi.advanceTimersByTime(5000) })
+    expect(screen.queryByRole('status')).toBeNull()
+  })
+
+  it('lets a timed toast be dismissed', () => {
+    vi.useFakeTimers()
+    render(<ToastProvider duration={5000}><Trigger /></ToastProvider>)
+    fireEvent.click(screen.getByRole('button', { name: 'Archive' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }))
     expect(screen.queryByRole('status')).toBeNull()
   })
 
@@ -303,5 +361,16 @@ describe('Dialog', () => {
     fireEvent.click(opener)
     fireEvent.click(screen.getByRole('button', { name: 'Cancel', hidden: true }))
     expect(document.activeElement).toBe(opener)
+  })
+})
+
+describe('Lightbox', () => {
+  it('returns focus to the thumbnail that opened it', () => {
+    render(<Lightbox label="Site photos" images={[{ id: '1', alt: 'Studio', art: <span>Studio</span> }]} />)
+    const thumb = screen.getByRole('button', { name: 'Open Studio' })
+    thumb.focus()
+    fireEvent.click(thumb)
+    fireEvent.click(screen.getByRole('button', { name: 'Close', hidden: true }))
+    expect(document.activeElement).toBe(thumb)
   })
 })

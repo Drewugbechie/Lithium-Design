@@ -1,8 +1,9 @@
 'use client'
 
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { forwardRef, useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { cx } from '../cx.js'
 import { describedBy, FieldText } from '../field.js'
+import { trapTab } from '../focus.js'
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from '../icons.js'
 import { useDismiss, useKeepInView } from '../popover.js'
 
@@ -18,17 +19,23 @@ const short = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month
 const full = (d: Date) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 const isRange = (v?: Value): v is DateRange => !!v && !(v instanceof Date)
 
+function calendarDate(year: number, month: number, day: number): Date | null {
+  const date = new Date(year, month, day)
+  if (date.getFullYear() !== year || date.getMonth() !== month || date.getDate() !== day) return null
+  return date
+}
+
 /** Reads "14 Mar 2026", "14/03/2026" or "2026-03-14". */
 function parseDate(text: string): Date | null {
   const s = text.trim()
   const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s)
-  if (iso) return new Date(+iso[1]!, +iso[2]! - 1, +iso[3]!)
+  if (iso) return calendarDate(+iso[1]!, +iso[2]! - 1, +iso[3]!)
   const dmy = /^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$/.exec(s)
-  if (dmy) return new Date(+dmy[3]!, +dmy[2]! - 1, +dmy[1]!)
+  if (dmy) return calendarDate(+dmy[3]!, +dmy[2]! - 1, +dmy[1]!)
   const named = /^(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{4})$/.exec(s)
   if (named) {
     const month = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf(named[2]!.slice(0, 3).toLowerCase())
-    if (month >= 0) return new Date(+named[3]!, month, +named[1]!)
+    if (month >= 0) return calendarDate(+named[3]!, month, +named[1]!)
   }
   return null
 }
@@ -60,10 +67,10 @@ export interface DatePickerProps {
 }
 
 /** A field that opens a calendar for a single date or a range. Typed dates work too. The calendar is a grid of labelled day buttons. */
-export function DatePicker({
+export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function DatePicker({
   label, mode = 'range', value, defaultValue, onValueChange, minDate, presets, description = 'Day month year, like 14 Mar 2026', error, disabled = false,
   id: providedId, className,
-}: DatePickerProps) {
+}, forwardedRef) {
   const generated = useId()
   const id = providedId ?? generated
   const [internal, setInternal] = useState<Value | undefined>(defaultValue)
@@ -79,6 +86,7 @@ export function DatePicker({
   const gridRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
   const min = minDate ? strip(minDate) : undefined
 
   const format = (v?: Value) => (!v ? '' : isRange(v) ? `${short(v.start)} to ${short(v.end)}` : short(v))
@@ -160,6 +168,10 @@ export function DatePicker({
       setTypedError('The end date is before the start date')
       return
     }
+    if (min && (a! < min || (b && b < min))) {
+      setTypedError(`Pick a date on or after ${short(min)}`)
+      return
+    }
     setTypedError(undefined)
     setText(null)
     commit(mode === 'single' ? a! : { start: a!, end: b! })
@@ -190,6 +202,11 @@ export function DatePicker({
             <CalendarIcon />
           </button>
           <input
+            ref={(node) => {
+              inputRef.current = node
+              if (typeof forwardedRef === 'function') forwardedRef(node)
+              else if (forwardedRef) forwardedRef.current = node
+            }}
             id={id}
             type="text"
             autoComplete="off"
@@ -205,7 +222,19 @@ export function DatePicker({
           />
         </div>
         {open ? (
-          <div ref={panelRef} role="dialog" aria-label="Choose dates" className="li-calendar-popover">
+          <div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Choose dates"
+            className="li-calendar-popover"
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') {
+                event.preventDefault()
+                close(true)
+              } else trapTab(event, panelRef.current)
+            }}
+          >
             <div className="li-calendar-body">
               {presets?.length ? (
                 <div className="li-calendar-presets">
@@ -296,4 +325,4 @@ export function DatePicker({
       <FieldText id={id} error={shownError} description={description} />
     </div>
   )
-}
+})

@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { URL } from 'node:url'
 
 const root = new URL('../', import.meta.url)
+/** @param {string} path */
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, root), 'utf8'))
 const [primitives, light, dark] = await Promise.all([
   readJson('src/tokens.json'),
@@ -9,6 +10,16 @@ const [primitives, light, dark] = await Promise.all([
   readJson('src/themes/dark.json'),
 ])
 
+/**
+ * @typedef {{ path: string[], type: unknown, value: any, extensions: Record<string, any> | undefined }} TokenEntry
+ */
+
+/**
+ * @param {any} value
+ * @param {string[]} [path]
+ * @param {unknown} [inheritedType]
+ * @returns {TokenEntry[]}
+ */
 function flatten(value, path = [], inheritedType) {
   const type = value?.$type ?? inheritedType
   if (value && typeof value === 'object' && '$value' in value) return [{ path, type, value: value.$value, extensions: value.$extensions }]
@@ -20,6 +31,11 @@ function flatten(value, path = [], inheritedType) {
 const primitiveEntries = flatten(primitives)
 const primitiveMap = new Map(primitiveEntries.map((entry) => [entry.path.join('.'), entry]))
 
+/**
+ * @param {any} value
+ * @param {string[]} [stack]
+ * @returns {any}
+ */
 function resolveValue(value, stack = []) {
   if (typeof value !== 'string' || !/^\{.+\}$/.test(value)) return value
   const reference = value.slice(1, -1)
@@ -29,25 +45,33 @@ function resolveValue(value, stack = []) {
   return resolveValue(target.value, [...stack, reference])
 }
 
+/** @param {{ value: unknown, unit: unknown }} value */
 const unit = (value) => `${value.value}${value.unit}`
+/**
+ * @param {any} value
+ * @param {unknown} type
+ * @param {Record<string, any> | undefined} extensions
+ */
 function cssValue(value, type, extensions) {
   if (type === 'gradient') {
     // DTCG gradient stops; the angle lives in $extensions because the format has no direction
-    const stops = value.map((stop) => `${resolveValue(stop.color)} ${stop.position * 100}%`).join(', ')
+    const stops = value.map((/** @type {{ color: unknown, position: number }} */ stop) => `${resolveValue(stop.color)} ${stop.position * 100}%`).join(', ')
     return `linear-gradient(${extensions?.['com.lithium.angle'] ?? '180deg'}, ${stops})`
   }
   const resolved = resolveValue(value)
   if (type === 'dimension' || type === 'duration') return unit(resolved)
-  if (type === 'fontFamily') return resolved.map((item) => item.includes(' ') ? `"${item}"` : item).join(', ')
+  if (type === 'fontFamily') return resolved.map((/** @type {string} */ item) => item.includes(' ') ? `"${item}"` : item).join(', ')
   if (type === 'cubicBezier') return `cubic-bezier(${resolved.join(', ')})`
   if (type === 'shadow') {
     const layers = Array.isArray(resolved) ? resolved : [resolved]
-    return layers.map((layer) => `${unit(layer.offsetX)} ${unit(layer.offsetY)} ${unit(layer.blur)} ${unit(layer.spread)} ${layer.color}`).join(', ')
+    return layers.map((/** @type {{ offsetX: { value: unknown, unit: unknown }, offsetY: { value: unknown, unit: unknown }, blur: { value: unknown, unit: unknown }, spread: { value: unknown, unit: unknown }, color: unknown }} */ layer) => `${unit(layer.offsetX)} ${unit(layer.offsetY)} ${unit(layer.blur)} ${unit(layer.spread)} ${layer.color}`).join(', ')
   }
   return String(resolved)
 }
 
+/** @param {string[]} path */
 const cssName = (path) => `--li-${path.join('-').replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}`
+/** @param {TokenEntry[]} entries */
 const declarations = (entries) => entries
   .sort((a, b) => a.path.join('.').localeCompare(b.path.join('.')))
   .map((entry) => `  ${cssName(entry.path)}: ${cssValue(entry.value, entry.type, entry.extensions)};`)

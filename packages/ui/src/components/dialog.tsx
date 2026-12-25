@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { forwardRef, useEffect, useId, useRef, type ReactNode } from 'react'
 import { cx } from '../cx.js'
 import { CloseIcon } from '../icons.js'
 
@@ -43,10 +43,10 @@ export interface DialogProps {
 }
 
 /** A modal for confirmations and short tasks, built on the native dialog element. Traps focus, closes on Esc and returns focus to the button that opened it. */
-export function Dialog({
+export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(function Dialog({
   open, onOpenChange, title, description, icon, tone = 'default', size = 'sm', actions, showClose = false,
   dismissible = true, children, className,
-}: DialogProps) {
+}, forwardedRef) {
   const ref = useRef<HTMLDialogElement>(null)
   const returnTo = useRef<HTMLElement | null>(null)
   const id = useId()
@@ -75,7 +75,11 @@ export function Dialog({
 
   return (
     <dialog
-      ref={ref}
+      ref={(node) => {
+        ref.current = node
+        if (typeof forwardedRef === 'function') forwardedRef(node)
+        else if (forwardedRef) forwardedRef.current = node
+      }}
       role={tone === 'danger' ? 'alertdialog' : undefined}
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-description` : undefined}
@@ -106,4 +110,4 @@ export function Dialog({
       {actions ? <div className="li-dialog-footer">{actions}</div> : null}
     </dialog>
   )
-}
+})

@@ -1,7 +1,7 @@
 'use client'
 
 import {
-  useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState,
+  forwardRef, useCallback, useContext, useEffect, useId, useLayoutEffect, useRef, useState,
   type HTMLAttributes, type KeyboardEvent, type ReactNode,
 } from 'react'
 import { cx } from '../cx.js'
@@ -45,7 +45,9 @@ export interface MenuProps {
 }
 
 /** A button that opens a popover list of actions. Follows the WAI-ARIA menu button pattern. */
-export function Menu({ label, trigger, searchable = false, align = 'end', placement = 'bottom', triggerClassName, children, className }: MenuProps) {
+export const Menu = forwardRef<HTMLDivElement, MenuProps>(function Menu({
+  label, trigger, searchable = false, align = 'end', placement = 'bottom', triggerClassName, children, className,
+}, forwardedRef) {
   const id = useId()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -146,7 +148,15 @@ export function Menu({ label, trigger, searchable = false, align = 'end', placem
 
   return (
     <MenuContext.Provider value={{ query, close }}>
-      <div ref={rootRef} className={cx('li-menu-root', className)} data-align={align}>
+      <div
+        ref={(node) => {
+          rootRef.current = node
+          if (typeof forwardedRef === 'function') forwardedRef(node)
+          else if (forwardedRef) forwardedRef.current = node
+        }}
+        className={cx('li-menu-root', className)}
+        data-align={align}
+      >
         <button
           ref={triggerRef}
           type="button"
@@ -168,7 +178,7 @@ export function Menu({ label, trigger, searchable = false, align = 'end', placem
           {trigger ?? <MoreIcon size={18} />}
         </button>
         {open ? (
-          <div ref={menuRef} id={`${id}-menu`} role="menu" aria-label={label} className="li-menu" onKeyDown={onMenuKeyDown}>
+          <div ref={menuRef} className="li-menu">
             {searchable ? (
               <div className="li-menu-search">
                 <SearchIcon />
@@ -186,19 +196,24 @@ export function Menu({ label, trigger, searchable = false, align = 'end', placem
                     } else if (event.key === 'Enter') {
                       event.preventDefault()
                       items()[0]?.click()
+                    } else if (event.key === 'Escape') {
+                      event.preventDefault()
+                      close()
                     }
                   }}
                 />
               </div>
             ) : null}
-            {children}
-            {empty ? <div role="status" className="li-menu-empty">No actions match “{query}”</div> : null}
+            <div id={`${id}-menu`} role="menu" aria-label={label} className="li-menu-list" onKeyDown={onMenuKeyDown}>
+              {children}
+              {empty ? <div role="status" className="li-menu-empty">No actions match “{query}”</div> : null}
+            </div>
           </div>
         ) : null}
       </div>
     </MenuContext.Provider>
   )
-}
+})
 
 export interface MenuItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onSelect'> {
   /** Leading icon. */
@@ -217,7 +232,7 @@ export interface MenuItemProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onS
 }
 
 /** One action in a `Menu`. */
-export function MenuItem({ icon, shortcut, danger, disabled, textValue, onSelect, children, className, ...props }: MenuItemProps) {
+export function MenuItem({ icon, shortcut, danger, disabled, textValue, onSelect, children, className, onClick, onKeyDown, ...props }: MenuItemProps) {
   const { query, close } = useMenu('MenuItem')
   const text = textValue ?? (typeof children === 'string' ? children : '')
   if (!matches(query, text)) return null
@@ -235,14 +250,19 @@ export function MenuItem({ icon, shortcut, danger, disabled, textValue, onSelect
       className={cx('li-menu-item', className)}
       data-danger={danger || undefined}
       aria-disabled={disabled || undefined}
-      onClick={activate}
+      {...props}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) activate()
+      }}
       onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (event.defaultPrevented) return
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault()
           activate()
         }
       }}
-      {...props}
     >
       {icon ? <span className="li-menu-icon">{icon}</span> : null}
       <span className="li-menu-label">{children}</span>
@@ -260,7 +280,7 @@ export interface MenuCheckboxItemProps extends Omit<HTMLAttributes<HTMLDivElemen
 }
 
 /** A toggle in a `Menu`, such as a visible column. The menu stays open so several can be changed. */
-export function MenuCheckboxItem({ checked, onCheckedChange, disabled, textValue, children, className, ...props }: MenuCheckboxItemProps) {
+export function MenuCheckboxItem({ checked, onCheckedChange, disabled, textValue, children, className, onClick, onKeyDown, ...props }: MenuCheckboxItemProps) {
   const { query } = useMenu('MenuCheckboxItem')
   const text = textValue ?? (typeof children === 'string' ? children : '')
   if (!matches(query, text)) return null
@@ -273,14 +293,19 @@ export function MenuCheckboxItem({ checked, onCheckedChange, disabled, textValue
       aria-checked={checked}
       aria-disabled={disabled || undefined}
       className={cx('li-menu-item', className)}
-      onClick={toggle}
+      {...props}
+      onClick={(event) => {
+        onClick?.(event)
+        if (!event.defaultPrevented) toggle()
+      }}
       onKeyDown={(event) => {
+        onKeyDown?.(event)
+        if (event.defaultPrevented) return
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault()
           toggle()
         }
       }}
-      {...props}
     >
       <span className="li-menu-icon li-menu-check">{checked ? <CheckIcon /> : null}</span>
       <span className="li-menu-label">{children}</span>

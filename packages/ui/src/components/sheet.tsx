@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, type FormEvent, type ReactNode } from 'react'
+import { forwardRef, useEffect, useId, useRef, type FormEvent, type ReactNode } from 'react'
 import { cx } from '../cx.js'
 
 export interface SheetProps {
@@ -37,10 +37,10 @@ export interface SheetProps {
 }
 
 /** A tall panel in the middle of the screen for creation flows and filters, on the native dialog element. Done stays in the header; under 640 px it becomes a bottom sheet. */
-export function Sheet({
+export const Sheet = forwardRef<HTMLDialogElement, SheetProps>(function Sheet({
   open, onOpenChange, title, hideTitle = false, onDone, doneLabel = 'Done', doneDisabled = false, doneHint, loading = false,
   cancelLabel = 'Cancel', dismissible = true, children, className,
-}: SheetProps) {
+}, forwardedRef) {
   const ref = useRef<HTMLDialogElement>(null)
   const returnTo = useRef<HTMLElement | null>(null)
   const id = useId()
@@ -68,7 +68,11 @@ export function Sheet({
 
   return (
     <dialog
-      ref={ref}
+      ref={(node) => {
+        ref.current = node
+        if (typeof forwardedRef === 'function') forwardedRef(node)
+        else if (forwardedRef) forwardedRef.current = node
+      }}
       aria-labelledby={`${id}-title`}
       className={cx('li-sheet', className)}
       onCancel={(event) => {
@@ -102,7 +106,7 @@ export function Sheet({
       </form>
     </dialog>
   )
-}
+})
 
 export interface SheetGroupProps {
   /** Short label for the choice. */

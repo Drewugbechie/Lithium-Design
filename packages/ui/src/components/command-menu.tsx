@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { forwardRef, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { cx } from '../cx.js'
 import { SearchIcon, SpinnerGlyph } from '../icons.js'
 
@@ -49,7 +49,9 @@ function highlight(label: string, q: string) {
 }
 
 /** A ⌘K search for pages, records and actions, with grouped results and shortcuts. A modal dialog holding a combobox and a listbox. */
-export function CommandMenu({ open, onOpenChange, groups, placeholder = 'Search pages, records and actions', shortcut = true, loading = false, className }: CommandMenuProps) {
+export const CommandMenu = forwardRef<HTMLDialogElement, CommandMenuProps>(function CommandMenu({
+  open, onOpenChange, groups, placeholder = 'Search pages, records and actions', shortcut = true, loading = false, className,
+}, forwardedRef) {
   const id = useId()
   const ref = useRef<HTMLDialogElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -106,7 +108,11 @@ export function CommandMenu({ open, onOpenChange, groups, placeholder = 'Search 
   let index = -1
   return (
     <dialog
-      ref={ref}
+      ref={(node) => {
+        ref.current = node
+        if (typeof forwardedRef === 'function') forwardedRef(node)
+        else if (forwardedRef) forwardedRef.current = node
+      }}
       aria-label="Command menu"
       className={cx('li-command', className)}
       onCancel={(event) => {
@@ -176,4 +182,4 @@ export function CommandMenu({ open, onOpenChange, groups, placeholder = 'Search 
       <span role="status" className="li-visually-hidden">{q ? `${flat.length} results` : ''}</span>
     </dialog>
   )
-}
+})

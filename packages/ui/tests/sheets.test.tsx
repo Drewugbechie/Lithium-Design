@@ -25,6 +25,17 @@ describe('Popover', () => {
     expect(document.activeElement).toBe(trigger)
   })
 
+  it('keeps Tab inside the panel', () => {
+    render(<Popover trigger="i" triggerLabel="Help" title="Help"><button type="button">Learn more</button></Popover>)
+    fireEvent.click(screen.getByRole('button', { name: 'Help' }))
+    const panel = screen.getByRole('dialog', { name: 'Help' })
+    expect(panel.getAttribute('aria-modal')).toBe('true')
+    const more = screen.getByRole('button', { name: 'Learn more' })
+    more.focus()
+    fireEvent.keyDown(panel, { key: 'Tab' })
+    expect(document.activeElement).toBe(more)
+  })
+
   it('closes on a click outside', () => {
     render(<div><button type="button">Elsewhere</button><Popover trigger="i" triggerLabel="Help" title="Help">Text</Popover></div>)
     fireEvent.click(screen.getByRole('button', { name: 'Help' }))

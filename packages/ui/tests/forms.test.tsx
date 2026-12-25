@@ -118,6 +118,33 @@ describe('DatePicker', () => {
     expect([range.start.getDate(), range.end.getDate()]).toEqual([14, 21])
     expect(screen.queryByRole('dialog')).toBeNull()
   })
+
+  it('rejects an impossible day and a date before minDate', () => {
+    const onValueChange = vi.fn()
+    render(<DatePicker label="Start date" mode="single" minDate={new Date(2026, 2, 10)} onValueChange={onValueChange} />)
+    const input = screen.getByRole('textbox', { name: 'Start date' })
+    fireEvent.change(input, { target: { value: '31 Feb 2026' } })
+    fireEvent.blur(input)
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(input.getAttribute('aria-invalid')).toBe('true')
+    fireEvent.change(input, { target: { value: '4 Mar 2026' } })
+    fireEvent.blur(input)
+    expect(onValueChange).not.toHaveBeenCalled()
+    expect(screen.getByText('Pick a date on or after 10 Mar 2026')).toBeTruthy()
+  })
+
+  it('keeps Tab inside the calendar and closes on Escape', () => {
+    render(<DatePicker label="Posting window" defaultValue={{ start: new Date(2026, 2, 14), end: new Date(2026, 2, 14) }} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Choose dates' }))
+    const dialog = screen.getByRole('dialog', { name: 'Choose dates' })
+    expect(dialog.getAttribute('aria-modal')).toBe('true')
+    const apply = screen.getByRole('button', { name: 'Apply' })
+    apply.focus()
+    fireEvent.keyDown(dialog, { key: 'Tab' })
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Previous month' }))
+    fireEvent.keyDown(dialog, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
 })
 
 describe('FileUpload', () => {

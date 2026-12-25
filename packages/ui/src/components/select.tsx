@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { forwardRef, useCallback, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { cx } from '../cx.js'
 import { describedBy, FieldText } from '../field.js'
 import { CheckIcon, ChevronDownIcon } from '../icons.js'
@@ -57,10 +57,10 @@ export interface SelectProps {
 const textOf = (option: SelectOption) => option.textValue ?? (typeof option.label === 'string' ? option.label : option.value)
 
 /** Picks one option from a list in a popover. Follows the WAI-ARIA select-only combobox pattern; the trigger always shows the current value. */
-export function Select({
+export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select({
   label, options, value, defaultValue, onValueChange, placeholder = 'Choose an option', description, error,
   loading = false, name, disabled = false, required, hideLabel = false, id: providedId, className,
-}: SelectProps) {
+}, forwardedRef) {
   const generated = useId()
   const id = providedId ?? generated
   const listId = `${id}-listbox`
@@ -141,6 +141,7 @@ export function Select({
       </span>
       <div className="li-popover-anchor">
       <button
+        ref={forwardedRef}
         id={id}
         type="button"
         role="combobox"
@@ -196,4 +197,4 @@ export function Select({
       <FieldText id={id} error={error} description={description} />
     </div>
   )
-}
+})

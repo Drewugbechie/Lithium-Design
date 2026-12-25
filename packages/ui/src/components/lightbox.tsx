@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { forwardRef, useEffect, useRef, useState, type ReactNode } from 'react'
 import { cx } from '../cx.js'
 import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from '../icons.js'
 import { IconButton } from './icon-button.js'
@@ -25,8 +25,9 @@ export interface LightboxProps {
 const Picture = ({ image }: { image: LightboxImage }) => (image.src ? <img src={image.src} alt={image.alt} /> : <span role="img" aria-label={image.alt} className="li-lightbox-art">{image.art}</span>)
 
 /** A grid of pictures that open large, one at a time. Arrow keys move between them. */
-export function Lightbox({ label, images, className }: LightboxProps) {
+export const Lightbox = forwardRef<HTMLUListElement, LightboxProps>(function Lightbox({ label, images, className }, forwardedRef) {
   const dialog = useRef<HTMLDialogElement>(null)
+  const returnTo = useRef<HTMLElement | null>(null)
   const [at, setAt] = useState<number | null>(null)
   const open = at !== null
   useEffect(() => {
@@ -36,12 +37,43 @@ export function Lightbox({ label, images, className }: LightboxProps) {
   }, [open])
   const image = at === null ? undefined : images[at]
   const move = (by: number) => setAt((now) => (now === null ? null : (now + by + images.length) % images.length))
+  const close = () => {
+    setAt(null)
+    returnTo.current?.focus()
+    returnTo.current = null
+  }
   return (
     <>
-      <ul aria-label={label} className={cx('li-plain-list li-gallery', className)}>{images.map((item, index) => <li key={item.id}><button type="button" aria-label={`Open ${item.alt}`} onClick={() => setAt(index)}><Picture image={item} /></button></li>)}</ul>
-      <dialog ref={dialog} aria-label={label} className="li-lightbox" onClose={() => setAt(null)} onClick={(event) => { if (event.target === event.currentTarget) setAt(null) }} onKeyDown={(event) => { if (event.key === 'ArrowRight') move(1); if (event.key === 'ArrowLeft') move(-1) }}>
-        {image && at !== null ? <><div className="li-lightbox-stage"><Picture image={image} /></div><div className="li-row li-lightbox-bar"><span className="li-grow" role="status">{image.caption ?? image.alt}<span className="li-note"> {at + 1} of {images.length}</span></span><IconButton variant="ghost" aria-label="Previous picture" icon={<ChevronLeftIcon />} onClick={() => move(-1)} /><IconButton variant="ghost" aria-label="Next picture" icon={<ChevronRightIcon />} onClick={() => move(1)} /><IconButton variant="ghost" aria-label="Close" icon={<CloseIcon />} onClick={() => setAt(null)} /></div></> : null}
+      <ul
+        ref={forwardedRef}
+        aria-label={label}
+        className={cx('li-plain-list li-gallery', className)}
+      >
+        {images.map((item, index) => (
+          <li key={item.id}>
+            <button
+              type="button"
+              aria-label={`Open ${item.alt}`}
+              onClick={(event) => {
+                returnTo.current = event.currentTarget
+                setAt(index)
+              }}
+            >
+              <Picture image={item} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <dialog
+        ref={dialog}
+        aria-label={label}
+        className="li-lightbox"
+        onClose={close}
+        onClick={(event) => { if (event.target === event.currentTarget) close() }}
+        onKeyDown={(event) => { if (event.key === 'ArrowRight') move(1); if (event.key === 'ArrowLeft') move(-1) }}
+      >
+        {image && at !== null ? <><div className="li-lightbox-stage"><Picture image={image} /></div><div className="li-row li-lightbox-bar"><span className="li-grow" role="status">{image.caption ?? image.alt}<span className="li-note"> {at + 1} of {images.length}</span></span><IconButton variant="ghost" aria-label="Previous picture" icon={<ChevronLeftIcon />} onClick={() => move(-1)} /><IconButton variant="ghost" aria-label="Next picture" icon={<ChevronRightIcon />} onClick={() => move(1)} /><IconButton variant="ghost" aria-label="Close" icon={<CloseIcon />} onClick={close} /></div></> : null}
       </dialog>
     </>
   )
-}
+})

@@ -1,6 +1,6 @@
 {
   "name": "@lithium-design/ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lithium Design React components for products and AI agents.",
   "keywords": [
     "lithium-design",
@@ -29,7 +29,7 @@
     "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\""
   },
   "peerDependencies": {
-    "@lithium-design/tokens": "^0.1.0",
+    "@lithium-design/tokens": "^0.1.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

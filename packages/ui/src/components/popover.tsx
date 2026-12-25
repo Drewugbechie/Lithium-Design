@@ -1,7 +1,8 @@
 'use client'
 
-import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { forwardRef, useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { cx } from '../cx.js'
+import { trapTab } from '../focus.js'
 import { useDismiss, useKeepInView } from '../popover.js'
 
 export interface PopoverProps {
@@ -27,7 +28,9 @@ export interface PopoverProps {
 }
 
 /** A small panel with a title, text and a link, opened on click from a button with aria-expanded. Focus moves into it; Esc and a click outside close it. */
-export function Popover({ trigger, triggerLabel, title, children, placement = 'bottom', align = 'start', open: controlled, onOpenChange, triggerClassName, className }: PopoverProps) {
+export const Popover = forwardRef<HTMLButtonElement, PopoverProps>(function Popover({
+  trigger, triggerLabel, title, children, placement = 'bottom', align = 'start', open: controlled, onOpenChange, triggerClassName, className,
+}, forwardedRef) {
   const id = useId()
   const [internal, setInternal] = useState(false)
   const open = controlled ?? internal
@@ -40,8 +43,12 @@ export function Popover({ trigger, triggerLabel, title, children, placement = 'b
     if (controlled === undefined) setInternal(next)
     onOpenChange?.(next)
   }, [controlled, onOpenChange])
-  const close = useCallback(() => setOpen(false), [setOpen])
-  useDismiss(rootRef, open, close)
+  const close = useCallback((restore = true) => {
+    setOpen(false)
+    if (restore) triggerRef.current?.focus()
+  }, [setOpen])
+  const dismiss = useCallback(() => close(false), [close])
+  useDismiss(rootRef, open, dismiss)
   useKeepInView(panelRef, open)
 
   useLayoutEffect(() => {
@@ -59,7 +66,11 @@ export function Popover({ trigger, triggerLabel, title, children, placement = 'b
   return (
     <span ref={rootRef} className={cx('li-popover-anchor li-popover-root', className)}>
       <button
-        ref={triggerRef}
+        ref={(node) => {
+          triggerRef.current = node
+          if (typeof forwardedRef === 'function') forwardedRef(node)
+          else if (forwardedRef) forwardedRef.current = node
+        }}
         type="button"
         className={cx('li-popover-trigger', triggerClassName)}
         aria-label={triggerLabel}
@@ -74,6 +85,7 @@ export function Popover({ trigger, triggerLabel, title, children, placement = 'b
           ref={panelRef}
           id={`${id}-panel`}
           role="dialog"
+          aria-modal="true"
           aria-labelledby={`${id}-title`}
           tabIndex={-1}
           className="li-popover"
@@ -82,9 +94,8 @@ export function Popover({ trigger, triggerLabel, title, children, placement = 'b
           onKeyDown={(event) => {
             if (event.key === 'Escape') {
               event.stopPropagation()
-              close()
-              triggerRef.current?.focus()
-            }
+              close(true)
+            } else trapTab(event, panelRef.current)
           }}
         >
           <span id={`${id}-title`} className="li-popover-title">{title}</span>
@@ -93,4 +104,4 @@ export function Popover({ trigger, triggerLabel, title, children, placement = 'b
       ) : null}
     </span>
   )
-}
+})

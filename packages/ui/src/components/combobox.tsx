@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { forwardRef, useCallback, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { cx } from '../cx.js'
 import { describedBy, FieldText } from '../field.js'
 import { ChevronDownIcon, CloseIcon, SearchIcon } from '../icons.js'
@@ -42,10 +42,10 @@ export interface ComboboxProps {
 }
 
 /** Searchable multi-select. Selected values become removable chips; options can show counts. Follows the WAI-ARIA combobox pattern with a multi-select listbox. */
-export function Combobox({
+export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox({
   label, options, value, defaultValue = [], onValueChange, placeholder = 'Search', countLabel, maxChips = 4,
   description, error, disabled = false, id: providedId, className,
-}: ComboboxProps) {
+}, forwardedRef) {
   const generated = useId()
   const id = providedId ?? generated
   const listId = `${id}-listbox`
@@ -55,6 +55,7 @@ export function Combobox({
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const [announcement, setAnnouncement] = useState('')
+  const [showAll, setShowAll] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const chipRefs = useRef<Array<HTMLButtonElement | null>>([])
@@ -82,6 +83,9 @@ export function Combobox({
     requestAnimationFrame(() => (chipRefs.current[Math.min(index, selected.length - 2)] ?? inputRef.current)?.focus())
   }
 
+  const visible = showAll ? selected : selected.slice(0, maxChips)
+  const hidden = selected.length - visible.length
+
   const onInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault()
@@ -97,9 +101,9 @@ export function Combobox({
       else setQuery('')
     } else if (event.key === 'Backspace' && query === '' && selected.length > 0) {
       event.preventDefault()
-      chipRefs.current[Math.min(selected.length, maxChips) - 1]?.focus()
+      chipRefs.current[visible.length - 1]?.focus()
     } else if (event.key === 'ArrowLeft' && (event.currentTarget.selectionStart ?? 0) === 0) {
-      chipRefs.current[Math.min(selected.length, maxChips) - 1]?.focus()
+      chipRefs.current[visible.length - 1]?.focus()
     }
   }
 
@@ -113,9 +117,6 @@ export function Combobox({
       ;(chipRefs.current[index + 1] ?? inputRef.current)?.focus()
     }
   }
-
-  const visible = selected.slice(0, maxChips)
-  const hidden = selected.length - visible.length
 
   return (
     <div ref={rootRef} className={cx('li-field li-combobox', className)}>
@@ -148,15 +149,24 @@ export function Combobox({
               </button>
             </div>
           ))}
-          {hidden > 0 ? <div role="listitem" className="li-combobox-more">+{hidden}</div> : null}
+          {hidden > 0 ? (
+            <div role="listitem">
+              <button type="button" className="li-combobox-more" aria-label={`Show ${hidden} more selected`} disabled={disabled} onClick={() => setShowAll(true)}>+{hidden}</button>
+            </div>
+          ) : null}
           </div>
           <div className="li-combobox-input">
             <input
-              ref={inputRef}
+              ref={(node) => {
+                inputRef.current = node
+                if (typeof forwardedRef === 'function') forwardedRef(node)
+                else if (forwardedRef) forwardedRef.current = node
+              }}
               id={id}
               type="text"
               role="combobox"
               autoComplete="off"
+              aria-haspopup="listbox"
               aria-expanded={open}
               aria-controls={listId}
               aria-autocomplete="list"
@@ -217,4 +227,4 @@ export function Combobox({
       <FieldText id={id} error={error} description={description} />
     </div>
   )
-}
+})

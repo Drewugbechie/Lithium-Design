@@ -22,7 +22,7 @@
     "mcp": "npm run build:foundations && node packages/mcp/dist/index.js",
     "clean": "npm run clean --workspaces --if-present",
     "pack:local": "npm run build:foundations && npm pack --workspace=@lithium-design/tokens --workspace=@lithium-design/ui",
-    "release": "npm run clean && npm run build:foundations && vitest run && npm publish --workspace=@lithium-design/tokens --workspace=@lithium-design/ui --workspace=@lithium-design/registry --workspace=@lithium-design/mcp"
+    "release": "npm run clean && npm run check && npm publish --workspace=@lithium-design/tokens --workspace=@lithium-design/ui --workspace=@lithium-design/registry --workspace=@lithium-design/mcp"
   },
   "devDependencies": {
     "@eslint/js": "^9.35.0",

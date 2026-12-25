@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type HTMLAttributes } from 'react'
 import { cx } from '../cx.js'
+import { scrollBehavior } from '../focus.js'
 import { ArrowDownIcon } from '../icons.js'
 
 export interface ChatThreadProps extends HTMLAttributes<HTMLDivElement> {
@@ -35,7 +36,7 @@ export function ChatThread({ label, height, busy = false, children, className, s
 
   const toEnd = () => {
     follow.current = true
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: 'smooth' })
+    scroller.current?.scrollTo({ top: scroller.current.scrollHeight, behavior: scrollBehavior() })
     scroller.current?.focus({ preventScroll: true })
   }
 

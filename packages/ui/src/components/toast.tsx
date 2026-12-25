@@ -123,11 +123,9 @@ function ToastItem({ toast, duration, onDismiss }: ToastProps) {
           {toast.action.label}
         </button>
       ) : null}
-      {sticky ? (
-        <button type="button" className="li-toast-dismiss" aria-label="Dismiss" onClick={onDismiss}>
-          <CloseIcon size={14} />
-        </button>
-      ) : null}
+      <button type="button" className="li-toast-dismiss" aria-label="Dismiss" onClick={onDismiss}>
+        <CloseIcon size={14} />
+      </button>
     </div>
   )
 }

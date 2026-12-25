@@ -1,6 +1,6 @@
 {
   "name": "@lithium-design/tokens",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design tokens for Lithium Design: CSS variables, JSON and Figma variables with light and dark themes.",
   "keywords": [
     "lithium-design",
@@ -23,6 +23,7 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-tokens.mjs",
+    "typecheck": "tsc --noEmit",
     "clean": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\""
   },
   "exports": {
